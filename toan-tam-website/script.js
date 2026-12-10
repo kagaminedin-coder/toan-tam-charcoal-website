@@ -31,7 +31,7 @@
     createRequest:'Prepare a quote request',locationLabel:'Binh Dinh region, Vietnam',photoCredits:'Photo credits & usage notes',
     creditsWorkshop:'Workshop photos supplied by the TOÀN TÂM family: eucalyptus charcoal, coffee wood charcoal and packing examples.',
     creditsDisclaimer:'Reference photographs are illustrative only. They are not evidence of TOÀN TÂM facilities, production capacity, certifications or shipping capability.',
-    footerLocation:'Binh Dinh region · Vietnam',callNow:'Call',quoteDialogTitle:'Request a quotation',
+    footerLocation:'Binh Dinh region · Vietnam',familyWorkshop:'FAMILY WORKSHOP',callNow:'Call',quoteDialogTitle:'Request a quotation',
     quoteDialogIntro:'Choose products and enter basic details. The website prepares a message for you to send yourself through Zalo or SMS.',
     yourName:'Your name *',yourPhone:'Phone number *',buyerType:'Customer type',deliveryLocation:'Delivery location',extraNotes:'Additional requirements',
     prepareMessage:'Prepare enquiry message',messageReady:'Your message is ready',messageReadySub:'Review it, then send it to TOÀN TÂM yourself.',copyMessage:'Copy message',
