@@ -25,3 +25,4 @@ Kho mã nguồn công khai cho website TOÀN TÂM. Phiên bản nguồn khởi �
 ## Lưu ý
 
 Repository này được chủ sở hữu chủ động chọn chế độ Public. Không đưa mật khẩu, token, khóa API hoặc dữ liệu khách hàng vào mã nguồn.
+TOAN TAM V6 BETA - Preview setup
