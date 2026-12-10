@@ -219,7 +219,7 @@
         <label><span data-i18n="yourName">Họ tên *</span><input id="customerName" name="name" autocomplete="name" required></label>
         <label><span data-i18n="yourPhone">Số điện thoại *</span><input id="customerPhone" name="phone" type="tel" autocomplete="tel" required></label>
       </div>
-      <label><span data-i18n="buyerType">Bạn là</span><select id="buyerType" name="buyer"><option value="retail">Khách hàng cá nhân</option><option value="restaurant">Nhà hàng / quán nướng</option><option value="dealer">Đại lý / nhà phân phối</option><option value="container">Nhu cầu container</option></select></label>
+      <label><span data-i18n="buyerType">Bạn là</span><select id="buyerType" name="buyer"><option value="retail" data-i18n="buyerOne">Khách hàng cá nhân</option><option value="restaurant" data-i18n="buyerTwo">Nhà hàng / quán nướng</option><option value="dealer" data-i18n="buyerThree">Đại lý / nhà phân phối</option><option value="container" data-i18n="buyerFour">Nhu cầu container</option></select></label>
       <label><span data-i18n="deliveryLocation">Địa điểm nhận hàng</span><input id="deliveryLocation" name="location" autocomplete="address-level2"></label>
       <label><span data-i18n="extraNotes">Yêu cầu thêm</span><textarea id="extraNotes" name="notes" rows="3"></textarea></label>
       <button class="button button-primary form-submit" type="submit"><span data-i18n="prepareMessage">Tạo nội dung yêu cầu</span><span>↗</span></button>
@@ -227,7 +227,7 @@
     <div class="send-panel" id="sendPanel" hidden>
       <div class="send-panel-heading"><span>✓</span><div><strong data-i18n="messageReady">Nội dung đã sẵn sàng</strong><small data-i18n="messageReadySub">Bạn kiểm tra rồi tự gửi cho TOÀN TÂM nhé.</small></div></div>
       <textarea id="preparedMessage" rows="8" readonly aria-label="Nội dung yêu cầu đã tạo"></textarea>
-      <div class="send-actions"><button class="button button-dark" id="copyMessage" type="button" data-i18n="copyMessage">Sao chép nội dung</button><a class="button button-zalo" href="https://zalo.me/0867795377" target="_blank" rel="noopener" id="openZalo">Mở Zalo ↗</a><a class="button button-sms" id="openSms" href="#">SMS ↗</a></div>
+      <div class="send-actions"><button class="button button-dark" id="copyMessage" type="button" data-i18n="copyMessage">Sao chép nội dung</button><a class="button button-zalo" href="https://zalo.me/0867795377" target="_blank" rel="noopener" id="openZalo" data-i18n="openZalo">Mở Zalo ↗</a><a class="button button-sms" id="openSms" href="#" data-i18n="openSms">SMS ↗</a></div>
       <p class="send-note" data-i18n="manualSendNote">Website không tự gửi đơn và không lưu thông tin khách hàng lên máy chủ.</p>
     </div>
   </dialog>

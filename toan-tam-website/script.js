@@ -34,7 +34,7 @@
     footerLocation:'Binh Dinh region · Vietnam',familyWorkshop:'FAMILY WORKSHOP',callNow:'Call',quoteDialogTitle:'Request a quotation',
     quoteDialogIntro:'Choose products and enter basic details. The website prepares a message for you to send yourself through Zalo or SMS.',
     yourName:'Your name *',yourPhone:'Phone number *',buyerType:'Customer type',deliveryLocation:'Delivery location',extraNotes:'Additional requirements',
-    prepareMessage:'Prepare enquiry message',messageReady:'Your message is ready',messageReadySub:'Review it, then send it to TOÀN TÂM yourself.',copyMessage:'Copy message',
+    prepareMessage:'Prepare enquiry message',messageReady:'Your message is ready',messageReadySub:'Review it, then send it to TOÀN TÂM yourself.',copyMessage:'Copy message',openZalo:'Open Zalo ↗',openSms:'SMS ↗',
     manualSendNote:'The website does not send orders automatically or store customer details on a server.',productDetail:'PRODUCT DETAIL',photoMode:'Photograph',
     modelMode:'3D concept model',resetView:'Reset',modelDisclaimer:'The 3D model is a graphic illustration, not a scan or a measured representation of the actual product.',
     processOneTitle:'Wood sources',processOneText:'The two product lines are identified by eucalyptus wood and coffee wood.',
