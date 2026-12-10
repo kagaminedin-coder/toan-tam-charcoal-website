@@ -1,28 +1,29 @@
-# TOÀN TÂM — Website than trắng
+# TOÀN TÂM — Website than trắng | V6.0 Beta
 
-Kho mã nguồn công khai cho website TOÀN TÂM. Phiên bản nguồn khởi đầu: V5.4.1.
+Repository chứa mã nguồn website TOÀN TÂM. Nhánh main giữ website hiện tại; nhánh v6-beta dành riêng cho phát triển và xem thử V6.0.
 
-## Triển khai Netlify
+## V6.0 Beta
+- Giao diện Modern thương mại, responsive.
+- Hai dòng sản phẩm: than trắng bạch đàn và than trắng gỗ cà phê.
+- Ảnh xưởng gia đình được giữ lại; ảnh tư liệu có ghi nguồn.
+- Danh sách yêu cầu báo giá, nội dung gửi thủ công qua Zalo/SMS.
+- Tiếng Việt / tiếng Anh, xem ảnh và mô hình 3D minh họa.
+- Trang admin.html là prototype cục bộ: yêu cầu, khách hàng, sản phẩm và xuất/khôi phục dữ liệu.
 
-- Loại website: static HTML, CSS và JavaScript.
+## Netlify
+- Website tĩnh HTML, CSS và JavaScript.
 - Build command: để trống.
-- Publish directory: `toan-tam-website`.
-- Cấu hình deploy tại repository root: `netlify.toml`.
-- Sau khi liên kết repository này với Netlify, mỗi commit lên nhánh `main` sẽ kích hoạt deploy tự động.
+- Publish directory: toan-tam-website.
+- Cấu hình tại repository root: netlify.toml.
+- Nhánh v6-beta dùng cho branch preview; không merge vào main trước khi được duyệt.
 
-## Nội dung website
-
-- Than trắng bạch đàn và than trắng gỗ cà phê.
-- Ảnh xưởng gia đình và ảnh tư liệu; ảnh tư liệu có ghi nguồn trên website.
-- Giá và quy cách được xác nhận theo từng lô; không tự thêm giá cố định.
-- Khách tạo nội dung yêu cầu, sau đó tự gửi qua Zalo cá nhân hoặc SMS. Website không tự động gửi đơn.
-
-## Thông tin liên hệ hiển thị trên website
-
+## Thông tin hiển thị
 - Zalo: 0867795377
-- SMS dự phòng: 0913442436
+- Điện thoại / SMS: 0913442436
+- Khu vực: Bình Định, Việt Nam
 
 ## Lưu ý
-
-Repository này được chủ sở hữu chủ động chọn chế độ Public. Không đưa mật khẩu, token, khóa API hoặc dữ liệu khách hàng vào mã nguồn.
-TOAN TAM V6 BETA - Preview setup
+- Không niêm yết giá hoặc thông số chưa xác minh.
+- Form công khai không tự động gửi đơn hoặc lưu thông tin khách hàng lên máy chủ.
+- Admin Beta lưu dữ liệu trong localStorage của trình duyệt, chưa có đăng nhập thật hoặc backend. Không dùng để lưu dữ liệu khách hàng thật.
+- Không đưa mật khẩu, token, khóa API hoặc dữ liệu nhạy cảm vào mã nguồn.

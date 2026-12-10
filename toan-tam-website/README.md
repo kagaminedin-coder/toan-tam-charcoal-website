@@ -1,46 +1,35 @@
-# TOÀN TÂM — Website bán than trắng
+# TOÀN TÂM — V6.0 Beta
 
-Phiên bản nguồn: TOÀN TÂM V6.0 Beta (phát triển trên nhánh thử nghiệm v6-beta).
+Website than trắng TOÀN TÂM, giao diện Modern thương mại.
 
-## Triển khai trên Netlify
+## Website công khai
+- Responsive cho desktop, tablet và điện thoại.
+- Hai dòng sản phẩm: than trắng bạch đàn và than trắng gỗ cà phê.
+- Giữ ảnh xưởng do gia đình cung cấp trong assets/workshop.
+- Ảnh tư liệu có ghi nguồn và giấy phép tham khảo ở cuối website.
+- Chuyển đổi tiếng Việt / tiếng Anh.
+- Danh sách yêu cầu báo giá, nhập số lượng, chọn nhóm khách hàng và chuẩn bị nội dung để khách tự gửi qua Zalo hoặc SMS.
+- Xem ảnh sản phẩm và mô hình 3D minh họa.
 
-- Loại dự án: website tĩnh HTML/CSS/JavaScript.
-- Build command: để trống.
-- Publish directory: `.`
-- Cấu hình đã có trong `netlify.toml`.
-- Kết nối GitHub để tự động deploy mỗi khi có commit mới.
+## Quản trị Beta
+- Mở admin.html để xem giao diện quản trị.
+- Có tổng quan, ghi nhận yêu cầu thủ công, cập nhật trạng thái, tìm kiếm, danh sách khách hàng, quản lý mô tả sản phẩm, báo cáo và xuất/khôi phục JSON/CSV.
+- Dữ liệu quản trị lưu trong localStorage của trình duyệt hiện tại; không đồng bộ giữa thiết bị.
+- Mô tả sản phẩm chỉnh trong admin có thể hiển thị trên website khi mở cùng trình duyệt.
+- Chưa có đăng nhập thật, phân quyền hoặc backend; không lưu thông tin khách hàng thật trong bản Beta.
+- Form công khai chỉ chuẩn bị nội dung để khách tự gửi; không tự động tạo đơn trong Admin.
 
-## Cấu trúc
+## Triển khai Netlify
+- Website tĩnh HTML, CSS và JavaScript; không cần build command.
+- Root repository netlify.toml đặt publish directory là toan-tam-website.
+- Nhánh v6-beta dùng cho branch preview. Không merge vào main trước khi chủ sở hữu duyệt.
 
-- `index.html` — trang chính.
-- `styles.css` — giao diện.
-- `script.js` — chức năng sản phẩm, giỏ yêu cầu và gửi qua Zalo/SMS.
-- `viewer.js` — phần xem chi tiết/mô hình minh họa.
-- `assets/workshop/` — ảnh thật do gia đình cung cấp.
-- `assets/documentary/` — ảnh tư liệu có ghi nguồn ở cuối trang.
-- `assets/fonts/` — font chữ và giấy phép.
+## Thông tin hiển thị
+- Zalo: 0867795377
+- Điện thoại / SMS: 0913442436
+- Khu vực: Bình Định, Việt Nam
 
-## Lưu ý
-
-- Website hiện tạo nội dung yêu cầu để khách tự gửi qua Zalo cá nhân hoặc SMS; không tự động gửi đơn.
-- Zalo cá nhân nhận tin: 0867795377.
-- SMS dự phòng: 0913442436.
-- Không tự thêm giá bán; giá và quy cách cần xác nhận theo từng lô.
-- Không đưa khóa API, mật khẩu hoặc dữ liệu bí mật vào mã nguồn.
-- Giữ website V5.2 cũ nguyên trạng cho đến khi bản mới được kiểm thử và người sở hữu duyệt chuyển chính thức.
-
-
-## TOÀN TÂM V6.0 Beta — Admin prototype
-
-- Mở trang quản trị thử nghiệm: `/admin.html`.
-- Gồm: Tổng quan, Yêu cầu & đơn hàng, Khách hàng, Sản phẩm, Báo cáo & dữ liệu.
-- Có thể ghi nhận yêu cầu thủ công, cập nhật trạng thái, tìm kiếm, tổng hợp khách hàng, chỉnh mô tả hai sản phẩm và xuất/khôi phục JSON, CSV.
-- Dữ liệu demo lưu trong `localStorage` của trình duyệt hiện tại; không đồng bộ giữa thiết bị.
-- Form yêu cầu công khai vẫn chỉ chuẩn bị nội dung để khách tự gửi Zalo/SMS; chưa tự động đưa yêu cầu vào Admin.
-- Chưa có xác thực đăng nhập thật, phân quyền, backend hoặc cơ sở dữ liệu trung tâm. Không sử dụng để lưu dữ liệu khách hàng thật trước khi hoàn thiện bảo mật và backend.
-- Bản Admin Beta không đặt giá, tồn kho hoặc thông số sản phẩm chưa được xác minh.
-
-## Netlify preview
-
-- Mọi thay đổi thuộc nhánh `v6-beta`; không merge vào `main`.
-- Branch deploy / Deploy Preview: 0 credits theo tài liệu Netlify hiện tại. Băng thông và web requests của website vẫn tính theo mức sử dụng.
+## Giới hạn
+- Không niêm yết giá cố định; giá, quy cách và tình trạng hàng cần xác nhận theo từng lô.
+- Mô hình 3D là minh họa procedural, không phải bản quét hay kích thước đo thực tế.
+- Ảnh tư liệu không xác nhận công suất, tiêu chuẩn, chứng nhận hoặc khả năng cung ứng của TOÀN TÂM.
