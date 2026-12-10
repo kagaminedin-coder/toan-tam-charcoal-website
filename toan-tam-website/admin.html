@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f5f8f3">
+  <meta name="description" content="Khu vực quản trị thử nghiệm TOÀN TÂM V6.">
+  <title>TOÀN TÂM | Quản trị Beta</title>
+  <link rel="stylesheet" href="admin.css?v=6.0-beta">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">♨</span>
+        <span><b>TOÀN TÂM</b><small>ADMIN STUDIO</small></span>
+      </a>
+      <div class="workspace-label">KHÔNG GIAN QUẢN TRỊ</div>
+      <nav class="side-nav" aria-label="Điều hướng quản trị">
+        <button class="nav-item active" data-view="overview"><span>▦</span>Tổng quan</button>
+        <button class="nav-item" data-view="requests"><span>▤</span>Yêu cầu & đơn hàng <i id="newCount" class="nav-count">0</i></button>
+        <button class="nav-item" data-view="customers"><span>♙</span>Khách hàng</button>
+        <button class="nav-item" data-view="products"><span>◈</span>Sản phẩm</button>
+        <button class="nav-item" data-view="reports"><span>▥</span>Báo cáo & dữ liệu</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="live-dot"></span><div><b>Chế độ Beta</b><small>Dữ liệu thử nghiệm trên thiết bị</small></div></div>
+        <a class="back-link" href="index.html">← Quay lại website</a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button>
+          <div><div class="breadcrumb">TOÀN TÂM <span>/</span> <b id="crumb">Tổng quan</b></div><div class="page-date" id="today"></div></div>
+        </div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Tìm khách hàng, số điện thoại..." aria-label="Tìm kiếm"></label>
+          <span class="beta-pill">V6.0 BETA</span>
+          <div class="avatar" title="Quản trị viên">TT</div>
+        </div>
+      </header>
+
+      <div class="prototype-alert">
+        <span class="alert-icon">i</span>
+        <div><b>Bản thử nghiệm – dữ liệu chỉ lưu trên trình duyệt này.</b><span>Chưa có đăng nhập bảo mật, cơ sở dữ liệu trung tâm hoặc đồng bộ với SMS/Zalo. Không nhập dữ liệu khách hàng thật trong bản Beta này.</span></div>
+      </div>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-row"><div><div class="eyebrow">TRUNG TÂM ĐIỀU HÀNH</div><h1>Chào mừng đến với Admin.</h1><p>Theo dõi hoạt động và quản lý thông tin kinh doanh TOÀN TÂM.</p></div><button class="button primary" data-action="new-request">＋ Tạo yêu cầu mới</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tổng yêu cầu</span><span class="stat-icon green">▤</span></div><strong id="statTotal">0</strong><small>Tất cả yêu cầu đã ghi nhận</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Yêu cầu mới</span><span class="stat-icon amber">◷</span></div><strong id="statNew">0</strong><small>Chờ tiếp nhận và tư vấn</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Đang xử lý</span><span class="stat-icon blue">↗</span></div><strong id="statWorking">0</strong><small>Đang trao đổi với khách</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Đã hoàn tất</span><span class="stat-icon violet">✓</span></div><strong id="statDone">0</strong><small>Đã xác nhận hoàn tất</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>Hoạt động yêu cầu</h2><p>Số yêu cầu được tạo trong 7 ngày gần nhất</p></div><span class="soft-tag">7 ngày</span></div><div class="chart-wrap" id="activityChart"></div></article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h2>Thao tác nhanh</h2><p>Các công việc thường dùng</p></div></div><button class="quick-action" data-action="new-request"><span class="quick-icon green">＋</span><span><b>Ghi nhận yêu cầu</b><small>Thêm khách hàng hoặc đơn hỏi hàng</small></span><i>→</i></button><button class="quick-action" data-view="customers"><span class="quick-icon blue">♙</span><span><b>Xem khách hàng</b><small>Tra cứu thông tin đã lưu</small></span><i>→</i></button><button class="quick-action" data-view="reports"><span class="quick-icon amber">⇩</span><span><b>Sao lưu dữ liệu</b><small>Tải dữ liệu thử nghiệm về máy</small></span><i>→</i></button></article>
+        </div>
+        <article class="panel table-panel"><div class="panel-heading"><div><h2>Yêu cầu gần đây</h2><p>Những yêu cầu mới nhất được ghi nhận trong bản thử nghiệm</p></div><button class="text-button" data-view="requests">Xem tất cả →</button></div><div id="recentTable"></div></article>
+      </section>
+
+      <section class="view" id="view-requests">
+        <div class="section-title-row"><div><div class="eyebrow">QUẢN LÝ BÁN HÀNG</div><h1>Yêu cầu & đơn hàng</h1><p>Ghi nhận thủ công các yêu cầu nhận được qua điện thoại, Zalo hoặc SMS.</p></div><button class="button primary" data-action="new-request">＋ Tạo yêu cầu</button></div>
+        <article class="panel table-panel"><div class="toolbar"><label class="search-box table-search"><span>⌕</span><input id="requestSearch" type="search" placeholder="Tìm tên, số điện thoại, mã yêu cầu..."></label><select id="statusFilter" class="select-control" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option value="Mới">Mới</option><option value="Đang tư vấn">Đang tư vấn</option><option value="Chờ xác nhận">Chờ xác nhận</option><option value="Đã xác nhận">Đã xác nhận</option><option value="Đang giao">Đang giao</option><option value="Hoàn tất">Hoàn tất</option><option value="Đã hủy">Đã hủy</option></select></div><div id="requestTable"></div></article>
+      </section>
+
+      <section class="view" id="view-customers">
+        <div class="section-title-row"><div><div class="eyebrow">QUAN HỆ KHÁCH HÀNG</div><h1>Khách hàng</h1><p>Danh sách được tổng hợp từ các yêu cầu bạn đã ghi nhận trên thiết bị này.</p></div><button class="button secondary" data-action="export-csv">⇩ Xuất CSV</button></div>
+        <article class="panel table-panel"><div class="toolbar"><label class="search-box table-search"><span>⌕</span><input id="customerSearch" type="search" placeholder="Tìm tên hoặc số điện thoại..."></label><span class="soft-tag" id="customerCount">0 khách hàng</span></div><div id="customerTable"></div></article>
+      </section>
+
+      <section class="view" id="view-products">
+        <div class="section-title-row"><div><div class="eyebrow">DANH MỤC KINH DOANH</div><h1>Sản phẩm</h1><p>Hai dòng than trắng hiện có. Không hiển thị giá cố định vì giá xác nhận theo lô.</p></div></div>
+        <div class="product-admin-grid" id="productCards"></div>
+        <div class="note-card"><b>Nguyên tắc thông tin sản phẩm</b><p>Giá bán, quy cách, số lượng có sẵn và thời gian giao hàng cần được xác nhận theo từng lô. Bản quản trị Beta không tự đặt giá hoặc công bố thông số chưa xác minh.</p></div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="section-title-row"><div><div class="eyebrow">DỮ LIỆU & KIỂM SOÁT</div><h1>Báo cáo & dữ liệu</h1><p>Sao lưu dữ liệu thử nghiệm hoặc xuất danh sách để kiểm tra.</p></div></div>
+        <div class="report-grid">
+          <article class="panel report-card"><span class="report-icon green">⇩</span><h2>Xuất dữ liệu JSON</h2><p>Tải toàn bộ yêu cầu, trạng thái và thông tin sản phẩm đã lưu trên trình duyệt này.</p><button class="button primary" data-action="export-json">Tải bản sao lưu JSON</button></article>
+          <article class="panel report-card"><span class="report-icon blue">▤</span><h2>Xuất danh sách CSV</h2><p>Mở bằng Excel để lọc và theo dõi danh sách yêu cầu đã ghi nhận.</p><button class="button secondary" data-action="export-csv">Tải danh sách CSV</button></article>
+          <article class="panel report-card"><span class="report-icon amber">↥</span><h2>Khôi phục JSON</h2><p>Nhập lại bản sao lưu JSON đã xuất trước đó. Dữ liệu hiện tại sẽ được thay thế.</p><label class="button secondary file-button">Chọn file JSON<input type="file" id="importJson" accept="application/json"></label></article>
+          <article class="panel report-card danger-card"><span class="report-icon red">⌫</span><h2>Xóa dữ liệu trên thiết bị</h2><p>Xóa toàn bộ yêu cầu thử nghiệm được lưu trong trình duyệt hiện tại. Không thể hoàn tác nếu chưa sao lưu.</p><button class="button danger" data-action="clear-data">Xóa dữ liệu thử nghiệm</button></article>
+        </div>
+        <div class="note-card"><b>Giới hạn của bản Beta</b><p>Dữ liệu đang dùng localStorage của trình duyệt. Dữ liệu không tự chuyển sang điện thoại khác, không tự nhận đơn từ website công khai và không được bảo vệ bằng tài khoản đăng nhập thực. Cần tích hợp backend và phân quyền bảo mật trước khi vận hành chính thức.</p></div>
+      </section>
+
+      <footer class="admin-footer"><span>TOÀN TÂM ADMIN · V6.0 BETA</span><span>Đang chạy chế độ thử nghiệm cục bộ</span></footer>
+    </main>
+  </div>
+
+  <dialog id="requestDialog" class="modal">
+    <form id="requestForm" method="dialog">
+      <div class="modal-heading"><div><div class="eyebrow">GHI NHẬN THỦ CÔNG</div><h2 id="formTitle">Tạo yêu cầu mới</h2></div><button type="button" class="icon-button" data-close="requestDialog" aria-label="Đóng">×</button></div>
+      <div class="form-grid">
+        <label>Họ tên khách hàng <input id="fName" required maxlength="100" placeholder="Tên khách hàng"></label>
+        <label>Số điện thoại <input id="fPhone" required type="tel" maxlength="25" placeholder="Số điện thoại liên hệ"></label>
+        <label>Loại khách hàng<select id="fCustomerType"><option>Khách cá nhân</option><option>Nhà hàng / quán nướng</option><option>Đại lý / mua sỉ</option><option>Nhu cầu container</option></select></label>
+        <label>Sản phẩm<select id="fProduct"><option>Than trắng bạch đàn</option><option>Than trắng gỗ cà phê</option><option>Đang cần tư vấn</option></select></label>
+        <label>Số lượng<input id="fQty" type="number" min="0" step="any" placeholder="Chưa xác định"></label>
+        <label>Đơn vị<select id="fUnit"><option>kg</option><option>tấn</option><option>container</option><option>Chưa xác định</option></select></label>
+        <label class="wide">Nơi nhận hàng<input id="fDelivery" maxlength="180" placeholder="Tỉnh/thành, địa chỉ nhận hàng"></label>
+        <label>Trạng thái<select id="fStatus"><option>Mới</option><option>Đang tư vấn</option><option>Chờ xác nhận</option><option>Đã xác nhận</option><option>Đang giao</option><option>Hoàn tất</option><option>Đã hủy</option></select></label>
+        <label>Nguồn tiếp nhận<select id="fSource"><option>Điện thoại</option><option>Zalo</option><option>SMS</option><option>Gặp trực tiếp</option><option>Khác</option></select></label>
+        <label class="wide">Ghi chú<textarea id="fNotes" rows="3" maxlength="1000" placeholder="Yêu cầu thêm, quy cách cần xác nhận..."></textarea></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="button secondary" data-close="requestDialog">Hủy</button><button type="submit" class="button primary">Lưu yêu cầu</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js?v=6.0-beta"></script>
+</body>
+</html>
