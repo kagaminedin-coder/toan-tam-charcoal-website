@@ -6,15 +6,15 @@ Kho mã nguồn công khai cho website TOÀN TÂM. Phiên bản nguồn khởi �
 
 - Loại website: static HTML, CSS và JavaScript.
 - Build command: để trống.
-- Publish directory: `.`
-- Cấu hình deploy: `netlify.toml`.
+- Publish directory: `toan-tam-website`.
+- Cấu hình deploy tại repository root: `netlify.toml`.
 - Sau khi liên kết repository này với Netlify, mỗi commit lên nhánh `main` sẽ kích hoạt deploy tự động.
 
 ## Nội dung website
 
 - Than trắng bạch đàn và than trắng gỗ cà phê.
-- Ảnh xưởng và ảnh tư liệu; ảnh tư liệu có ghi nguồn trên website.
-- Giá và quy cách được xác nhận theo từng lô; không tự hiển thị giá cố định.
+- Ảnh xưởng gia đình và ảnh tư liệu; ảnh tư liệu có ghi nguồn trên website.
+- Giá và quy cách được xác nhận theo từng lô; không tự thêm giá cố định.
 - Khách tạo nội dung yêu cầu, sau đó tự gửi qua Zalo cá nhân hoặc SMS. Website không tự động gửi đơn.
 
 ## Thông tin liên hệ hiển thị trên website
