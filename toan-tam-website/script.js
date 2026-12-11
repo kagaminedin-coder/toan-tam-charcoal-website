@@ -227,12 +227,16 @@
   }
   function setDropdown(dropdown,open){
     if(!dropdown)return;
-    if(open)clearDropdownClose(dropdown);
-    else clearDropdownClose(dropdown);
+    clearDropdownClose(dropdown);
     dropdown.classList.toggle('is-open',open);
     const trigger=dropdown.querySelector('[data-menu-trigger]'),panel=dropdown.querySelector('.mega-panel');
     if(trigger)trigger.setAttribute('aria-expanded',String(open));
     if(panel)panel.setAttribute('aria-hidden',String(!open));
+  }
+  function isDropdownSurface(dropdown,target){
+    if(!(target instanceof Node))return false;
+    const panel=dropdown.querySelector('.mega-panel');
+    return dropdown.contains(target)||Boolean(panel&&panel.contains(target));
   }
   function scheduleDropdownClose(dropdown){
     clearDropdownClose(dropdown);
@@ -243,6 +247,11 @@
       if(!pointerStillInside&&!dropdown.contains(document.activeElement))setDropdown(dropdown,false);
     },260);
     dropdownCloseTimers.set(dropdown,timer);
+  }
+  function handleDropdownPointerLeave(dropdown,event){
+    if(!hoverCapable())return;
+    if(isDropdownSurface(dropdown,event.relatedTarget)){clearDropdownClose(dropdown);return;}
+    if(!dropdown.contains(document.activeElement))scheduleDropdownClose(dropdown);
   }
   function closeDropdowns(except=null){
     dropdowns.forEach(dropdown=>{
@@ -257,20 +266,16 @@
       const open=!dropdown.classList.contains('is-open');
       closeDropdowns(dropdown);setDropdown(dropdown,open);
     });
-    dropdown.addEventListener('mouseenter',()=>{
+    dropdown.addEventListener('pointerenter',()=>{
       if(hoverCapable()){
         clearDropdownClose(dropdown);
         closeDropdowns(dropdown);setDropdown(dropdown,true);
       }
     });
-    dropdown.addEventListener('mouseleave',()=>{
-      if(hoverCapable()&&!dropdown.contains(document.activeElement))scheduleDropdownClose(dropdown);
-    });
+    dropdown.addEventListener('pointerleave',event=>handleDropdownPointerLeave(dropdown,event));
     if(panel){
-      panel.addEventListener('mouseenter',()=>clearDropdownClose(dropdown));
-      panel.addEventListener('mouseleave',()=>{
-        if(hoverCapable()&&!dropdown.contains(document.activeElement))scheduleDropdownClose(dropdown);
-      });
+      panel.addEventListener('pointerenter',()=>clearDropdownClose(dropdown));
+      panel.addEventListener('pointerleave',event=>handleDropdownPointerLeave(dropdown,event));
     }
     trigger.addEventListener('keydown',event=>{
       if(event.key==='ArrowDown'){event.preventDefault();setDropdown(dropdown,true);dropdown.querySelector('.mega-link')?.focus();}
