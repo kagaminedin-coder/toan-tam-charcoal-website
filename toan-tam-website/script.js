@@ -300,7 +300,12 @@
     else{$('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');}
   });
   document.addEventListener('click',event=>{
-    if(!document.querySelector('.site-header').contains(event.target))closeDropdowns();
+    if(!document.querySelector('.site-header').contains(event.target)){
+      closeDropdowns();
+      if(window.matchMedia('(max-width: 920px)').matches){
+        $('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';
+      }
+    }
     if(!$('siteSearch').contains(event.target)&&!$('mobileSearchToggle').contains(event.target)){
       $('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');
       if(window.matchMedia('(max-width: 920px)').matches)$('siteSearch').classList.remove('is-open');
@@ -310,7 +315,10 @@
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
       event.preventDefault();$('siteSearch').classList.add('is-open');$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';$('siteSearchInput').focus();
     }
-    if(event.key==='Escape'){closeDropdowns();$('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');$('siteSearch').classList.remove('is-open');}
+    if(event.key==='Escape'){
+      closeDropdowns();$('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');$('siteSearch').classList.remove('is-open');
+      if(window.matchMedia('(max-width: 920px)').matches){$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';}
+    }
   });
 
   $('navToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('navToggle').setAttribute('aria-expanded',String(open));$('navToggle').textContent=open?'×':'☰';if(open){$('siteSearch').classList.remove('is-open');$('searchResults').hidden=true;}else closeDropdowns();});
