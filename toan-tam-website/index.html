@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1d3b2e">
+  <meta name="theme-color" content="#f0eee6">
+  <script>try{if(localStorage.getItem('toantam-v6-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <meta name="description" content="TOÀN TÂM giới thiệu than trắng từ gỗ bạch đàn và gỗ cà phê. Xưởng gia đình tại Bình Định, tiếp nhận nhu cầu bán lẻ, bán sỉ và hợp tác thương mại.">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
@@ -14,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>TOÀN TÂM | Than trắng bạch đàn & gỗ cà phê</title>
   <link rel="preload" as="image" href="assets/workshop/eucalyptus-rack.webp">
-  <link rel="stylesheet" href="styles.css?v=6.2">
+  <link rel="stylesheet" href="styles.css?v=6.3">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"TOÀN TÂM White Charcoal","description":"Than trắng từ gỗ bạch đàn và gỗ cà phê; tiếp nhận nhu cầu bán lẻ, bán sỉ và hợp tác thương mại.","telephone":"+84913442436","areaServed":{"@type":"AdministrativeArea","name":"Bình Định, Việt Nam"},"contactPoint":{"@type":"ContactPoint","telephone":"+84913442436","contactType":"sales","availableLanguage":["Vietnamese","English"]}}
   </script>
@@ -27,18 +28,83 @@
       <span class="brand-mark" aria-hidden="true">♨</span>
       <span class="brand-word"><strong>TOÀN TÂM</strong><small>WHITE CHARCOAL</small></span>
     </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+
     <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
-      <a href="#products" data-i18n="navProducts">Sản phẩm</a>
-      <a href="#story" data-i18n="navStory">Về xưởng</a>
-      <a href="#process" data-i18n="navProcess">Quy trình</a>
-      <a href="#wholesale" data-i18n="navWholesale">Bán sỉ</a>
-      <a href="#contact" data-i18n="navContact">Liên hệ</a>
+      <div class="nav-dropdown" data-dropdown="explore">
+        <button class="nav-menu-trigger" type="button" data-menu-trigger aria-expanded="false" aria-controls="exploreMenu">
+          <span data-i18n="navExplore">Khám phá</span><span class="nav-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="mega-panel mega-panel-explore" id="exploreMenu" aria-hidden="true">
+          <div class="mega-panel-heading">
+            <span class="mega-kicker" data-i18n="exploreMenuEyebrow">KHÁM PHÁ</span>
+            <strong data-i18n="exploreMenuTitle">Hai nguồn gỗ, hai dòng than trắng.</strong>
+            <p data-i18n="exploreMenuText">Tìm hiểu sản phẩm, câu chuyện gia đình và hình ảnh tại xưởng TOÀN TÂM.</p>
+          </div>
+          <div class="mega-link-grid">
+            <a class="mega-link" href="#product-eucalyptus"><span class="mega-link-icon">♨</span><span class="mega-link-copy"><strong data-i18n="exploreEucalyptus">Than trắng bạch đàn</strong><small data-i18n="exploreEucalyptusDesc">Dòng than từ gỗ bạch đàn</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#product-coffee"><span class="mega-link-icon">♨</span><span class="mega-link-copy"><strong data-i18n="exploreCoffee">Than trắng gỗ cà phê</strong><small data-i18n="exploreCoffeeDesc">Dòng than từ thân và cành cà phê</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#story"><span class="mega-link-icon">⌂</span><span class="mega-link-copy"><strong data-i18n="exploreStory">Câu chuyện gia đình</strong><small data-i18n="exploreStoryDesc">Tìm hiểu về xưởng TOÀN TÂM</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#gallery"><span class="mega-link-icon">▧</span><span class="mega-link-copy"><strong data-i18n="exploreGallery">Hình ảnh xưởng</strong><small data-i18n="exploreGalleryDesc">Hình ảnh sản phẩm và đóng gói</small></span><span class="mega-link-arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown" data-dropdown="ordering">
+        <button class="nav-menu-trigger" type="button" data-menu-trigger aria-expanded="false" aria-controls="orderingMenu">
+          <span data-i18n="navOrdering">Hướng dẫn đặt hàng</span><span class="nav-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="mega-panel mega-panel-ordering" id="orderingMenu" aria-hidden="true">
+          <div class="mega-panel-heading">
+            <span class="mega-kicker" data-i18n="orderingMenuEyebrow">MUA HÀNG</span>
+            <strong data-i18n="orderingMenuTitle">Gửi yêu cầu rõ ràng, trao đổi thuận tiện.</strong>
+            <p data-i18n="orderingMenuText">Chọn sản phẩm, cung cấp nhu cầu và xác nhận thông tin trực tiếp với TOÀN TÂM.</p>
+          </div>
+          <div class="mega-link-grid">
+            <a class="mega-link" href="#quote-process"><span class="mega-link-icon">01</span><span class="mega-link-copy"><strong data-i18n="orderSteps">Cách gửi yêu cầu</strong><small data-i18n="orderStepsDesc">Ba bước chuẩn bị nội dung báo giá</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#wholesale"><span class="mega-link-icon">▤</span><span class="mega-link-copy"><strong data-i18n="orderWholesale">Bán sỉ & hợp tác</strong><small data-i18n="orderWholesaleDesc">Dành cho nhà hàng, đại lý và đối tác</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#process"><span class="mega-link-icon">◷</span><span class="mega-link-copy"><strong data-i18n="orderProcess">Quy trình tham khảo</strong><small data-i18n="orderProcessDesc">Xem hình ảnh tư liệu các công đoạn</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#faq"><span class="mega-link-icon">?</span><span class="mega-link-copy"><strong data-i18n="orderFaq">Câu hỏi thường gặp</strong><small data-i18n="orderFaqDesc">Giải đáp trước khi gửi yêu cầu</small></span><span class="mega-link-arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <a class="nav-direct" href="#wholesale" data-i18n="navWholesale">Bán sỉ</a>
+
+      <div class="nav-dropdown" data-dropdown="support">
+        <button class="nav-menu-trigger" type="button" data-menu-trigger aria-expanded="false" aria-controls="supportMenu">
+          <span data-i18n="navSupport">Hỗ trợ</span><span class="nav-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="mega-panel mega-panel-support" id="supportMenu" aria-hidden="true">
+          <div class="mega-panel-heading">
+            <span class="mega-kicker" data-i18n="supportMenuEyebrow">HỖ TRỢ KHÁCH HÀNG</span>
+            <strong data-i18n="supportMenuTitle">TOÀN TÂM luôn sẵn sàng trao đổi.</strong>
+            <p data-i18n="supportMenuText">Thông tin sản phẩm, đặt hàng và các chính sách được trình bày minh bạch.</p>
+          </div>
+          <div class="mega-link-grid">
+            <a class="mega-link" href="#story"><span class="mega-link-icon">⌂</span><span class="mega-link-copy"><strong data-i18n="supportAbout">Về chúng tôi</strong><small data-i18n="supportAboutDesc">Câu chuyện xưởng gia đình TOÀN TÂM</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#contact"><span class="mega-link-icon">✉</span><span class="mega-link-copy"><strong data-i18n="supportContact">Liên hệ hỗ trợ</strong><small data-i18n="supportContactDesc">Gọi điện hoặc trao đổi qua Zalo</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#faq-quality"><span class="mega-link-icon">◇</span><span class="mega-link-copy"><strong data-i18n="supportQuality">Chính sách chất lượng & đổi trả</strong><small data-i18n="supportQualityDesc">Thông tin hiện có và nội dung cần xác nhận</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#faq-terms"><span class="mega-link-icon">§</span><span class="mega-link-copy"><strong data-i18n="supportTerms">Điều khoản đặt hàng</strong><small data-i18n="supportTermsDesc">Giá, quy cách và giao nhận theo từng đơn</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="#faq-privacy"><span class="mega-link-icon">▣</span><span class="mega-link-copy"><strong data-i18n="supportPrivacy">Quyền riêng tư</strong><small data-i18n="supportPrivacyDesc">Cách website xử lý thông tin yêu cầu</small></span><span class="mega-link-arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
     </nav>
+
     <div class="header-actions">
+      <form class="site-search" id="siteSearch" role="search" autocomplete="off">
+        <span class="site-search-icon" aria-hidden="true">⌕</span>
+        <input id="siteSearchInput" type="search" placeholder="Tìm sản phẩm, nguồn gỗ..." data-i18n-placeholder="searchPlaceholder" aria-label="Tìm kiếm trên website" aria-controls="searchResults" aria-expanded="false">
+        <kbd>Ctrl K</kbd>
+        <button class="search-submit" type="submit"><span data-i18n="searchAction">Tìm</span><span aria-hidden="true">↗</span></button>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm" hidden></div>
+      </form>
+      <button class="mobile-search-toggle" id="mobileSearchToggle" type="button" aria-label="Mở tìm kiếm">⌕</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang giao diện tối" aria-pressed="false" title="Chuyển giao diện">☾</button>
       <button class="language-toggle" id="languageToggle" aria-label="Chuyển ngôn ngữ">VI <span>/</span> EN</button>
       <button class="header-quote" id="openQuote"><span class="bag-icon">▣</span><span data-i18n="quoteList">Danh sách mua</span><b id="cartCount">0</b></button>
     </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
   </header>
 
   <main id="mainContent">
@@ -78,7 +144,7 @@
       </div>
 
       <div class="product-grid">
-        <article class="product-card" data-product-card="eucalyptus">
+        <article class="product-card" id="product-eucalyptus" data-product-card="eucalyptus">
           <div class="product-media">
             <img src="assets/workshop/eucalyptus-rack.webp" alt="Than trắng bạch đàn xếp trong khay tại xưởng" loading="lazy">
             <span class="media-index">PRODUCT / 01</span>
@@ -93,7 +159,7 @@
           </div>
         </article>
 
-        <article class="product-card" data-product-card="coffee">
+        <article class="product-card" id="product-coffee" data-product-card="coffee">
           <div class="product-media">
             <img src="assets/workshop/coffee-boxes.webp" alt="Than gỗ cà phê được đóng trong thùng tại xưởng" loading="lazy">
             <span class="media-index">PRODUCT / 02</span>
@@ -108,7 +174,7 @@
           </div>
         </article>
       </div>
-      <div class="quote-process">
+      <div class="quote-process" id="quote-process">
         <div class="quote-process-title"><span class="section-kicker" data-i18n="quoteProcessKicker">Cách gửi yêu cầu</span><strong data-i18n="quoteProcessTitle">Trao đổi đơn hàng trong 3 bước</strong></div>
         <div class="quote-step"><b>01</b><span data-i18n="quoteStepOne">Chọn loại than</span></div><span class="quote-arrow">→</span>
         <div class="quote-step"><b>02</b><span data-i18n="quoteStepTwo">Nhập nhu cầu</span></div><span class="quote-arrow">→</span>
@@ -187,6 +253,9 @@
         <details><summary data-i18n="faqTwoQ">Giá sản phẩm được tính như thế nào?</summary><p data-i18n="faqTwoA">Giá chưa được niêm yết cố định trên website. Vui lòng gửi loại than, số lượng và địa điểm nhận để được xác nhận theo nhu cầu.</p></details>
         <details><summary data-i18n="faqThreeQ">Có nhận đơn số lượng lớn hoặc container không?</summary><p data-i18n="faqThreeA">TOÀN TÂM tiếp nhận nhu cầu bán sỉ và container. Số lượng, quy cách, lịch giao và điều kiện vận chuyển cần được xác nhận trực tiếp trước khi chốt.</p></details>
         <details><summary data-i18n="faqFourQ">Website có tự động gửi đơn hàng không?</summary><p data-i18n="faqFourA">Không. Website giúp bạn chuẩn bị nội dung yêu cầu. Bạn sẽ tự gửi nội dung qua Zalo hoặc SMS để TOÀN TÂM tiếp nhận và phản hồi.</p></details>
+        <details id="faq-quality"><summary data-i18n="faqFiveQ">Chính sách chất lượng và đổi trả hiện tại như thế nào?</summary><p data-i18n="faqFiveA">TOÀN TÂM chưa công bố thời hạn bảo hành hoặc đổi trả chung áp dụng cho mọi lô. Vui lòng trao đổi và xác nhận trực tiếp về tình trạng, quy cách, đóng gói và cách xử lý nếu phát sinh sai lệch trước khi chốt đơn.</p></details>
+        <details id="faq-terms"><summary data-i18n="faqSixQ">Khi nào yêu cầu được xem là đơn hàng đã xác nhận?</summary><p data-i18n="faqSixA">Giá, quy cách, số lượng, khả năng cung ứng và giao nhận được trao đổi theo từng yêu cầu. Website chỉ chuẩn bị nội dung tin nhắn; yêu cầu không tự động gửi đi hoặc trở thành đơn hàng đã xác nhận.</p></details>
+        <details id="faq-privacy"><summary data-i18n="faqSevenQ">Website xử lý thông tin cá nhân như thế nào?</summary><p data-i18n="faqSevenA">Danh sách sản phẩm được lưu trong trình duyệt hiện tại. Họ tên, số điện thoại và nội dung bạn nhập chỉ được dùng để tạo tin nhắn trên trang; website không tự gửi dữ liệu này lên máy chủ. Nếu bạn tự gửi qua Zalo hoặc SMS, thông tin sẽ được xử lý theo chính sách của dịch vụ đó.</p></details>
       </div>
     </section>
 
@@ -258,6 +327,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="viewer.js?v=6.2"></script>
-  <script src="script.js?v=6.2"></script>
+  <script src="script.js?v=6.3"></script>
 </body>
 </html>
