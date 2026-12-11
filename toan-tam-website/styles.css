@@ -712,3 +712,26 @@ html[data-theme="dark"] .toast{background:#d4ad7d;color:#203729}
   html[data-theme="dark"] .nav-toggle{background:#24382a;border-color:#405642;color:#e6eee2}
   html[data-theme="dark"] .site-search{background:#1a2a20}
 }
+
+
+/* V6.3 — finishing details for anchors, dark theme and mobile navigation. */
+html{scroll-padding-top:104px}
+html[data-theme="dark"] .section-kicker:not(.section-kicker-light){color:#a9bda4}
+html[data-theme="dark"] .button-dark{background:#2c4432;border-color:#415b45;color:#e8eee5}
+html[data-theme="dark"] .button-dark:hover{background:#38543e}
+html[data-theme="dark"] .text-link,html[data-theme="dark"] .story-contact-link{color:#d8b184}
+html[data-theme="dark"] .story-points>div>span{color:#d4ad7d}
+html[data-theme="dark"] .product-meta{color:#c4a17b}
+html[data-theme="dark"] .product-footer .button{color:#e8eee5}
+html[data-theme="dark"] .heading-rule{background:#d4ad7d}
+html[data-theme="dark"] .quote-process-title .section-kicker{color:#b8c9ae}
+html[data-theme="dark"] .quote-step b{color:#e0b98b}
+html[data-theme="dark"] .faq-list summary:after{color:#d4ad7d}
+html[data-theme="dark"] .media-tag{background:rgba(25,39,30,.94);color:#e6ede3}
+html[data-theme="dark"] .gallery-note{color:#a9b6a7}
+html[data-theme="dark"] .detail-caveat,html[data-theme="dark"] .quote-item small,html[data-theme="dark"] .send-panel-heading small{color:#aab7a8}
+html[data-theme="dark"] .dialog-close,html[data-theme="dark"] .icon-button{background:#2b4030;color:#e7eee3}
+html[data-theme="dark"] .form-grid input,html[data-theme="dark"] .form-grid select,html[data-theme="dark"] .form-grid textarea{background:#142219;color:#e7ece4;border-color:#405441}
+@media(max-width:920px){
+  html{scroll-padding-top:84px}
+}
