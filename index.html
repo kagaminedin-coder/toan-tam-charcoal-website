@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0eee6">
+
+  <meta name="description" content="TOÀN TÂM giới thiệu than trắng bạch đàn và than củi cà phê từ xưởng gia đình tại Bình Định. Tiếp nhận nhu cầu mua lẻ, mua sỉ và hợp tác thương mại.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TOÀN TÂM White Charcoal">
+  <meta property="og:title" content="TOÀN TÂM | Than trắng bạch đàn & than củi cà phê">
+  <meta property="og:description" content="Tìm hiểu than trắng bạch đàn và than trắng gỗ cà phê từ xưởng gia đình TOÀN TÂM.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>TOÀN TÂM | Than trắng bạch đàn & than củi cà phê</title>
+  <link rel="preload" as="image" href="assets/studio/eucalyptus-1.webp">
+  <link rel="stylesheet" href="styles.css?v=6.11.0">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"TOÀN TÂM White Charcoal","description":"Than trắng từ gỗ bạch đàn và gỗ cà phê; tiếp nhận nhu cầu bán lẻ, bán sỉ và hợp tác thương mại.","telephone":"+84913442436","areaServed":{"@type":"AdministrativeArea","name":"Bình Định, Việt Nam"},"contactPoint":{"@type":"ContactPoint","telephone":"+84913442436","contactType":"sales","availableLanguage":["Vietnamese","English"]}}
+  </script>
+  <style>
+    .hero, .products-section {
+      padding-inline: max(5%, calc((100% - 1060px) / 2));
+    }
+    .hero {
+      min-height: 0;
+      padding-block: 42px 56px;
+      gap: clamp(24px, 4vw, 52px);
+    }
+    .hero-copy { padding-left: 0; }
+    .hero h1 { font-size: clamp(38px, 4.1vw, 58px); line-height: 1.05; margin-block: 16px; }
+    .hero-lead { font-size: 14px; line-height: 1.65; }
+    .hero-actions, .hero-footnote { margin-top: 18px; }
+    .hero-image-wrap { height: clamp(250px, 26vw, 334px); }
+    .hero-scroll { left: max(5%, calc((100% - 1060px) / 2)); bottom: 16px; }
+    .products-section { padding-block: clamp(36px, 4vw, 58px); }
+    .products-section .section-heading { margin-bottom: 24px; }
+    .products-section h2 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.06; }
+    .products-section .product-grid { gap: 18px; }
+    .products-section .product-media { aspect-ratio: 16 / 9; }
+    .products-section .product-info { padding: 18px 20px; }
+    .products-section .product-info h3 { font-size: clamp(21px, 2vw, 26px); }
+    .products-section .product-info > p { min-height: 0; }
+    @media (max-width: 760px) {
+      .hero { padding-block: 30px; gap: 20px; }
+      .hero h1 { font-size: clamp(34px, 7vw, 46px); }
+      .hero-visual { width: min(100%, 490px); }
+      .hero-image-wrap { height: auto; aspect-ratio: 16 / 9; }
+    }
+  
+    html[lang="vi"] .customer-reviews [lang="en"], html[lang="vi"] .tt-footer [lang="en"],
+    html[lang="en"] .customer-reviews [lang="vi"], html[lang="en"] .tt-footer [lang="vi"] { display: none; }
+    .product-photo-link { display: block; width: 100%; height: 100%; }
+    .product-photo-link .media-expand { display: grid; place-items: center; z-index: 2; }
+    .product-title-link { color: inherit; text-decoration: none; }
+    .product-title-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .product-photo-link:focus-visible { outline: 3px solid var(--copper); outline-offset: -4px; }
+    .customer-reviews { padding: 56px max(5%, calc((100% - 1060px) / 2)); background: #f7f5ef; color: #193a2d; }
+    .reviews-heading { text-align: center; max-width: 620px; margin: 0 auto 28px; }
+    .reviews-heading h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.15; margin-bottom: 12px; }
+    .reviews-heading p { font-size: 14px; line-height: 1.65; }
+    .reviews-heading .review-status { color: #626e63; font-size: 12px; margin-top: 8px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .review-slot { padding: 20px; border-top: 2px solid #b58450; background: #fff; }
+    .review-stars { color: #987041; font-size: 20px; letter-spacing: 1px; }
+    .review-slot h3 { font-size: 15px; line-height: 1.45; margin: 12px 0 7px; }
+    .review-slot p { font-size: 13px; line-height: 1.6; color: #626e63; }
+    .reviews-contact { display: table; margin: 24px auto 0; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; color: inherit; }
+    .site-footer.tt-footer { display: block; background: #193a2d; color: #dce5db; padding: 42px max(5%, calc((100% - 1060px) / 2)) 20px; font-size: 13px; }
+    .tt-footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1fr; gap: 26px; align-items: start; }
+    .tt-footer-grid > div { min-width: 0; }
+    .tt-footer .footer-brand { margin-bottom: 16px; width: auto; }
+    .tt-footer .brand-word strong, .tt-footer .brand-word small { color: #f7f5ef; }
+    .tt-footer .footer-brand .brand-symbol { background: #f7f5ef; border-radius: 4px; padding: 3px; }
+    .tt-footer h3 { font-size: 15px; color: #fff; margin: 0 0 15px; }
+    .tt-footer p { line-height: 1.75; }
+    .tt-footer-grid > div > a:not(.brand), .tt-footer-grid > div > span { display: block; line-height: 1.55; margin-bottom: 10px; }
+    .tt-footer a { color: inherit; }
+    .tt-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .tt-footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #567268; padding-top: 17px; margin-top: 28px; font-size: 12px; }
+    html[data-theme="dark"] .customer-reviews { background: #142219; color: #f7f5ef; }
+    html[data-theme="dark"] .review-slot { background: #203328; }
+    html[data-theme="dark"] .review-slot p, html[data-theme="dark"] .reviews-heading .review-status { color: #c3d1c2; }
+    html[data-theme="dark"] .review-stars { color: #d5ae7d; }
+    @media (max-width: 920px) {
+      .reviews-grid, .tt-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .customer-reviews { padding-block: 36px; }
+      .reviews-grid, .tt-footer-grid { grid-template-columns: 1fr; }
+      .site-footer.tt-footer { padding-bottom: 90px; }
+    }
+  
+    /* Compact workshop storytelling and practical buying guidance. */
+    html[lang="vi"] :is(.story-section,.tt-guide) [lang="en"],
+    html[lang="en"] :is(.story-section,.tt-guide) [lang="vi"] { display: none; }
+    .hero h1, .story-copy h2, .products-section h2, .reviews-heading h2, .tt-guide h2 { letter-spacing: -.035em; }
+    .story-section { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); min-height: 0; gap: clamp(20px, 4vw, 48px); align-items: center; padding: 42px max(5%, calc((100% - 1060px) / 2)); }
+    .story-image { min-height: 0; height: clamp(260px, 31vw, 420px); border-radius: 6px; }
+    .story-copy { padding: 0; max-width: 620px; }
+    .story-copy h2 { font-size: clamp(27px, 3.4vw, 44px); line-height: 1.18; margin: 12px 0 14px; }
+    .story-copy > p { font-size: 14px; line-height: 1.75; }
+    .story-points { margin-top: 18px; }
+    .story-points > div { padding-block: 9px; }
+    .story-points small { line-height: 1.5; }
+    .story-actions { margin-top: 16px; }
+    .tt-guide { padding: 44px max(5%, calc((100% - 1060px) / 2)); background: #fff; }
+    .tt-guide header { margin-bottom: 20px; }
+    .tt-guide h2 { color: var(--forest); font-size: clamp(27px, 3vw, 38px); margin-bottom: 8px; }
+    .tt-guide header p, .tt-guide details p { font-size: 14px; line-height: 1.7; color: #626e63; }
+    .tt-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .tt-guide details { border-top: 2px solid #b58450; padding: 16px 0; }
+    .tt-guide summary { font-size: 16px; font-weight: 700; cursor: pointer; }
+    .tt-guide details p { margin-top: 12px; }
+    .tt-guide details a { display: inline-block; text-decoration: underline; margin-top: 12px; font-size: 13px; }
+    .customer-reviews { padding-block: 40px; }
+    .reviews-heading h2 { font-size: clamp(26px, 3vw, 36px); }
+    .review-example { font-size: 11px; color: #756044; font-weight: 700; }
+    .review-slot { border: 1px solid #e0dbce; border-top: 2px solid #b58450; border-radius: 6px; padding: 17px; }
+    .review-slot h3 { letter-spacing: -.015em; }
+    .review-slot p { line-height: 1.7; }
+    html[data-theme="dark"] .tt-guide { background: #19291f; }
+    html[data-theme="dark"] .tt-guide h2 { color: #e7eee3; }
+    html[data-theme="dark"] .tt-guide header p, html[data-theme="dark"] .tt-guide details p { color: #c3d1c2; }
+    html[data-theme="dark"] .review-example { color: #d5ae7d; }
+    html[data-theme="dark"] .review-slot { border-color: #627266; border-top-color: #d5ae7d; }
+    @media (max-width: 760px) {
+      .story-section { grid-template-columns: 1fr; padding-block: 30px; }
+      .story-image { height: auto; aspect-ratio: 16 / 10; }
+      .tt-guide-grid { grid-template-columns: 1fr; gap: 5px; }
+      .tt-guide { padding-block: 30px; }
+    }
+  
+    /* A full-width cinematic banner, compact brand introduction and workshop facts. */
+    html[lang="vi"] :is(.tt-banner,.tt-benefits,.tt-stats,.tt-why) [lang="en"],
+    html[lang="en"] :is(.tt-banner,.tt-benefits,.tt-stats,.tt-why) [lang="vi"] { display: none; }
+    .tt-banner { position: relative; display: grid; grid-template-columns: minmax(0,1fr); min-height: 435px; padding: 58px max(5%,calc((100% - 1060px)/2)) 76px; isolation: isolate; overflow: hidden; background: #172c23; }
+    .tt-banner-photos { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+    .tt-banner-photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#12271f 6%,rgba(18,39,31,.96) 27%,rgba(18,39,31,.72) 48%,rgba(18,39,31,.12) 100%); }
+    .tt-banner-photo { position: absolute; inset: 0 0 0 auto; width: 66%; height: 100%; object-fit: cover; object-position: center 48%; opacity: 0; transition: opacity .8s ease; }
+    .tt-banner-photo.is-current { opacity: 1; animation: ttBannerZoom 7s ease-out both; }
+    @keyframes ttBannerZoom { from { transform: scale(1.025); } to { transform: scale(1.07); } }
+    .tt-banner-copy.hero-copy { z-index: 1; max-width: 560px; padding: 0; animation: none; min-width: 0; }
+    .tt-banner .hero-lead { min-height: 3.5em; color: #ecf0e9; font-size: 15px; line-height: 1.7; max-width: 520px; }
+    .tt-banner h1 { font-size: clamp(34px,4.3vw,54px); letter-spacing: -.035em; line-height: 1.12; min-height: 2.24em; color: #fff; }
+    .tt-banner-message[hidden] { display: none !important; }
+    .tt-banner-message:not([hidden]) { animation: ttMessageIn .55s ease-out both; }
+    @keyframes ttMessageIn { from { opacity: .3; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .tt-banner-tools { position: absolute; left: max(5%,calc((100% - 1060px)/2)); right: max(5%,calc((100% - 1060px)/2)); bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #fff; }
+    .tt-banner-dots { display: flex; align-items: center; gap: 8px; }
+    .tt-banner-dots button { height: 36px; min-width: 36px; background: rgba(16,35,24,.5); color: #fff; border: 1px solid #b8c5b7; border-radius: 50%; }
+    .tt-banner-dots [data-banner-slide]::after { content: ""; display: block; margin: auto; width: 8px; height: 8px; border-radius: 50%; background: #d2d9ce; }
+    .tt-banner-dots [aria-pressed="true"]:not(.tt-banner-pause) { border-color: #e5bd8e; }
+    .tt-banner-dots [data-banner-slide][aria-pressed="true"]::after { background: #e5bd8e; }
+    .tt-banner-pause::after { content: ""; display: block; width: 10px; height: 13px; margin: auto; border-inline: 3px solid currentColor; }
+    .tt-banner-pause[aria-pressed="true"]::after { width: 0; height: 0; border: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 10px solid currentColor; }
+    .tt-banner-credit { font-size: 11px; background: #173c2d; padding: 4px 9px; }
+    .tt-benefits.proof-strip { padding: 24px max(5%,calc((100% - 1060px)/2)); grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .tt-benefits .proof-item { padding: 2px 12px; }
+    .tt-benefits .proof-item strong { font-size: 14px; line-height: 1.5; }
+    .tt-benefits .proof-item small { font-size: 12px; line-height: 1.6; }
+    .tt-about-film.story-section { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(22px,4vw,46px); }
+    .tt-about-film .story-copy > p + p { margin-top: 12px; }
+    .tt-film { min-width: 0; }
+    .tt-film video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #172c23; border-radius: 8px; }
+    .tt-film p { font-size: 11px; line-height: 1.6; color: #626e63; margin-top: 10px; }
+    .tt-stats { background: #193a2d; color: #f8f7ef; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; padding: 36px max(5%,calc((100% - 1060px)/2)); text-align: center; }
+    .tt-stats > div { border-left: 1px solid #567268; padding: 12px 8px; }
+    .tt-stats > div:first-child { border-left: 0; }
+    .tt-stats strong { font-size: clamp(36px,4vw,57px); line-height: 1.1; color: #e5bd8e; font-variant-numeric: tabular-nums; }
+    .tt-stats p { font-size: 13px; margin-top: 9px; }
+    .tt-why { background: var(--paper); color: var(--ink); padding: 48px max(5%,calc((100% - 1060px)/2)); }
+    .tt-why h2 { font-size: clamp(27px,3.6vw,42px); letter-spacing: -.035em; margin-bottom: 24px; }
+    .tt-why-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(20px,4vw,48px); align-items: center; }
+    .tt-why-photo { margin: 0; }
+    .tt-why-photo img { display: block; height: clamp(260px,32vw,360px); border-radius: 8px; }
+    .tt-why-photo figcaption { color: #626e63; font-size: 11px; margin-top: 8px; }
+    .tt-why-reasons article { border-bottom: 1px solid var(--line); padding: 14px 0 14px 18px; position: relative; }
+    .tt-why-reasons article::before { content: ""; position: absolute; top: 19px; left: 0; width: 7px; height: 7px; background: #b58450; border-radius: 50%; }
+    .tt-why-reasons h3 { font-size: 17px; letter-spacing: -.015em; margin-bottom: 6px; }
+    .tt-why-reasons p { font-size: 14px; line-height: 1.65; color: var(--muted); }
+    html[data-theme="dark"] .tt-film p, html[data-theme="dark"] .tt-why-photo figcaption { color: #c3d1c2; }
+    @media (max-width: 760px) {
+      .tt-banner { min-height: 410px; padding: 36px 5% 68px; }
+      .tt-banner-photo { width: 100%; }
+      .tt-banner-photos::after { background: linear-gradient(90deg,rgba(15,33,25,.93),rgba(15,33,25,.7)); }
+      .tt-banner h1 { font-size: clamp(32px,7vw,43px); min-height: 0; }
+      .tt-banner .hero-lead { font-size: 14px; }
+      .tt-benefits.proof-strip, .tt-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .tt-stats > div:nth-child(odd) { border-left: 0; }
+      .tt-about-film.story-section, .tt-why-grid { grid-template-columns: 1fr; }
+      .tt-why { padding-block: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tt-banner-photo, .tt-banner-message:not([hidden]) { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="modern-ivory.css?v=1.0.1">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Bỏ qua điều hướng</a>
+  <header class="site-header">
+    <span class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></span>
+
+    <a class="brand" href="#home" aria-label="TOÀN TÂM - Trang chủ">
+      <img class="brand-symbol" src="logo-mark.svg" alt="">
+      <span class="brand-word"><strong>TOÀN TÂM</strong><small>THAN TRẮNG</small></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+      <a class="nav-direct" href="#home" data-nav-section="home" data-i18n="navHome">TRANG CHỦ</a>
+      <a class="nav-direct" href="about.html" data-nav-section="story" data-i18n="navAbout">VỀ CHÚNG TÔI</a>
+
+      <div class="nav-dropdown" data-dropdown="products">
+        <a class="nav-direct nav-products-link" href="products.html" data-nav-section="products" data-i18n="navProducts">SẢN PHẨM</a>
+        <button class="nav-menu-trigger nav-products-toggle" type="button" data-menu-trigger aria-label="Mở danh mục sản phẩm" aria-expanded="false" aria-controls="productsMenu">
+          <span class="nav-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="mega-panel mega-panel-products" id="productsMenu" aria-hidden="true">
+          <div class="mega-link-grid" aria-label="Hai dòng sản phẩm TOÀN TÂM">
+            <a class="mega-link" href="product-detail.html?product=eucalyptus"><span class="mega-link-icon">01</span><span class="mega-link-copy"><strong data-i18n="productsEucalyptus">Than trắng bạch đàn</strong><small data-i18n="productsEucalyptusDesc">Than từ gỗ bạch đàn</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="product-detail.html?product=coffee"><span class="mega-link-icon">02</span><span class="mega-link-copy"><strong data-i18n="productsCoffee">Than củi cà phê</strong><small data-i18n="productsCoffeeDesc">Than làm từ gỗ cà phê</small></span><span class="mega-link-arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-direct" href="faq.html">FAQ</a>
+
+
+      <a class="nav-direct nav-contact-cta" href="contact.html" data-nav-section="contact" data-i18n="navContact">LIÊN HỆ</a>
+    </nav>
+
+    <div class="header-actions">
+      <form class="site-search" id="siteSearch" role="search" autocomplete="off">
+        <span class="site-search-icon" aria-hidden="true">⌕</span>
+        <input id="siteSearchInput" type="search" placeholder="Tìm sản phẩm, nguồn gỗ..." data-i18n-placeholder="searchPlaceholder" aria-label="Tìm kiếm trên website" aria-controls="searchResults" aria-expanded="false">
+        <kbd>Ctrl K</kbd>
+        <button class="search-submit" type="submit"><span data-i18n="searchAction">Tìm</span><span aria-hidden="true">↗</span></button>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm" hidden></div>
+      </form>
+
+      <button class="mobile-search-toggle" id="mobileSearchToggle" type="button" aria-label="Mở tìm kiếm" title="Tìm kiếm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+
+      <button class="language-toggle" id="languageToggle" aria-label="Chuyển ngôn ngữ">VI <span>/</span> EN</button>
+
+      <div class="nav-dropdown header-support" data-dropdown="support">
+        <button class="header-icon-button nav-menu-trigger" type="button" data-menu-trigger aria-label="Mở hỗ trợ khách hàng" title="Hỗ trợ khách hàng" aria-expanded="false" aria-controls="supportMenu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1.5a8 8 0 0 1 16 0V21"></path></svg>
+        </button>
+        <div class="mega-panel mega-panel-support" id="supportMenu" aria-hidden="true">
+          <div class="mega-panel-heading">
+            <span class="mega-kicker" data-i18n="supportMenuEyebrow">HỖ TRỢ KHÁCH HÀNG</span>
+            <strong data-i18n="supportMenuTitle">TOÀN TÂM luôn sẵn sàng trao đổi.</strong>
+            <p data-i18n="supportMenuText">Thông tin sản phẩm, đặt hàng và các chính sách được trình bày minh bạch.</p>
+          </div>
+          <div class="mega-link-grid">
+            <a class="mega-link" href="#story"><span class="mega-link-icon">⌂</span><span class="mega-link-copy"><strong data-i18n="supportAbout">Về chúng tôi</strong><small data-i18n="supportAboutDesc">Câu chuyện xưởng gia đình TOÀN TÂM</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="contact.html"><span class="mega-link-icon">✉</span><span class="mega-link-copy"><strong data-i18n="supportContact">Liên hệ hỗ trợ</strong><small data-i18n="supportContactDesc">Gọi điện hoặc trao đổi qua Zalo</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="faq.html#faq-quality"><span class="mega-link-icon">◇</span><span class="mega-link-copy"><strong data-i18n="supportQuality">Chính sách chất lượng & đổi trả</strong><small data-i18n="supportQualityDesc">Thông tin hiện có và nội dung cần xác nhận</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="faq.html#faq-terms"><span class="mega-link-icon">§</span><span class="mega-link-copy"><strong data-i18n="supportTerms">Điều khoản đặt hàng</strong><small data-i18n="supportTermsDesc">Giá, quy cách và giao nhận theo từng đơn</small></span><span class="mega-link-arrow">↗</span></a>
+            <a class="mega-link" href="faq.html#faq-privacy"><span class="mega-link-icon">▣</span><span class="mega-link-copy"><strong data-i18n="supportPrivacy">Quyền riêng tư</strong><small data-i18n="supportPrivacyDesc">Cách website xử lý thông tin yêu cầu</small></span><span class="mega-link-arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <button class="header-quote" id="openQuote" type="button" aria-label="Mở danh sách yêu cầu báo giá" title="Danh sách yêu cầu báo giá">
+        <svg class="bag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 8H6"></path><circle cx="10" cy="20" r="1.2"></circle><circle cx="18" cy="20" r="1.2"></circle></svg>
+        <b id="cartCount">0</b>
+      </button>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero tt-banner" id="home" aria-label="TOÀN TÂM">
+      <div class="tt-banner-photos" aria-hidden="true">
+        <img class="tt-banner-photo is-current" src="assets/studio/eucalyptus-1.webp" alt="" fetchpriority="high">
+        <img class="tt-banner-photo" src="assets/studio/coffee-1.webp" alt="" loading="lazy">
+        <img class="tt-banner-photo" src="assets/studio/coffee-3.webp" alt="" loading="lazy">
+      </div>
+      <div class="hero-copy tt-banner-copy">
+        <div class="overline"><span class="overline-line"></span><span lang="vi">Xưởng gia đình tại Bình Định</span><span lang="en">Family workshop in Binh Dinh</span></div>
+        <h1><span class="tt-banner-message" data-banner-message="0"><span lang="vi">Than từ gỗ, làm nên giá trị.</span><span lang="en">Wood charcoal, made with care.</span></span><span class="tt-banner-message" data-banner-message="1" hidden><span lang="vi">Hai nguồn gỗ. Nhiều lựa chọn.</span><span lang="en">Two wood sources. More choices.</span></span><span class="tt-banner-message" data-banner-message="2" hidden><span lang="vi">Cùng xây dựng nguồn hàng phù hợp.</span><span lang="en">Find the right charcoal supply.</span></span></h1>
+        <div class="hero-lead"><p class="tt-banner-message" data-banner-message="0"><span lang="vi">Hai dòng than của xưởng gia đình TOÀN TÂM tại Bình Định.</span><span lang="en">Two wood charcoal products from our family workshop in Binh Dinh.</span></p><p class="tt-banner-message" data-banner-message="1" hidden><span lang="vi">Than trắng bạch đàn và than củi cà phê dành cho nhu cầu gia đình, quán nướng và kinh doanh.</span><span lang="en">Eucalyptus white charcoal and coffee wood charcoal for households, BBQ venues and businesses.</span></p><p class="tt-banner-message" data-banner-message="2" hidden><span lang="vi">Trao đổi trực tiếp về nhu cầu mua lẻ và mua sỉ cùng TOÀN TÂM.</span><span lang="en">Discuss retail and wholesale enquiries directly with TOÀN TÂM.</span></p></div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#products"><span data-i18n="exploreProducts">Chọn dòng than</span></a>
+          <a class="button button-quiet" href="about.html"><span lang="vi">Về chúng tôi</span><span lang="en">About us</span></a>
+        </div>
+      </div>
+      <div class="tt-banner-tools">
+        <div class="tt-banner-dots" role="group" aria-label="Chọn hình giới thiệu / Select slide">
+          <button type="button" data-banner-slide="0" aria-label="1: Than trắng bạch đàn / Eucalyptus white charcoal" aria-pressed="true"></button>
+          <button type="button" data-banner-slide="1" aria-label="2: Than củi cà phê / Coffee wood charcoal" aria-pressed="false"></button>
+          <button type="button" data-banner-slide="2" aria-label="3: Than củi cà phê đóng thùng / Coffee wood charcoal packed in a box" aria-pressed="false"></button>
+          <button type="button" class="tt-banner-pause" aria-label="Tạm dừng slideshow / Pause slideshow" aria-pressed="false"></button>
+        </div>
+        
+      </div>
+      <p class="tt-banner-image-note"><span lang="vi">Hình minh họa AI dựa trên mẫu than gia đình.</span><span lang="en">AI illustrations based on family charcoal samples.</span></p>
+    </section>
+
+    <section class="proof-strip tt-benefits" aria-label="Thông tin tổng quan">
+      <div class="proof-item"><div><strong><span lang="vi">Kinh nghiệm thực tế</span><span lang="en">Practical experience</span></strong><small><span lang="vi">5 năm gắn bó với nghề làm than.</span><span lang="en">Five years working with charcoal.</span></small></div></div>
+      <div class="proof-item"><div><strong><span lang="vi">Hai nguồn gỗ</span><span lang="en">Two wood sources</span></strong><small><span lang="vi">Than trắng bạch đàn và than củi cà phê.</span><span lang="en">Eucalyptus white and coffee wood charcoal.</span></small></div></div>
+      <div class="proof-item"><div><strong><span lang="vi">Đa dạng nhu cầu</span><span lang="en">Flexible order enquiries</span></strong><small><span lang="vi">Mua lẻ và mua sỉ.</span><span lang="en">Retail and wholesale.</span></small></div></div>
+      <div class="proof-item"><div><strong><span lang="vi">Trao đổi trực tiếp</span><span lang="en">Direct consultation</span></strong><small><span lang="vi">Báo giá theo quy cách và số lượng.</span><span lang="en">Quotations based on specifications and quantity.</span></small></div></div>
+    </section>
+
+    <section class="story-section tt-about-film" id="story">
+      <div class="story-copy">
+        <span class="section-kicker" data-i18n="storyKicker">Câu chuyện gia đình</span>
+        <h2><span lang="vi">Về TOÀN TÂM</span><span lang="en">About TOÀN TÂM</span></h2>
+        <p><span lang="vi">Từ những nguồn gỗ quen thuộc tại Việt Nam, gia đình TOÀN TÂM đã gắn bó với nghề làm than suốt 5 năm. Tại Bình Định, chúng tôi phát triển hai dòng sản phẩm: than trắng bạch đàn và than củi cà phê.</span><span lang="en">Drawing on familiar wood sources in Vietnam, our family has worked with charcoal for five years. In Binh Dinh, TOÀN TÂM offers eucalyptus white charcoal and coffee wood charcoal.</span></p>
+        <p><span lang="vi">Chúng tôi hướng tới sự chỉn chu từ quy cách sản phẩm đến đóng gói, đặt sự minh bạch và nhu cầu của khách hàng làm nền tảng cho mỗi cuộc trao đổi. Từ bữa nướng gia đình đến đơn hàng kinh doanh, TOÀN TÂM mong muốn trở thành người đồng hành đáng tin cậy.</span><span lang="en">We aim for care in product specifications and packaging, putting clear communication and customer needs at the heart of each enquiry. From home barbecues to business orders, TOÀN TÂM strives to be a dependable partner.</span></p>
+        <div class="story-actions">
+          <a class="button button-primary" href="contact.html"><span lang="vi">Trao đổi nhu cầu</span><span lang="en">Discuss your needs</span></a>
+          <a class="text-link" href="brand-story.html"><span data-i18n="watchBrandStory">Khám phá câu chuyện gia đình</span></a>
+        </div>
+      </div>
+      <div class="tt-film">
+        <video controls playsinline preload="none" poster="assets/workshop/toan-tam-brand-film.jpg" aria-label="Video giới thiệu TOÀN TÂM / TOÀN TÂM brand film">
+          <source src="assets/workshop/toan-tam-brand-film.mp4" type="video/mp4">
+          <a href="assets/workshop/toan-tam-brand-film.mp4"><span lang="vi">Xem video giới thiệu</span><span lang="en">Watch the brand film</span></a>
+        </video>
+        <p><span lang="vi">Hành trình TOÀN TÂM · 36 giây · dựng từ ảnh thực tế của gia đình</span><span lang="en">TOÀN TÂM’s story · 36 seconds · edited from actual family photographs</span></p>
+      </div>
+    </section>
+
+    <section class="tt-stats" aria-label="TOÀN TÂM qua những con số">
+      <div><strong data-stat="5">5</strong><p><span lang="vi">Năm kinh nghiệm</span><span lang="en">Years of experience</span></p></div>
+      <div><strong data-stat="2">2</strong><p><span lang="vi">Dòng than từ gỗ</span><span lang="en">Wood charcoal products</span></p></div>
+      <div><strong data-stat="2">2</strong><p><span lang="vi">Hình thức đặt hàng</span><span lang="en">Order types</span></p></div>
+      <div><strong data-stat="1">1</strong><p><span lang="vi">Xưởng gia đình</span><span lang="en">Family workshop</span></p></div>
+    </section>
+    <section class="tt-why" id="why-us">
+      <h2><span lang="vi">Tại sao chọn TOÀN TÂM?</span><span lang="en">Why choose TOÀN TÂM?</span></h2>
+      <div class="tt-why-grid">
+        <figure class="tt-why-photo"><img src="assets/workshop/coffee-boxes.webp" alt="Than củi cà phê đóng thùng thực tế tại xưởng" loading="lazy"></figure>
+        <div class="tt-why-reasons"><article><h3><a href="about.html#experience"><span lang="vi">5 năm kinh nghiệm thực tế</span><span lang="en">Five years of practical experience</span> <span aria-hidden="true">›</span></a></h3><p><span lang="vi">Kinh nghiệm tích lũy từ từng lô than giúp TOÀN TÂM chú trọng đặc điểm nguyên liệu, hình dạng và cách đóng gói.</span><span lang="en">Experience gained batch by batch informs our attention to wood, shape and packaging.</span></p></article><article><h3><a href="about.html#origins"><span lang="vi">Minh bạch về nguyên liệu</span><span lang="en">Transparent wood origins</span> <span aria-hidden="true">›</span></a></h3><p><span lang="vi">Hai nguồn gỗ đặc trưng, thông tin sản phẩm rõ ràng để khách lựa chọn đúng nhu cầu.</span><span lang="en">Two distinct wood sources with clear product details to support the right choice.</span></p></article><article><h3><a href="about.html#specifications"><span lang="vi">Linh hoạt theo nhu cầu</span><span lang="en">Flexible order specifications</span> <span aria-hidden="true">›</span></a></h3><p><span lang="vi">Trao đổi trực tiếp về kích thước, khối lượng, đóng gói và giao nhận.</span><span lang="en">Discuss sizes, quantities, packaging and delivery directly.</span></p></article><article><h3><a href="about.html#partnership"><span lang="vi">Đồng hành cùng khách hàng</span><span lang="en">Long-term partnership</span> <span aria-hidden="true">›</span></a></h3><p><span lang="vi">Tiếp nhận nhu cầu mua lẻ, nhà hàng và đại lý, hướng tới hợp tác bền vững.</span><span lang="en">Welcoming retail, restaurant and distributor enquiries for lasting cooperation.</span></p></article></div>
+      </div>
+    </section>
+
+    <section class="process-section" id="process">
+      <div class="process-top">
+        <div><span class="section-kicker section-kicker-light" data-i18n="processKicker">Quy trình tham khảo</span><h2 data-i18n="processTitle">Từ nguyên liệu<br><em>đến thành phẩm.</em></h2></div>
+        <p data-i18n="processIntro">Khám phá một số công đoạn qua ảnh tư liệu tham khảo. Đây không phải hồ sơ xác nhận quy trình vận hành hoặc công suất thực tế của xưởng TOÀN TÂM.</p>
+      </div>
+      <div class="process-feature">
+        <div class="process-photo"><img id="processImage" src="assets/documentary/forest.webp" alt="Ảnh tư liệu về rừng bạch đàn" loading="lazy"></div>
+        <div class="process-detail"><span class="process-counter" id="processCounter">01 / 04</span><h3 id="processHeading" data-i18n="processOneTitle">Nguồn nguyên liệu</h3><p id="processDescription" data-i18n="processOneText">Hai dòng sản phẩm được giới thiệu theo nguồn gỗ bạch đàn và gỗ cà phê.</p><div class="process-tabs" role="tablist" aria-label="Các bước tham khảo"><button class="process-tab active" data-stage="0"><span>01</span><b data-i18n="processTabOne">Nguyên liệu</b></button><button class="process-tab" data-stage="1"><span>02</span><b data-i18n="processTabTwo">Chuẩn bị gỗ</b></button><button class="process-tab" data-stage="2"><span>03</span><b data-i18n="processTabThree">Lò nung</b></button><button class="process-tab" data-stage="3"><span>04</span><b data-i18n="processTabFour">Đóng gói</b></button></div></div>
+      </div>
+
+      <div class="process-disclaimer"><span lang="vi">Hình ảnh quy trình tham khảo. <a href="faq.html#photo-credits">Nguồn ảnh</a></span><span lang="en">Reference process images. <a href="faq.html#photo-credits">Image credits</a></span></div>
+    </section>
+
+    <section class="wholesale-section" id="wholesale">
+      <div class="wholesale-copy">
+        <span class="section-kicker" data-i18n="wholesaleKicker">Bán sỉ & hợp tác</span>
+        <h2 data-i18n="wholesaleTitle">Bạn đang tìm nguồn<br><em>than phù hợp?</em></h2>
+        <p data-i18n="wholesaleText">TOÀN TÂM tiếp nhận nhu cầu từ khách hàng cá nhân, nhà hàng, quán nướng, đại lý, nhà phân phối và đối tác thương mại. Thông tin giá, quy cách, số lượng và vận chuyển sẽ được trao đổi theo từng yêu cầu.</p>
+        <div class="buyer-types buying-routes">
+          <button data-buyer="retail"><span>01</span><b data-i18n="routeRetailTitle">Mua lẻ</b><small data-i18n="routeRetailText">Dành cho khách cá nhân, nhu cầu theo kg.</small><i>↗</i></button>
+          <button data-buyer="dealer"><span>02</span><b data-i18n="routeWholesaleTitle">Mua sỉ / hỏi mẫu</b><small data-i18n="routeWholesaleText">Dành cho nhà hàng, đại lý và nhà phân phối.</small><i>↗</i></button>
+          
+        </div>
+        <p class="buyer-route-note" data-i18n="buyerRouteNote">Chọn hình thức phù hợp để mở biểu mẫu yêu cầu. Website chỉ chuẩn bị nội dung trao đổi; chưa nhận thanh toán hoặc xác nhận đơn tự động.</p>
+        <a class="button button-primary" href="contact.html"><span data-i18n="wholesaleCta">Trao đổi nhu cầu</span><span>↗</span></a>
+      </div>
+      <div class="wholesale-visual"><img src="assets/documentary/truck.webp" alt="Ảnh tư liệu tàu container tại cảng Hải Phòng" loading="lazy"><div class="wholesale-note"><span>SUPPLY & LOGISTICS</span><strong data-i18n="wholesaleNote">Thông tin vận chuyển xác nhận theo đơn hàng</strong></div></div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading">
+        <div><span class="section-kicker" data-i18n="productsKicker">DANH MỤC SẢN PHẨM</span><h2 data-i18n="productsTitle">SẢN PHẨM<br><em>NỔI BẬT.</em></h2></div>
+        <div class="section-intro"><p data-i18n="productsIntro">Hai dòng than từ gỗ cà phê và gỗ bạch đàn. Hình minh họa AI dựa trên mẫu than của gia đình; quy cách và tình trạng hàng được xác nhận theo từng lô.</p><span class="heading-rule"></span></div>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card" id="product-eucalyptus" data-product-card="eucalyptus">
+          <div class="product-media">
+            <a class="product-photo-link" href="product-detail.html?product=eucalyptus"><img src="assets/studio/eucalyptus-1.webp" alt="Hình minh họa than trắng bạch đàn" loading="lazy"><span class="media-expand" aria-hidden="true">↗</span></a>
+            
+            
+          </div>
+          <div class="product-info">
+            <div class="product-meta"><span data-i18n="eucalyptusWood">GỖ BẠCH ĐÀN</span><span>01</span></div>
+            <h3><a class="product-title-link" href="product-detail.html?product=eucalyptus" data-product-name="eucalyptus">Than trắng bạch đàn</a></h3>
+            <p data-product-description="eucalyptus">Sản xuất từ gỗ bạch đàn. Quy cách thanh, phân hạng và đóng gói cần xác nhận theo từng lô.</p>
+            <div class="product-footer"><div><small data-i18n="priceLabel">Giá bán</small><strong data-i18n="contactForPrice">Liên hệ báo giá</strong></div><button class="button button-dark" data-add="eucalyptus"><span data-i18n="requestQuote">Thêm vào yêu cầu</span><span>＋</span></button></div>
+          </div>
+        </article>
+
+        <article class="product-card" id="product-coffee" data-product-card="coffee">
+          <div class="product-media">
+            <a class="product-photo-link" href="product-detail.html?product=coffee"><img src="assets/studio/coffee-1.webp" alt="Hình minh họa than củi cà phê" loading="lazy"><span class="media-expand" aria-hidden="true">↗</span></a>
+            
+            
+          </div>
+          <div class="product-info">
+            <div class="product-meta"><span data-i18n="coffeeWood">GỖ CÀ PHÊ</span><span>02</span></div>
+            <h3><a class="product-title-link" href="product-detail.html?product=coffee" data-product-name="coffee">Than củi cà phê</a></h3>
+            <p data-product-description="coffee">Than củi làm từ gỗ cà phê. Hình dạng, kích thước và quy cách đóng gói cần xác nhận theo từng lô.</p>
+            <div class="product-footer"><div><small data-i18n="priceLabel">Giá bán</small><strong data-i18n="contactForPrice">Liên hệ báo giá</strong></div><button class="button button-dark" data-add="coffee"><span data-i18n="requestQuote">Thêm vào yêu cầu</span><span>＋</span></button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tt-faq-teaser" id="faq"><div><h2><span lang="vi">Bạn có câu hỏi về than?</span><span lang="en">Questions about charcoal?</span></h2><p><span lang="vi">Tìm hiểu sản phẩm, quy cách, đặt hàng và giao nhận.</span><span lang="en">Explore products, specifications, ordering and delivery.</span></p></div><a class="button button-primary" href="faq.html"><span lang="vi">Xem câu hỏi thường gặp</span><span lang="en">Read the FAQ</span></a></section>
+
+    <section class="tt-guide" id="charcoal-guide">
+      <header><h2><span lang="vi">Cẩm nang chọn than</span><span lang="en">Charcoal buying guide</span></h2><p><span lang="vi">Thông tin dành cho gia đình, quán nướng và khách mua sỉ.</span><span lang="en">Information for households, BBQ restaurants and wholesale buyers.</span></p></header>
+      <div class="tt-guide-grid">
+        <details><summary><span lang="vi">Bạch đàn và cà phê khác nhau thế nào?</span><span lang="en">Eucalyptus or coffee wood?</span></summary><p><span lang="vi">Hai sản phẩm có nguồn gỗ khác nhau. Khi chọn, hãy trao đổi về kích thước thanh, dạng bếp, nhu cầu sử dụng và quy cách của lô hàng.</span><span lang="en">The products come from different wood sources. Discuss stick size, grill type, intended use and batch specifications when choosing.</span></p><a href="#products"><span lang="vi">Xem hai dòng sản phẩm</span><span lang="en">Explore both products</span></a></details>
+        <details><summary><span lang="vi">Cần chuẩn bị gì khi mua than số lượng lớn?</span><span lang="en">What to prepare for a bulk order?</span></summary><p><span lang="vi">Cho TOÀN TÂM biết loại than, số lượng dự kiến, quy cách đóng gói và địa điểm nhận. Các thông tin này giúp hai bên trao đổi báo giá và giao nhận cụ thể.</span><span lang="en">Tell TOÀN TÂM your preferred product, estimated quantity, packaging and destination so both sides can discuss pricing and delivery.</span></p><a href="#wholesale"><span lang="vi">Trao đổi nhu cầu bán sỉ</span><span lang="en">Discuss wholesale needs</span></a></details>
+        <details><summary><span lang="vi">Làm sao để nhận báo giá phù hợp?</span><span lang="en">How to request a quotation?</span></summary><p><span lang="vi">Chọn sản phẩm và số lượng, gửi yêu cầu qua kênh liên hệ. TOÀN TÂM sẽ trao đổi thông tin theo nhu cầu và từng lô hàng.</span><span lang="en">Select a product and quantity, then send a request through our contact channels. TOÀN TÂM will discuss the details based on your needs and the batch.</span></p><a href="contact.html"><span lang="vi">Gửi yêu cầu báo giá</span><span lang="en">Request a quotation</span></a></details>
+      </div>
+    </section>
+    <section class="customer-reviews" id="reviews">
+      <div class="reviews-heading">
+        <h2><span lang="vi">Nhu cầu khách hàng</span><span lang="en">Customer needs</span></h2>
+        <p><span lang="vi">Lắng nghe nhu cầu để tư vấn đúng sản phẩm và xây dựng quan hệ lâu dài.</span><span lang="en">Listening to customer needs to recommend the right products and build long-term relationships.</span></p>
+        <p class="review-status"><span lang="vi">Các nhân vật giả định và ảnh chân dung AI, thể hiện nhu cầu mua hàng phổ biến.</span><span lang="en">Fictional profiles with AI-generated portraits showing common purchasing needs.</span></p>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-slot">
+          <div class="tt-review-person"><img class="tt-avatar" src="assets/studio/avatar-minh.webp" alt="" loading="lazy"><div><h3><span lang="vi">Anh Minh</span><span lang="en">Minh</span></h3><small><span lang="vi">Nhà hàng / quán nướng</span><span lang="en">Restaurant / BBQ venue</span></small></div></div>
+          <p><span lang="vi">Tôi mong tìm được loại than phù hợp với bếp nướng, được tư vấn quy cách và số lượng dễ dàng.</span><span lang="en">I would like charcoal suited to my grill, with clear advice on specifications and quantities.</span></p>
+        </article>
+        <article class="review-slot">
+          <div class="tt-review-person"><img class="tt-avatar" src="assets/studio/avatar-lan.webp" alt="" loading="lazy"><div><h3><span lang="vi">Chị Lan</span><span lang="en">Lan</span></h3><small><span lang="vi">Đại lý phân phối</span><span lang="en">Distributor</span></small></div></div>
+          <p><span lang="vi">Điều tôi quan tâm là nguồn hàng, cách đóng gói và thông tin rõ ràng để lên kế hoạch nhập hàng.</span><span lang="en">Clear supply, packaging and product information would help me plan my purchases.</span></p>
+        </article>
+        <article class="review-slot">
+          <div class="tt-review-person"><img class="tt-avatar" src="assets/studio/avatar-hoang.webp" alt="" loading="lazy"><div><h3><span lang="vi">Anh Hoàng</span><span lang="en">Hoang</span></h3><small><span lang="vi">Khách mua lẻ</span><span lang="en">Retail customer</span></small></div></div>
+          <p><span lang="vi">Tôi muốn chọn đúng loại than cho bữa nướng gia đình và được hướng dẫn khi đặt mua.</span><span lang="en">I would like help choosing the right charcoal for a family barbecue and placing an order.</span></p>
+        </article>
+        <article class="review-slot">
+          <div class="tt-review-person"><img class="tt-avatar" src="assets/studio/avatar-huong.webp" alt="" loading="lazy"><div><h3><span lang="vi">Chị Hương</span><span lang="en">Huong</span></h3><small><span lang="vi">Đối tác mua sỉ</span><span lang="en">Wholesale partner</span></small></div></div>
+          <p><span lang="vi">Tôi ưu tiên trao đổi rõ về từng lô hàng, số lượng và phương án vận chuyển để hợp tác lâu dài.</span><span lang="en">I value clear discussions on each batch, quantity and transport for long-term cooperation.</span></p>
+        </article>
+      </div>
+      <a class="reviews-contact" href="contact.html"><span lang="vi">Gửi góp ý cho TOÀN TÂM</span><span lang="en">Send feedback to TOÀN TÂM</span></a>
+    </section>
+
+    <section class="contact-section" id="contact-callout">
+      <div class="contact-backdrop">TOÀN TÂM</div>
+      <div class="contact-inner">
+        <span class="section-kicker section-kicker-light" data-i18n="contactKicker">Liên hệ</span>
+        <h2 data-i18n="contactTitle">Cùng trao đổi<br><em>nhu cầu của bạn.</em></h2>
+        <p data-i18n="contactText">Chọn loại than, cho biết số lượng dự kiến và nơi nhận hàng. TOÀN TÂM sẽ trao đổi để xác nhận thông tin phù hợp.</p>
+        <div class="contact-actions"><a class="button button-light" href="contact.html"><span data-i18n="openContactPage">Mở trang liên hệ</span><span>↗</span></a><button class="button button-outline-light" id="contactQuote"><span data-i18n="createRequest">Tạo yêu cầu báo giá</span><span>↗</span></button><a class="button button-outline-light" href="https://zalo.me/0867795377" target="_blank" rel="noopener"><span>◉</span> Zalo</a><a class="button button-outline-light" href="tel:+84913442436"><span>☎</span> 0913 442 436</a></div>
+        <div class="contact-channels"><div><small>ZALO</small><strong>0867 795 377</strong></div><div><small>SMS / PHONE</small><strong>0913 442 436</strong></div><div><small>LOCATION</small><strong data-i18n="locationLabel">Khu vực Bình Định, Việt Nam</strong></div></div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="site-footer tt-footer">
+    <div class="tt-footer-grid">
+      <div class="tt-footer-about">
+        <a class="brand footer-brand" href="#home"><img class="brand-symbol" src="logo-mark.svg" alt=""><span class="brand-word"><strong>TOÀN TÂM</strong><small>CHARCOAL &amp; BBQ</small></span></a>
+        <p><span lang="vi">TOÀN TÂM là thương hiệu than từ xưởng gia đình tại Bình Định. Chúng tôi giới thiệu hai dòng than từ gỗ bạch đàn và gỗ cà phê, phục vụ khách mua lẻ, nhà hàng, đại lý và đối tác thương mại.</span><span lang="en">TOÀN TÂM is a family-workshop charcoal brand in Binh Dinh, Vietnam. We offer eucalyptus and coffee wood charcoal for retail customers, restaurants, distributors and trade partners.</span></p>
+      </div>
+      <div><h3><span lang="vi">Khám phá</span><span lang="en">Explore</span></h3>
+        <a href="#story"><span lang="vi">Về chúng tôi</span><span lang="en">About us</span></a>
+        <a href="#why-us"><span lang="vi">Vì sao chọn TOÀN TÂM</span><span lang="en">Why choose TOÀN TÂM</span></a>
+
+        <a href="#process"><span lang="vi">Quy trình sản xuất</span><span lang="en">Production process</span></a>
+        <a href="#charcoal-guide"><span lang="vi">Cẩm nang chọn than</span><span lang="en">Charcoal buying guide</span></a>
+        <a href="#wholesale"><span lang="vi">Bán sỉ & hợp tác</span><span lang="en">Wholesale & partnerships</span></a>
+      </div>
+      <div><h3><span lang="vi">Sản phẩm & hỗ trợ</span><span lang="en">Products & support</span></h3>
+        <a href="product-detail.html?product=eucalyptus"><span lang="vi">Than trắng bạch đàn</span><span lang="en">Eucalyptus white charcoal</span></a>
+        <a href="product-detail.html?product=coffee"><span lang="vi">Than củi cà phê</span><span lang="en">Coffee wood charcoal</span></a>
+        <a href="faq.html"><span lang="vi">Hướng dẫn mua hàng</span><span lang="en">Ordering guide</span></a>
+        <a href="faq.html#faq-quality"><span lang="vi">Chất lượng & đổi trả</span><span lang="en">Quality & returns</span></a>
+        <a href="faq.html#faq-privacy"><span lang="vi">Bảo mật thông tin</span><span lang="en">Privacy</span></a>
+      </div>
+      <div><h3><span lang="vi">Thông tin liên hệ</span><span lang="en">Contact information</span></h3>
+        <span data-i18n="footerLocation">Khu vực Bình Định · Việt Nam</span>
+        <a href="tel:+84913442436"><span lang="vi">Gọi điện: 0913 442 436</span><span lang="en">Phone: 0913 442 436</span></a>
+        <a href="https://zalo.me/0867795377">Zalo: 0867 795 377</a>
+        <a href="contact.html"><span lang="vi">Liên hệ báo giá</span><span lang="en">Request a quotation</span></a>
+      </div>
+    </div>
+    <div class="tt-footer-bottom">
+      <span>© <span id="year"></span> TOÀN TÂM</span>
+      <a class="admin-link" href="admin.html">Quản trị · Beta</a>
+    </div>
+  </footer>
+
+  <div class="mobile-dock"><a href="tel:+84913442436">☎ <span data-i18n="callNow">Gọi điện</span></a><button id="mobileQuote"><span data-i18n="quoteList">Danh sách mua</span> <b id="mobileCartCount">0</b></button></div>
+
+  <dialog class="quote-dialog" id="quoteDialog">
+    <div class="dialog-header"><div><span class="section-kicker">QUOTE REQUEST</span><h2 data-i18n="quoteDialogTitle">Yêu cầu báo giá</h2></div><button class="dialog-close" data-close="quoteDialog" aria-label="Đóng">×</button></div>
+    <p class="dialog-intro" data-i18n="quoteDialogIntro">Chọn sản phẩm và nhập thông tin cơ bản. Website chỉ chuẩn bị nội dung để bạn tự gửi qua Zalo hoặc SMS.</p>
+    <div id="quoteItems" class="quote-items"></div>
+    <form id="quoteForm" class="quote-form">
+      <div class="form-grid">
+        <label><span data-i18n="yourName">Họ tên *</span><input id="customerName" name="name" autocomplete="name" required></label>
+        <label><span data-i18n="yourPhone">Số điện thoại *</span><input id="customerPhone" name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label><span data-i18n="buyerType">Bạn là</span><select id="buyerType" name="buyer"><option value="retail" data-i18n="buyerOne">Khách hàng cá nhân</option><option value="restaurant" data-i18n="buyerTwo">Nhà hàng / quán nướng</option><option value="dealer" data-i18n="buyerThree">Đại lý / nhà phân phối</option><option value="container" data-i18n="buyerFour">Nhu cầu container</option></select></label>
+      <p class="buyer-guidance" id="buyerGuidance" aria-live="polite">Nhập loại than, số lượng dự kiến và nơi nhận hàng.</p>
+      <label id="businessNameField" hidden><span>Tên doanh nghiệp / nhà hàng (nếu có)</span><input id="businessName" name="company" autocomplete="organization"></label>
+      <label id="destinationPortField" hidden><span>Cảng đến (nếu có)</span><input id="destinationPort" name="port"></label>
+      <label><span data-i18n="deliveryLocation">Địa điểm nhận hàng</span><input id="deliveryLocation" name="location" autocomplete="address-level2"></label>
+      <label><span data-i18n="extraNotes">Yêu cầu thêm</span><textarea id="extraNotes" name="notes" rows="3"></textarea></label>
+      <button class="button button-primary form-submit" type="submit"><span data-i18n="prepareMessage">Tạo nội dung yêu cầu</span><span>↗</span></button>
+    </form>
+    <div class="send-panel" id="sendPanel" hidden>
+      <div class="send-panel-heading"><span>✓</span><div><strong data-i18n="messageReady">Nội dung đã sẵn sàng</strong><small data-i18n="messageReadySub">Bạn kiểm tra rồi tự gửi cho TOÀN TÂM nhé.</small></div></div>
+      <textarea id="preparedMessage" rows="8" readonly aria-label="Nội dung yêu cầu đã tạo"></textarea>
+      <div class="send-actions"><button class="button button-dark" id="copyMessage" type="button" data-i18n="copyMessage">Sao chép nội dung</button><a class="button button-zalo" href="https://zalo.me/0867795377" target="_blank" rel="noopener" id="openZalo" data-i18n="openZalo">Mở Zalo ↗</a><a class="button button-sms" id="openSms" href="#" data-i18n="openSms">SMS ↗</a></div>
+      <p class="send-note" data-i18n="manualSendNote">Website không tự gửi đơn và không lưu thông tin khách hàng lên máy chủ.</p>
+    </div>
+  </dialog>
+
+  <dialog class="detail-dialog" id="detailDialog">
+    <div class="dialog-header"><div><span class="section-kicker" data-i18n="productDetail">PRODUCT DETAIL</span><h2 id="detailTitle">Than trắng bạch đàn</h2></div><button class="dialog-close" data-close="detailDialog" aria-label="Đóng">×</button></div>
+    <div class="detail-image"><img id="detailPhoto" src="assets/workshop/eucalyptus-white-charcoal.webp" alt="Ảnh sản phẩm"><div id="productModel" data-product="eucalyptus" hidden><canvas id="charcoalCanvas"></canvas></div><span class="image-caption detail-caption" id="detailImageCaption">Ảnh sản phẩm thực tế</span></div>
+    <div class="viewer-toolbar"><button class="viewer-tab active" id="photoMode" type="button" data-i18n="photoMode">Ảnh chụp</button><button class="viewer-tab" id="modelMode" type="button" data-i18n="modelMode">Mô hình 3D minh họa</button><div class="viewer-controls" id="viewerControls" hidden><button type="button" data-view="left" aria-label="Xoay trái">↶</button><button type="button" data-view="right" aria-label="Xoay phải">↷</button><button type="button" data-view="out" aria-label="Thu nhỏ">−</button><button type="button" data-view="in" aria-label="Phóng to">＋</button><button type="button" data-view="reset" data-i18n="resetView">Đặt lại</button></div></div>
+    <p class="detail-description" id="detailDescription"></p>
+    <div class="detail-facts" id="detailFacts" aria-label="Thông tin sản phẩm"></div>
+    <p class="detail-caveat" data-i18n="modelDisclaimer">Mô hình 3D là hình minh họa tạo bằng đồ họa, không phải bản quét hoặc kích thước đo thực tế của sản phẩm.</p>
+    <button class="button button-primary detail-add" id="detailAdd"><span data-i18n="requestQuote">Thêm vào yêu cầu</span><span>＋</span></button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="viewer.js?v=6.2"></script>
+  <script src="script.js?v=6.11.0"></script>
+  <script>
+    (() => {
+      const banner = document.querySelector('.tt-banner');
+      const photos = [...banner.querySelectorAll('.tt-banner-photo')];
+      const messages = [...banner.querySelectorAll('[data-banner-message]')];
+      const dots = [...banner.querySelectorAll('[data-banner-slide]')];
+      const pause = banner.querySelector('.tt-banner-pause');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let active = 0;
+      let stopped = reducedMotion.matches;
+      let visible = true;
+      let timer;
+      function show(index) {
+        active = (index + photos.length) % photos.length;
+        photos.forEach((photo, i) => photo.classList.toggle('is-current', i === active));
+        messages.forEach(message => { message.hidden = Number(message.dataset.bannerMessage) !== active; });
+        dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === active)));
+      }
+      function schedule() {
+        clearInterval(timer);
+        if (!stopped && visible && !document.hidden) timer = setInterval(() => show(active + 1), 6500);
+      }
+      function updatePause() {
+        pause.setAttribute('aria-pressed', String(stopped));
+        pause.setAttribute('aria-label', stopped ? 'Tiếp tục slideshow / Play slideshow' : 'Tạm dừng slideshow / Pause slideshow');
+      }
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); schedule(); }));
+      pause.addEventListener('click', () => { stopped = !stopped; updatePause(); schedule(); });
+      document.addEventListener('visibilitychange', schedule);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }).observe(banner);
+      }
+      reducedMotion.addEventListener('change', () => { stopped = reducedMotion.matches; updatePause(); schedule(); });
+      updatePause();
+      schedule();
+      if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+        const stats = document.querySelector('.tt-stats');
+        const observer = new IntersectionObserver(entries => {
+          if (!entries[0].isIntersecting) return;
+          observer.disconnect();
+          const start = performance.now();
+          const counters = [...stats.querySelectorAll('[data-stat]')];
+          function count(now) {
+            const progress = Math.min(1, (now - start) / 850);
+            counters.forEach(counter => { counter.textContent = Math.round(Number(counter.dataset.stat) * progress); });
+            if (progress < 1) requestAnimationFrame(count);
+          }
+          requestAnimationFrame(count);
+        }, { threshold: .25 });
+        observer.observe(stats);
+      }
+    })();
+  </script>
+</body>
+</html>

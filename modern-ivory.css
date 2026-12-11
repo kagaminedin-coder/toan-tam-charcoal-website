@@ -224,6 +224,4 @@ html[lang="vi"] .tt-banner-image-note [lang="en"], html[lang="en"] .tt-banner-im
   .tt-banner-photo,.tt-banner-message:not([hidden]) { animation: none !important; transition: none !important; }
 }
 
-/* Keep the contact CTA readable on every page, including detail navigation. */
-header .main-nav a.nav-contact-cta, header .main-nav a.nav-contact-cta:hover, header .main-nav a.nav-contact-cta:focus-visible { color: #fff !important; }
-header a.nav-contact-cta { color: #fff !important; }
+.product-detail-page .site-header .main-nav a.nav-direct.nav-contact-cta, .site-header .main-nav a.nav-direct.nav-contact-cta { color: #fff !important; }
