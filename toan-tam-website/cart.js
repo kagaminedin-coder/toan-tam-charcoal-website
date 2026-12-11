@@ -56,7 +56,7 @@
       return `<div class="tt-cart-row" data-cart-row="${id}">
         <img src="${p.photo}" alt="">
         <div class="tt-cart-row-main"><strong>${p.name}</strong><small>12.000đ / kg</small>
-          <div class="tt-cart-row-controls"><input type="number" min="${unit==='ton'?'0.01':'1'}" step="${unit==='ton'?'0.01':'1'}" value="${qty}" data-cart-qty="${id}" aria-label="Số lượng">
+          <div class="tt-cart-row-controls"><input type="number" min="${unit==='ton'?'0.001':'1'}" step="${unit==='ton'?'0.001':'1'}" value="${qty}" data-cart-qty="${id}" aria-label="Số lượng">
           <select data-cart-unit="${id}" aria-label="Đơn vị"><option value="kg" ${unit==='kg'?'selected':''}>kg</option><option value="ton" ${unit==='ton'?'selected':''}>tấn</option></select></div>
         </div>
         <button class="tt-cart-remove" type="button" data-cart-remove="${id}" aria-label="Xóa sản phẩm">×</button>
@@ -81,7 +81,7 @@
   }
   function add(id,qty=1,unit='kg'){
     if(!products[id])return;
-    const amount=Math.max(1,Number(qty)||1),existing=cart[id];
+    const amount=Math.max(unit==='ton'?.001:1,Number(qty)||1),existing=cart[id];
     if(existing){
       if((existing.unit||'kg')===unit)existing.qty=(Number(existing.qty)||0)+amount;
       else{
@@ -106,7 +106,7 @@
   });
   drawer.addEventListener('change',event=>{
     const qty=event.target.closest('[data-cart-qty]');
-    if(qty){const id=qty.dataset.cartQty;if(cart[id])cart[id].qty=Math.max(cart[id].unit==='ton'?.01:1,Number(qty.value)||1);persist();return;}
+    if(qty){const id=qty.dataset.cartQty;if(cart[id])cart[id].qty=Math.max(cart[id].unit==='ton'?.001:1,Number(qty.value)||1);persist();return;}
     const unit=event.target.closest('[data-cart-unit]');
     if(unit){const id=unit.dataset.cartUnit;if(cart[id]){const old=cart[id].unit||'kg',next=unit.value;if(old!==next){const kg=(Number(cart[id].qty)||1)*(old==='ton'?1000:1);cart[id]={qty:kg/(next==='ton'?1000:1),unit:next};}}persist();}
   });

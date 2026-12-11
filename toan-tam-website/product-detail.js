@@ -60,10 +60,10 @@
     $('detailLineTotal').textContent=money(12000*kg);
   }
   function showToast(message){const node=$('detailToast');node.textContent=message;node.classList.add('is-visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('is-visible'),2100);}
-  $('quantityMinus').addEventListener('click',()=>{quantity=Math.max(unit==='ton'?.01:1,quantity-(unit==='ton'?.01:1));$('productQuantity').value=quantity;updateLineTotal();});
-  $('quantityPlus').addEventListener('click',()=>{quantity+=unit==='ton'?.01:1;$('productQuantity').value=quantity;updateLineTotal();});
-  $('productQuantity').addEventListener('change',()=>{quantity=Math.max(unit==='ton'?.01:1,Number($('productQuantity').value)||1);$('productQuantity').value=quantity;updateLineTotal();});
-  $('productUnit').addEventListener('change',()=>{unit=$('productUnit').value;quantity=unit==='ton'?Math.max(.01,quantity/1000):Math.max(1,quantity*1000);$('productQuantity').step=unit==='ton'?'0.01':'1';$('productQuantity').min=unit==='ton'?'0.01':'1';$('productQuantity').value=quantity;updateLineTotal();});
+  $('quantityMinus').addEventListener('click',()=>{quantity=Math.max(unit==='ton'?.001:1,quantity-(unit==='ton'?.001:1));$('productQuantity').value=quantity;updateLineTotal();});
+  $('quantityPlus').addEventListener('click',()=>{quantity+=unit==='ton'?.001:1;$('productQuantity').value=quantity;updateLineTotal();});
+  $('productQuantity').addEventListener('change',()=>{quantity=Math.max(unit==='ton'?.001:1,Number($('productQuantity').value)||1);$('productQuantity').value=quantity;updateLineTotal();});
+  $('productUnit').addEventListener('change',()=>{unit=$('productUnit').value;quantity=unit==='ton'?Math.max(.001,quantity/1000):Math.max(1,quantity*1000);$('productQuantity').step=unit==='ton'?'0.001':'1';$('productQuantity').min=unit==='ton'?'0.001':'1';$('productQuantity').value=quantity;updateLineTotal();});
   $('addToCartButton').addEventListener('click',()=>{window.ToanTamCart.add(key,quantity,unit);});
   $('buyNowButton').addEventListener('click',()=>{window.ToanTamCart.add(key,quantity,unit);window.ToanTamCart.open({checkout:true});});
   $('detailThumbnails').addEventListener('click',event=>{
