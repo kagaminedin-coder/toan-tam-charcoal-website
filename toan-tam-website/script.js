@@ -22,7 +22,7 @@
     searchPlaceholder:'Search products, wood sources...',searchAction:'Search',
     heroOverline:'Family workshop · Wood-based charcoal',heroTitle:'Two charcoal lines<br><em>from natural wood.</em>',heroLead:'TOÀN TÂM introduces eucalyptus white charcoal and coffee wood charcoal for retail, wholesale and business enquiries.',
     exploreProducts:'Choose a charcoal line',requestQuote:'Request a quote',heroFootnote:'Family workshop in Binh Dinh · Retail & wholesale',realWorkshopPhoto:'Real workshop photo',twoWoodSources:'TWO WOOD SOURCES',
-    productsKicker:'Featured products',storyKicker:'Our family workshop',galleryKicker:'Workshop photographs',processKicker:'Reference process',wholesaleKicker:'Retail, wholesale & partnerships',faqKicker:'Common questions',contactKicker:'Talk with us',quoteProcessKicker:'How to enquire',
+    productsKicker:'Featured products',storyKicker:'Our family workshop',galleryKicker:'Workshop photographs',processKicker:'The charcoal journey',wholesaleKicker:'Retail, wholesale & partnerships',faqKicker:'Common questions',contactKicker:'Talk with us',quoteProcessKicker:'How to enquire',
     proofOneTitle:'Family workshop',proofOneText:'Binh Dinh region',proofTwoTitle:'Two charcoal lines',proofTwoText:'Eucalyptus & coffee wood',proofThreeTitle:'Retail & wholesale',proofThreeText:'Batch-based enquiries',proofFourTitle:'Direct quotation',proofFourText:'Confirmed to your needs',
     productsTitle:'Featured<br><em>charcoal lines.</em>',productsIntro:'Two charcoal lines made from coffee and eucalyptus wood. AI illustrations are based on family product samples; specifications and availability are confirmed by batch.',
     workshopPhoto:'Workshop photo',productPhoto:'REAL PRODUCT PHOTO',eucalyptusBadge:'WHITE CHARCOAL',coffeeBadge:'COFFEE WOOD CHARCOAL',eucalyptusWood:'EUCALYPTUS WOOD',coffeeWood:'COFFEE WOOD',woodSource:'WOOD SOURCE',priceLabel:'Price',contactForPrice:'Contact for a quote',addToQuote:'Add to enquiry',quoteProcessTitle:'A simple 3-step enquiry',quoteStepOne:'Choose a product',quoteStepTwo:'Enter your needs',quoteStepThree:'Confirm directly',
@@ -30,7 +30,7 @@
     storyPointOne:'Clear product information',storyPointOneText:'Distinguish the two wood sources and reference images.',storyPointTwo:'Batch-based confirmation',storyPointTwoText:'Price, specifications and availability are discussed directly.',storyPointThree:'Different customer needs',storyPointThreeText:'Individuals, restaurants, dealers and business partners.',talkToUs:'Talk to TOÀN TÂM',
     galleryTitle:'Scenes from the<br><em>family workshop.</em>',galleryIntro:'A selection of product and packing photos supplied by the family. Photos are for reference and do not replace batch-specific specification confirmation.',
     galleryOne:'Eucalyptus white charcoal',galleryTwo:'Product close-up',galleryThree:'Carton arrangement',galleryFour:'Packed cartons',galleryFive:'Coffee wood charcoal',galleryNote:'Workshop photos supplied by the family. Product details, specifications and supply availability must be confirmed directly.',
-    processTitle:'From raw material<br><em>to finished charcoal.</em>',processIntro:'Explore selected stages through reference photographs. These images do not verify the operating process or actual production capacity of the TOÀN TÂM workshop.',
+    processTitle:'From wood sources<br><em>to finished batches.</em>',processIntro:'Discover wood origins, carbonisation and packing. These photographs show actual family products, not kiln footage.',
     referenceImage:'Reference photograph',processDisclaimer:'Reference photographs are credited at the bottom of this page. Do not use them to infer production capacity, technical specifications or product certifications.',
     wholesaleTitle:'Looking for a suitable<br><em>charcoal source?</em>',wholesaleText:'TOÀN TÂM welcomes enquiries from individual customers, restaurants, BBQ venues, dealers, distributors and trade partners. Prices, specifications, quantities and delivery details are discussed for each request.',
     buyerOne:'Individual customer',buyerTwo:'Restaurant / BBQ',buyerThree:'Dealer / distributor',buyerFour:'Container enquiry',routeRetailTitle:'Retail purchase',routeRetailText:'For individual customers buying by kilogram.',routeWholesaleTitle:'Wholesale / sample enquiry',routeWholesaleText:'For restaurants, dealers and distributors.',routeContainerTitle:'Container enquiry',routeContainerText:'Discuss quantity, packaging and destination port.',buyerRouteNote:'Choose a route to open the enquiry form. The website prepares a message; it does not take payment or confirm an order automatically.',wholesaleCta:'Discuss your requirements',wholesaleNote:'Delivery details are confirmed for each order',
@@ -56,17 +56,12 @@
     processTwoTitle:'Wood preparation',processTwoText:'A reference photograph of wood prepared before the kiln stage.',
     processThreeTitle:'Kiln stage',processThreeText:'A documentary image illustrating a charcoal kiln stage; not a record of TOÀN TÂM operations.',
     processFourTitle:'Sorting and packing',processFourText:'A family workshop photo showing an example of charcoal arrangement and carton packing.',
-    processTabOne:'Wood sources',processTabTwo:'Preparation',processTabThree:'Kiln',processTabFour:'Packing',
+    processTabOne:'Wood sources',processTabTwo:'Carbonisation & cooling',processTabThree:'Specifications',processTabFour:'Packing',
     themeToLight:'Switch to light mode',themeToDark:'Switch to dark mode',
     noSearchResults:'No matching content. Try “eucalyptus” or “coffee wood”.',
     searchResultProducts:'Product information',searchResultStory:'About the workshop',searchResultGallery:'Workshop photographs',searchResultProcess:'Reference process',searchResultWholesale:'Wholesale information',searchResultFaq:'Frequently asked questions',searchResultContact:'Contact TOÀN TÂM'
   };
-  const stages = [
-    {image:'assets/documentary/forest.webp',alt:'Reference photograph of eucalyptus trees',titleVi:'Nguồn nguyên liệu',titleEn:'Wood sources',descVi:'Hai dòng sản phẩm được giới thiệu theo nguồn gỗ bạch đàn và gỗ cà phê.',descEn:'The two product lines are identified by eucalyptus wood and coffee wood.'},
-    {image:'assets/documentary/logs.webp',alt:'Reference photograph of cut eucalyptus logs',titleVi:'Chuẩn bị gỗ',titleEn:'Wood preparation',descVi:'Ảnh tư liệu minh họa gỗ được chuẩn bị trước công đoạn nung.',descEn:'A reference photograph of wood prepared before the kiln stage.'},
-    {image:'assets/documentary/kiln.webp',alt:'Reference photograph of a charcoal kiln',titleVi:'Công đoạn lò nung',titleEn:'Kiln stage',descVi:'Ảnh tư liệu minh họa công đoạn ra than, không phải hồ sơ vận hành của TOÀN TÂM.',descEn:'A documentary image illustrating a charcoal kiln stage; not a record of TOÀN TÂM operations.'},
-    {image:'assets/workshop/coffee-boxes.webp',alt:'TOÀN TÂM workshop packing photograph',titleVi:'Phân loại và đóng gói',titleEn:'Sorting and packing',descVi:'Ảnh xưởng do gia đình cung cấp, ghi lại ví dụ xếp than và đóng thùng.',descEn:'A family workshop photo showing an example of charcoal arrangement and carton packing.'}
-  ];
+  const stages = [{"image":"assets/workshop/eucalyptus-rack.webp","alt":"Actual eucalyptus charcoal","titleVi":"Hai nguồn gỗ riêng biệt","titleEn":"Two distinct wood sources","descVi":"Than trắng bạch đàn và than củi cà phê có nguồn gỗ khác nhau. Tên sản phẩm giúp khách nhận diện đúng dòng than.","descEn":"Eucalyptus and coffee tree wood are distinct sources; product names identify each line."},{"image":"assets/workshop/eucalyptus-close.webp","alt":"Finished white charcoal photograph","titleVi":"Nung và làm nguội","titleEn":"Carbonisation and cooling","descVi":"Gỗ được chuyển thành than bằng nhiệt trong điều kiện phù hợp. Hình ảnh thể hiện than thành phẩm, không phải ảnh công đoạn lò.","descEn":"Wood becomes charcoal through heat under suitable conditions. This photograph shows finished charcoal, not kiln footage."},{"image":"assets/workshop/coffee-box-close.webp","alt":"Actual coffee wood charcoal","titleVi":"Nhận diện và thống nhất quy cách","titleEn":"Identify and agree specifications","descVi":"Quan sát hình dạng, kích thước và sự đồng đều của than. Các thông số chất lượng cần kiểm tra theo từng lô trước khi công bố.","descEn":"Inspect piece shape, dimensions and uniformity. Quality parameters require batch-specific verification."},{"image":"assets/workshop/coffee-boxes.webp","alt":"Actual family carton photo","titleVi":"Đóng thùng và chuẩn bị giao nhận","titleEn":"Carton packing and delivery preparation","descVi":"Thùng than thực tế từ gia đình. Quy cách đóng gói, khối lượng và nơi nhận được trao đổi theo nhu cầu.","descEn":"Actual family cartons. Packing, weight and destination are discussed for each enquiry."}];
   const $ = id => document.getElementById(id);
   let lang='vi', cart=loadJSON(CART_KEY,{}), currentDetail='eucalyptus', viewerState={x:-10,y:-28,zoom:1}, toastTimer;
   const originalI18n=new Map(), originalPlaceholders=new Map();
@@ -145,8 +140,7 @@
     if(!products[key])return;currentDetail=key;const item=getProduct(key);
     $('detailTitle').textContent=lang==='vi'?item.nameVi:item.nameEn;$('detailDescription').textContent=lang==='vi'?item.descVi:item.descEn;renderDetailFacts(key);
     $('detailPhoto').src=products[key].detailPhoto;$('detailPhoto').alt=lang==='vi'?item.nameVi:item.nameEn;
-    $('productModel').dataset.product=key;$('productModel').hidden=true;$('detailPhoto').hidden=false;$('viewerControls').hidden=true;
-    $('photoMode').classList.add('active');$('modelMode').classList.remove('active');viewerState={x:-10,y:-28,zoom:1};
+    $('detailPhoto').hidden=false;
     $('detailImageCaption').textContent=lang==='vi'?'Ảnh sản phẩm thực tế':'Actual product photograph';openDialog('detailDialog');
   }
   function renderProcess(){
@@ -182,18 +176,6 @@
     const text=$('preparedMessage').value;
     try{await navigator.clipboard.writeText(text);showToast(lang==='vi'?'Đã sao chép nội dung yêu cầu.':'Enquiry message copied.');}
     catch{$('preparedMessage').focus();$('preparedMessage').select();const copied=document.execCommand('copy');showToast(copied?(lang==='vi'?'Đã sao chép nội dung yêu cầu.':'Enquiry message copied.'):(lang==='vi'?'Hãy chọn và sao chép nội dung.':'Please select and copy the message.'));}
-  }
-  function setModelMode(enabled){
-    $('detailPhoto').hidden=enabled;$('productModel').hidden=!enabled;$('viewerControls').hidden=!enabled;
-    $('photoMode').classList.toggle('active',!enabled);$('modelMode').classList.toggle('active',enabled);
-    if(enabled){$('productModel').dataset.product=currentDetail;requestAnimationFrame(()=>$('productModel').dispatchEvent(new CustomEvent('viewerchange',{detail:viewerState})));$('detailImageCaption').textContent=lang==='vi'?'Mô hình 3D minh họa':'3D concept model';}
-    else $('detailImageCaption').textContent=lang==='vi'?'Ảnh sản phẩm thực tế':'Actual product photograph';
-  }
-  function changeView(action){
-    if(action==='left')viewerState.y-=12;if(action==='right')viewerState.y+=12;
-    if(action==='in')viewerState.zoom=Math.min(1.7,viewerState.zoom+.1);if(action==='out')viewerState.zoom=Math.max(.65,viewerState.zoom-.1);
-    if(action==='reset')viewerState={x:-10,y:-28,zoom:1};
-    $('productModel').dispatchEvent(new CustomEvent('viewerchange',{detail:viewerState}));
   }
   $('year').textContent=new Date().getFullYear();
   $('languageToggle').addEventListener('click',()=>setLanguage(lang==='vi'?'en':'vi'));
@@ -386,12 +368,6 @@
   document.querySelectorAll('.process-tab').forEach(tab=>tab.addEventListener('click',()=>selectProcessStage(Number(tab.dataset.stage))));
   $('buyerType').addEventListener('change',updateBuyerGuidance);
   $('quoteForm').addEventListener('submit',prepareMessage);$('copyMessage').addEventListener('click',copyMessage);
-  $('photoMode').addEventListener('click',()=>setModelMode(false));$('modelMode').addEventListener('click',()=>setModelMode(true));
-  document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>changeView(button.dataset.view)));
-  const canvas=$('charcoalCanvas');let dragging=false,lastX=0,lastY=0;
-  canvas.addEventListener('pointerdown',event=>{if($('productModel').hidden)return;dragging=true;lastX=event.clientX;lastY=event.clientY;canvas.setPointerCapture(event.pointerId);});
-  canvas.addEventListener('pointermove',event=>{if(!dragging)return;viewerState.y+=(event.clientX-lastX)*.65;viewerState.x+=(event.clientY-lastY)*.65;lastX=event.clientX;lastY=event.clientY;$('productModel').dispatchEvent(new CustomEvent('viewerchange',{detail:viewerState}));});
-  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>dragging=false));
   applyContent();renderCart();renderProcess();updateBuyerGuidance();
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // V6.2: one intentional hero entrance; keep motion tied to user actions instead of repeated scroll reveals.

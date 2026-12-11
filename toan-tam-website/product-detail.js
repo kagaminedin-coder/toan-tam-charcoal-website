@@ -14,7 +14,7 @@
       longVi:"Than trắng bạch đàn là dòng than được sản xuất từ gỗ bạch đàn, có hình dạng thanh gỗ tự nhiên và bề mặt xám bạc. TOÀN TÂM giới thiệu dòng than này cho người mua quan tâm đến quy cách thanh, phân hạng và cách bố trí than trong bếp. Với khách hàng nhà hàng hoặc đại lý, hãy trao đổi kích thước, khối lượng, đóng gói và thông số cần kiểm tra trước khi chốt lô hàng.",
       longEn:"Eucalyptus white charcoal is made from eucalyptus wood, with natural stick shapes and a silver-gray surface. TOÀN TÂM presents this line to buyers who value stick size, grading and grill arrangement. Restaurant and distributor customers can discuss sizes, weight, packaging and required test parameters before confirming a batch.",
       woodVi:'Gỗ bạch đàn',woodEn:'Eucalyptus wood',categoryTextVi:'Than trắng',categoryTextEn:'White charcoal',tagsVi:'Than trắng bạch đàn, Gỗ bạch đàn',tagsEn:'Eucalyptus white charcoal, Eucalyptus wood',
-      images:['assets/studio/eucalyptus-1.webp','assets/studio/eucalyptus-2.webp','assets/studio/eucalyptus-3.webp','assets/workshop/eucalyptus-close.webp','assets/workshop/eucalyptus-rack.webp']
+      images:['assets/workshop/eucalyptus-close.webp','assets/workshop/eucalyptus-rack.webp','assets/workshop/eucalyptus-white-charcoal.webp']
     },
     coffee:{
       number:'02',nameVi:'Than củi cà phê',nameEn:'Coffee wood charcoal',
@@ -28,7 +28,7 @@
       longVi:"Than củi cà phê sử dụng gỗ cây cà phê, tạo thành các đoạn than có đặc trưng hình dáng gỗ tự nhiên. Khi chọn mua, khách hàng có thể cân nhắc kích cỡ đoạn than, loại bếp và nhu cầu sử dụng. TOÀN TÂM tiếp nhận yêu cầu từ khách lẻ, nhà hàng và đại lý; quy cách đóng gói, khối lượng và thông số chất lượng được trao đổi riêng cho từng lô.",
       longEn:"Coffee wood charcoal uses coffee tree wood, producing pieces with natural wood shapes. When choosing, buyers can consider piece size, grill type and intended use. TOÀN TÂM welcomes retail, restaurant and distributor enquiries; packaging, weight and quality information are discussed for individual batches.",
       woodVi:'Gỗ cà phê',woodEn:'Coffee wood',categoryTextVi:'Than củi',categoryTextEn:'Wood charcoal',tagsVi:'Than củi cà phê, Gỗ cà phê',tagsEn:'Coffee wood charcoal, Coffee wood',
-      images:['assets/studio/coffee-1.webp','assets/studio/coffee-2.webp','assets/studio/coffee-3.webp','assets/workshop/coffee-box-close.webp','assets/workshop/coffee-boxes.webp','assets/workshop/coffee-sack.webp']
+      images:['assets/workshop/coffee-box-close.webp','assets/workshop/coffee-boxes.webp','assets/workshop/coffee-sack.webp']
     }
   };
   const $=id=>document.getElementById(id);
