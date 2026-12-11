@@ -18,3 +18,109 @@
 .film-section{row-gap:14px}.scene-script-meta,.voice-preview{grid-column:2}.scene-script-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:0}.scene-script-meta>div{padding:12px;background:#f3f6f1;border:1px solid #e4ebe2}.scene-script-meta small,.voice-preview small{display:block;color:#9a805f;font-size:8px;letter-spacing:.13em;font-weight:700}.scene-script-meta p{margin-top:5px;color:#617065;font-size:9px;line-height:1.7}.voice-preview{margin-top:12px;padding:14px 15px;border-left:2px solid var(--copper);background:#f7f8f4}.voice-preview span{display:block;margin-top:6px;color:#405446;font-size:11px;line-height:1.8}.story-reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease) var(--delay,0ms),transform .7s var(--ease) var(--delay,0ms)}.story-reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:720px){.scene-script-meta,.voice-preview{grid-column:1}.scene-script-meta{grid-template-columns:1fr 1fr}.scene-script-meta>div{padding:9px}.scene-script-meta p{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.story-reveal{opacity:1;transform:none}}
+
+
+/* V6.2 — the brand story shares the same material-led identity as the storefront. */
+:root{--forest:#1d3b2e;--deep:#14291f;--sage:#93a58d;--paper:#f0eee6;--cream:#d4ad7d;--copper:#b27c4e;--ink:#272d27;--muted:#6e776e;--line:#d5d8cf;--ease:cubic-bezier(.2,.72,.2,1)}
+.story-header{height:76px;background:rgba(248,247,240,.97);border-color:#d6d8ce}
+.story-brand b{color:var(--forest);font-size:15px;letter-spacing:.12em}
+.brand-symbol{color:var(--forest-soft)}
+.story-header nav{gap:clamp(14px,2vw,28px)}
+.story-header nav a{font-size:12px;color:#465248}
+.story-header nav a:hover{color:var(--timber)}
+.language-button{font-size:11px}
+.header-contact{border-radius:0;background:var(--forest);padding:12px 16px}
+.header-contact:hover{background:#294b36;transform:translateY(-2px)}
+.story-hero{
+  min-height:610px;
+  grid-template-columns:.9fr 1.1fr;
+  gap:clamp(30px,5vw,75px);
+  padding:76px max(6.5%,calc((100% - 1260px)/2));
+  background:var(--forest);
+}
+.story-hero-copy{animation:ttStoryCopyIn .72s var(--ease) both}
+.eyebrow{color:#bdcbb8;font-size:11px;letter-spacing:.055em}
+.eyebrow i{background:var(--cream)}
+.story-hero h1{font-size:clamp(46px,5.8vw,76px);color:#f7f5ed;letter-spacing:-.07em}
+.story-hero h1 em{color:#bdcbb5}
+.story-hero-copy>p{max-width:480px;color:#d2ddd1;font-size:14px;line-height:1.9}
+.story-hero-image{height:clamp(350px,40vw,510px);min-height:0;box-shadow:0 28px 80px rgba(0,0,0,.26);animation:ttStoryImageIn .9s var(--ease) .12s both}
+.story-hero-image img{filter:saturate(.84) contrast(1.06)}
+.image-index{background:rgba(20,40,29,.88);color:#f4f2e9;padding:9px 12px;border-radius:0;font-size:9px;letter-spacing:.05em}
+.image-note{background:rgba(248,247,240,.94);color:#405342;border-radius:0}
+.hero-watermark{color:#ffffff0b}
+.play-story-button{border-radius:0;background:var(--cream);border-color:var(--cream);color:#1d3024;padding:13px 17px}
+.play-story-button:hover{background:#e2bd8c;transform:translateY(-2px)}
+.play-icon{background:#1d3b2e;color:#f5f2e8}
+.duration-label{color:#c4d0c2;font-size:10px;letter-spacing:.045em}
+.duration-label .live-dot{background:#d4ad7d;box-shadow:0 0 0 4px #d4ad7d24}
+@keyframes ttStoryCopyIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ttStoryImageIn{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.film-section{background:#f5f3eb;padding:92px max(6.5%,calc((100% - 1260px)/2))}
+.film-intro h2,.section-heading h2,.voiceover-heading h2,.production-notes h2{color:var(--forest);letter-spacing:-.065em}
+.film-intro h2 em,.section-heading h2 em,.voiceover-heading h2 em,.production-notes h2 em{color:#82967d}
+.film-intro>p,.section-heading>p,.voiceover-heading>p{font-size:12px;line-height:1.9;color:#6e786e}
+.control-primary,.control-secondary{border-radius:0;padding:12px 15px}
+.control-primary{background:var(--forest);border-color:var(--forest)}
+.control-secondary{background:transparent;border-color:#cbd3c7;color:#425344}
+.film-player{box-shadow:none;border:1px solid #334b3a}
+.film-screen{background:#172d22}
+.film-screen>img{filter:saturate(.84) contrast(1.04)}
+.film-screen-top{letter-spacing:.05em}
+.scene-kicker{color:var(--cream);letter-spacing:.06em}
+.scene-progress button{border-radius:0}
+.player-buttons button{border-radius:0}
+.storyboard-section{background:#e5e7de;padding:90px max(6.5%,calc((100% - 1260px)/2))}
+.section-heading{margin-bottom:28px}
+.scene-list{gap:10px}
+.scene-card{border-radius:0;background:#f8f7f0;border-color:#d4d9cf;box-shadow:none}
+.scene-card:hover,.scene-card.active{border-color:#879b83;box-shadow:none;transform:translateY(-2px)}
+.scene-card.active{background:#f0f2e9}
+.scene-card-number{color:var(--timber)}
+.scene-card-copy small{color:#829080;letter-spacing:.04em}
+.scene-card-copy strong{color:#334a38}
+.scene-card-arrow{color:var(--timber)}
+.voiceover-section{background:#f5f3eb;padding:90px max(6.5%,calc((100% - 1260px)/2))}
+.voiceover-paper{background:#fbfaf5;border:1px solid #d8ddd2;box-shadow:none;border-radius:0}
+.paper-top,.paper-bottom{color:#9a7957}
+.voiceover-text{color:#48584b}
+.voiceover-text p{line-height:1.9}
+.production-notes{background:#1b3428;color:#fff;padding:90px max(6.5%,calc((100% - 1260px)/2))}
+.production-notes h2{color:#f5f3eb}
+.production-notes h2 em{color:#bdcbb5}
+.production-list article{background:#213d2e;border-color:#526b55;border-radius:0}
+.production-list article>b{color:var(--cream)}
+.production-list strong{color:#f5f3eb}
+.production-list p{color:#c1cec1}
+.story-end{background:#14291f;padding:88px 7%}
+.story-end>span{color:#b6c5b2;letter-spacing:.06em}
+.story-end h2{color:#f5f3eb;letter-spacing:-.065em}
+.story-end h2 em{color:#bdcbb5}
+.story-end>a{background:var(--cream);color:#1d3024;border-radius:0}
+.story-end>a:hover{background:#e2bd8c;transform:translateY(-2px)}
+.story-footer{background:#0f241a;color:#aebdaf;border-top:1px solid #ffffff16}
+.story-footer a:hover{color:var(--cream)}
+@media(max-width:1000px){
+  .story-header{padding:0 4%}
+  .story-hero{padding-left:5%;padding-right:5%;gap:4%}
+  .film-section,.storyboard-section,.voiceover-section,.production-notes{padding-left:5%;padding-right:5%}
+}
+@media(max-width:720px){
+  .story-header{height:68px;padding:0 4%;gap:10px}
+  .story-header nav{display:none}
+  .story-header-actions{gap:8px}
+  .header-contact{padding:10px 11px;font-size:9px}
+  .story-hero{grid-template-columns:1fr;gap:25px;min-height:0;padding:54px 5% 60px}
+  .story-hero h1{font-size:clamp(43px,10vw,62px);margin:18px 0 14px}
+  .story-hero-copy>p{font-size:12px}
+  .story-hero-image{height:clamp(260px,70vw,380px)}
+  .film-section,.storyboard-section,.voiceover-section,.production-notes{padding:62px 5%}
+  .film-section{grid-template-columns:1fr;gap:25px}
+  .film-screen{height:300px}
+  .scene-list{grid-template-columns:1fr}
+  .story-end{padding:64px 5%}
+  .story-footer{padding:20px 5%;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
