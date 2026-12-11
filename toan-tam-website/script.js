@@ -241,16 +241,19 @@
     {titleVi:'Quy trình tham khảo',titleEn:'Reference process',descVi:'Các công đoạn trong hình ảnh tư liệu',descEn:'Stages shown in reference photographs',target:'#process',keywords:'quy trình lò nung nguyên liệu thành phẩm'},
     {titleVi:'Bán sỉ và hợp tác',titleEn:'Wholesale and partnerships',descVi:'Nhu cầu nhà hàng, đại lý và đối tác',descEn:'For restaurants, dealers and business partners',target:'#wholesale',keywords:'bán sỉ đại lý nhà phân phối nhà hàng container hợp tác'},
     {titleVi:'Câu hỏi thường gặp',titleEn:'Frequently asked questions',descVi:'Thông tin đặt hàng và sản phẩm',descEn:'Product and ordering information',target:'#faq',keywords:'faq câu hỏi giá số lượng vận chuyển'},
+    {titleVi:'Chính sách chất lượng & đổi trả',titleEn:'Product quality & returns',descVi:'Thông tin hiện có về chất lượng và đổi trả',descEn:'Current information about product quality and returns',target:'#faq-quality',keywords:'bảo hành đổi trả hư hỏng sai lệch chất lượng'},
+    {titleVi:'Điều khoản đặt hàng',titleEn:'Ordering terms',descVi:'Giá, quy cách, số lượng và giao nhận',descEn:'Price, specifications, quantity and delivery',target:'#faq-terms',keywords:'điều khoản mua hàng đơn hàng giao nhận vận chuyển'},
+    {titleVi:'Quyền riêng tư',titleEn:'Privacy',descVi:'Cách website xử lý thông tin yêu cầu',descEn:'How the website handles enquiry information',target:'#faq-privacy',keywords:'quyền riêng tư dữ liệu cá nhân thông tin khách hàng'},
     {titleVi:'Liên hệ TOÀN TÂM',titleEn:'Contact TOÀN TÂM',descVi:'Gọi điện hoặc liên hệ qua Zalo',descEn:'Call or contact us on Zalo',target:'#contact',keywords:'liên hệ hỗ trợ số điện thoại zalo'}
   ];
-  function normalizeSearchText(value){return String(value||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').trim();}
+  function normalizeSearchText(value){return String(value||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();}
   function renderSearchResults(query){
     const panel=$('searchResults'),input=$('siteSearchInput');
     if(!panel||!input)return [];
     panel.replaceChildren();
     const normalized=normalizeSearchText(query);
     if(!normalized){panel.hidden=true;input.setAttribute('aria-expanded','false');return [];}
-    const words=normalized.split(/\\s+/).filter(Boolean);
+    const words=normalized.split(/\s+/).filter(Boolean);
     const results=searchEntries.map(item=>{
       const searchable=normalizeSearchText([item.titleVi,item.titleEn,item.descVi,item.descEn,item.keywords].join(' '));
       const score=words.reduce((sum,word)=>sum+(searchable.includes(word)?1:0),0);
@@ -281,7 +284,7 @@
     const section=document.querySelector(target);
     $('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');$('siteSearch').classList.remove('is-open');
     closeDropdowns();$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';
-    if(section){history.replaceState(null,'',target);section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+    if(section){if(section instanceof HTMLDetailsElement)section.open=true;history.replaceState(null,'',target);section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
   }
   $('siteSearchInput').addEventListener('input',event=>renderSearchResults(event.target.value));
   $('siteSearchInput').addEventListener('focus',event=>{if(event.target.value.trim())renderSearchResults(event.target.value);});
@@ -311,7 +314,11 @@
   });
 
   $('navToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('navToggle').setAttribute('aria-expanded',String(open));$('navToggle').textContent=open?'×':'☰';if(open){$('siteSearch').classList.remove('is-open');$('searchResults').hidden=true;}else closeDropdowns();});
-  document.querySelectorAll('#mainNav a').forEach(link=>link.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';closeDropdowns();}));
+  document.querySelectorAll('#mainNav a').forEach(link=>link.addEventListener('click',()=>{
+    const target=document.querySelector(link.getAttribute('href'));
+    if(target instanceof HTMLDetailsElement)target.open=true;
+    $('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';closeDropdowns();
+  }));
   $('openQuote').addEventListener('click',openQuote);$('mobileQuote').addEventListener('click',openQuote);$('contactQuote').addEventListener('click',openQuote);
   $('detailAdd').addEventListener('click',()=>{addToCart(currentDetail);openQuote();});
   document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{addToCart(button.dataset.add);openQuote();}));
