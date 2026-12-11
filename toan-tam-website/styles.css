@@ -73,8 +73,7 @@ dialog{width:min(94vw,650px);max-height:91dvh;border:1px solid #d9e3d8;backgroun
 .contact-section{isolation:isolate}
 .contact-backdrop{transition:transform 1.4s var(--motion-ease);will-change:transform}
 .contact-section:hover .contact-backdrop{transform:translateX(2%)}
-html.motion-ready .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s var(--motion-ease) var(--reveal-delay,0ms),transform .75s var(--motion-ease) var(--reveal-delay,0ms);will-change:opacity,transform}
-html.motion-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
+
 @media(min-width:761px){.site-header{padding-left:max(5.5%,calc((100% - 1400px)/2));padding-right:max(5.5%,calc((100% - 1400px)/2))}}
 @media(max-width:760px){.story-actions{gap:14px;align-items:flex-start;flex-direction:column}.hero-image-wrap{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.hero-image-wrap,.hero-stamp,.product-card,.gallery-item img,.story-image img,.contact-backdrop{transform:none!important}html.motion-ready .reveal{opacity:1;transform:none}}
