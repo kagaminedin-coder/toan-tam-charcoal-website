@@ -204,3 +204,8 @@ html[data-theme="dark"] .product-detail-page .site-header.is-scrolled{
 .product-detail-page .site-header .mega-link-copy strong{color:#26372b!important}
 .product-detail-page .site-header .mega-panel-heading p,
 .product-detail-page .site-header .mega-link-copy small{color:#788277!important}
+
+/* Keep the highlighted contact CTA legible on hover in the light product header. */
+.product-detail-page .site-header .main-nav .nav-contact-cta:hover{
+  background:#995d2d!important;border-color:#995d2d!important;color:#fff!important;
+}
