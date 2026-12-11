@@ -70,7 +70,7 @@
   $('#catalogSearchToggle')?.addEventListener('click',()=>$('#catalogSearch')?.focus());
 
   let theme='light';
-  try{theme=localStorage.getItem('toantam-v6-theme')==='dark'?'dark':'light';}catch(e){}
+
   function applyTheme(next,save=true){
     document.documentElement.dataset.theme=next;
     const dark=next==='dark',button=$('#themeToggle');
@@ -78,7 +78,7 @@
     const meta=$('meta[name="theme-color"]');if(meta)meta.content=dark?'#14251b':'#f6f7f2';
     if(save){try{localStorage.setItem('toantam-v6-theme',next);}catch(e){}}
   }
-  $('#themeToggle')?.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
   applyTheme(theme,false);
 
   let lang='vi';
@@ -88,7 +88,7 @@
     $$('[data-vi][data-en]').forEach(node=>{node.innerHTML=lang==='vi'?node.dataset.vi:node.dataset.en;});
     $$('[data-placeholder-vi][data-placeholder-en]').forEach(node=>{node.placeholder=lang==='vi'?node.dataset.placeholderVi:node.dataset.placeholderEn;});
     const button=$('#languageToggle');if(button)button.innerHTML=lang==='vi'?'VI <span>/</span> EN':'EN <span>/</span> VI';
-    const search=$('#catalogSearch');if(search)search.setAttribute('aria-label',lang==='vi'?'Tìm tên sản phẩm':'Search products');
+    const search=$('#catalogSearch');if(search)search.setAttribute('aria-label',document.body.classList.contains('faq-page')?(lang==='vi'?'Tìm câu hỏi':'Search questions'):(lang==='vi'?'Tìm tên sản phẩm':'Search products'));
     if(save){try{localStorage.setItem('toantam-v6-language',lang);}catch(e){}}
     updateCatalog();
   }

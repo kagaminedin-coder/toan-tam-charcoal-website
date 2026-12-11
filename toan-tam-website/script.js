@@ -199,7 +199,7 @@
   $('languageToggle').addEventListener('click',()=>setLanguage(lang==='vi'?'en':'vi'));
 
   function applyTheme(next,save=true){
-    const theme=next==='dark'?'dark':'light';
+    const theme='light';
     document.documentElement.dataset.theme=theme;
     const button=$('themeToggle'),isDark=theme==='dark';
     if(button){
@@ -212,7 +212,7 @@
     if(meta)meta.content=isDark?'#14291f':'#f0eee6';
     if(save){try{localStorage.setItem('toantam-v6-theme',theme);}catch(e){}}
   }
-  $('themeToggle').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
   applyTheme(document.documentElement.dataset.theme||'light',false);
 
   const dropdowns=[...document.querySelectorAll('.nav-dropdown')];
@@ -280,16 +280,16 @@
   });
 
   const searchEntries=[
-    {titleVi:'Than trắng bạch đàn',titleEn:'Eucalyptus white charcoal',descVi:'Sản phẩm từ gỗ bạch đàn',descEn:'Product made from eucalyptus wood',target:'#product-eucalyptus',keywords:'than trắng bạch đàn eucalyptus charcoal gỗ bạch đàn'},
-    {titleVi:'Than củi cà phê',titleEn:'Coffee wood charcoal',descVi:'Than củi làm từ gỗ cà phê',descEn:'Charcoal made from coffee wood',target:'#product-coffee',keywords:'than củi cà phê coffee wood charcoal'},
+    {titleVi:'Than trắng bạch đàn',titleEn:'Eucalyptus white charcoal',descVi:'Sản phẩm từ gỗ bạch đàn',descEn:'Product made from eucalyptus wood',target:'product-detail.html?product=eucalyptus',keywords:'than trắng bạch đàn eucalyptus charcoal gỗ bạch đàn'},
+    {titleVi:'Than củi cà phê',titleEn:'Coffee wood charcoal',descVi:'Than củi làm từ gỗ cà phê',descEn:'Charcoal made from coffee wood',target:'product-detail.html?product=coffee',keywords:'than củi cà phê coffee wood charcoal'},
     {titleVi:'Câu chuyện gia đình TOÀN TÂM',titleEn:'The TOÀN TÂM family story',descVi:'Tìm hiểu về xưởng gia đình',descEn:'Learn about the family workshop',target:'#story',keywords:'về chúng tôi câu chuyện gia đình xưởng'},
-    {titleVi:'Hình ảnh xưởng',titleEn:'Workshop photographs',descVi:'Ảnh sản phẩm và đóng gói',descEn:'Product and packing photographs',target:'#gallery',keywords:'hình ảnh ảnh chụp than đóng gói thùng'},
+    {titleVi:'Hình ảnh xưởng',titleEn:'Workshop photographs',descVi:'Ảnh sản phẩm và đóng gói',descEn:'Product and packing photographs',target:'products.html',keywords:'hình ảnh ảnh chụp than đóng gói thùng'},
     {titleVi:'Quy trình tham khảo',titleEn:'Reference process',descVi:'Các công đoạn trong hình ảnh tư liệu',descEn:'Stages shown in reference photographs',target:'#process',keywords:'quy trình lò nung nguyên liệu thành phẩm'},
     {titleVi:'Bán sỉ và hợp tác',titleEn:'Wholesale and partnerships',descVi:'Nhu cầu nhà hàng, đại lý và đối tác',descEn:'For restaurants, dealers and business partners',target:'#wholesale',keywords:'bán sỉ đại lý nhà phân phối nhà hàng container hợp tác'},
-    {titleVi:'Câu hỏi thường gặp',titleEn:'Frequently asked questions',descVi:'Thông tin đặt hàng và sản phẩm',descEn:'Product and ordering information',target:'#faq',keywords:'faq câu hỏi giá số lượng vận chuyển'},
-    {titleVi:'Chính sách chất lượng & đổi trả',titleEn:'Product quality & returns',descVi:'Thông tin hiện có về chất lượng và đổi trả',descEn:'Current information about product quality and returns',target:'#faq-quality',keywords:'bảo hành đổi trả hư hỏng sai lệch chất lượng'},
-    {titleVi:'Điều khoản đặt hàng',titleEn:'Ordering terms',descVi:'Giá, quy cách, số lượng và giao nhận',descEn:'Price, specifications, quantity and delivery',target:'#faq-terms',keywords:'điều khoản mua hàng đơn hàng giao nhận vận chuyển'},
-    {titleVi:'Quyền riêng tư',titleEn:'Privacy',descVi:'Cách website xử lý thông tin yêu cầu',descEn:'How the website handles enquiry information',target:'#faq-privacy',keywords:'quyền riêng tư dữ liệu cá nhân thông tin khách hàng'},
+    {titleVi:'Câu hỏi thường gặp',titleEn:'Frequently asked questions',descVi:'Thông tin đặt hàng và sản phẩm',descEn:'Product and ordering information',target:'faq.html',keywords:'faq câu hỏi giá số lượng vận chuyển'},
+    {titleVi:'Chính sách chất lượng & đổi trả',titleEn:'Product quality & returns',descVi:'Thông tin hiện có về chất lượng và đổi trả',descEn:'Current information about product quality and returns',target:'faq.html#faq-quality',keywords:'bảo hành đổi trả hư hỏng sai lệch chất lượng'},
+    {titleVi:'Điều khoản đặt hàng',titleEn:'Ordering terms',descVi:'Giá, quy cách, số lượng và giao nhận',descEn:'Price, specifications, quantity and delivery',target:'faq.html#faq-terms',keywords:'điều khoản mua hàng đơn hàng giao nhận vận chuyển'},
+    {titleVi:'Quyền riêng tư',titleEn:'Privacy',descVi:'Cách website xử lý thông tin yêu cầu',descEn:'How the website handles enquiry information',target:'faq.html#faq-privacy',keywords:'quyền riêng tư dữ liệu cá nhân thông tin khách hàng'},
     {titleVi:'Liên hệ TOÀN TÂM',titleEn:'Contact TOÀN TÂM',descVi:'Gọi điện hoặc liên hệ qua Zalo',descEn:'Call or contact us on Zalo',target:'#contact',keywords:'liên hệ hỗ trợ số điện thoại zalo'}
   ];
   function normalizeSearchText(value){return String(value||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();}
@@ -327,6 +327,7 @@
     return results.map(result=>result.item);
   }
   function navigateToSearchResult(target){
+    if(!target.startsWith('#')){window.location.href=target;return;}
     const section=document.querySelector(target);
     $('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');$('siteSearch').classList.remove('is-open');
     closeDropdowns();$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';
@@ -369,7 +370,8 @@
 
   $('navToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('navToggle').setAttribute('aria-expanded',String(open));$('navToggle').textContent=open?'×':'☰';if(open){$('siteSearch').classList.remove('is-open');$('searchResults').hidden=true;}else closeDropdowns();});
   document.querySelectorAll('#mainNav a').forEach(link=>link.addEventListener('click',()=>{
-    const target=document.querySelector(link.getAttribute('href'));
+    const href=link.getAttribute('href');
+    const target=href?.startsWith('#')?document.querySelector(href):null;
     if(target instanceof HTMLDetailsElement)target.open=true;
     $('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';closeDropdowns();
   }));
