@@ -185,3 +185,46 @@ html[data-theme="dark"] .catalog-card-cta{background:#2c3d2c;border-color:#775a3
     padding-top: 13px;
   }
 }
+
+/* V6.0 BETA — extra compact product cards */
+@media (min-width: 561px) {
+  .catalog-product-grid {
+    width: min(100%, 760px);
+    gap: 14px;
+  }
+
+  .catalog-product-image {
+    aspect-ratio: 1.72;
+  }
+
+  .catalog-product-content {
+    padding: 13px 14px 14px;
+  }
+
+  .catalog-product-meta {
+    font-size: 7px;
+  }
+
+  .catalog-product-content h3 {
+    margin: 8px 0 6px;
+    font-size: 16px;
+  }
+
+  .catalog-product-content > p {
+    min-height: 44px;
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .catalog-product-bottom {
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .catalog-card-cta {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 8px;
+  }
+}
