@@ -1,4 +1,12 @@
-# TOÀN TÂM — V6.1 Premium Nature Beta
+# TOÀN TÂM — V6.2 Premium Industrial Heritage Beta
+
+## V6.2 — Anthropic Frontend Design applied
+- Áp dụng skill `frontend-design` của Anthropic theo quy trình lập định hướng, phản biện, triển khai và tự đánh giá.
+- Bộ nhận diện Premium Industrial Heritage: Kiln Forest, Charcoal, Ash Paper, Eucalyptus và Timber.
+- Hero kể câu chuyện bằng ảnh xưởng thật; hai sản phẩm trình bày theo bố cục editorial xen kẽ ảnh và nội dung.
+- Giảm nhãn viết hoa, số trang trí và hiệu ứng cuộn lặp lại; giữ chuyển động ở phần mở đầu và tương tác do người dùng kích hoạt.
+- Nâng cấp riêng giao diện trang câu chuyện và Admin Studio; giữ nguyên cơ chế lưu trữ Beta.
+- Tài liệu thiết kế: `../DESIGN-SYSTEM-V6.2.md`; skill được lưu tại `../.agents/skills/frontend-design/`.
 
 ## Hướng nâng cấp
 - Phong cách Premium Industrial – Modern Nature, responsive desktop/tablet/mobile.
@@ -14,7 +22,7 @@ TOÀN TÂM là xưởng gia đình tại khu vực Bình Định, giới thiệu
 ## Triển khai Netlify
 - Static HTML/CSS/JavaScript; build command để trống.
 - Publish directory: `toan-tam-website` (được cấu hình tại `netlify.toml` ở repository root).
-- Dùng nhánh `v6-beta` cho branch deploy và Deploy Preview của PR; không merge vào `main` trước khi chủ sở hữu duyệt.
+- Dùng nhánh `v6-beta` cho branch deploy và Deploy Preview của PR; không merge vào `main` trước khi chủ sở hữu duyệt. Commit lên `v6-beta` sẽ cập nhật bản xem thử, không thay đổi website chính trên `main`.
 
 ## Thông tin liên hệ hiển thị
 - Zalo: 0867795377
