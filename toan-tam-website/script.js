@@ -14,7 +14,7 @@
     proofOneTitle:'Family workshop',proofOneText:'Binh Dinh region',proofTwoTitle:'Two charcoal lines',proofTwoText:'Eucalyptus & coffee wood',proofThreeTitle:'Retail & wholesale',proofThreeText:'Batch-based enquiries',proofFourTitle:'Direct quotation',proofFourText:'Confirmed to your needs',
     productsTitle:'Choose the charcoal<br><em>for your needs.</em>',productsIntro:'Each product line has its own wood source. Choose a type, enter an estimated quantity and send an enquiry for a direct discussion.',
     workshopPhoto:'Workshop photo',woodSource:'WOOD SOURCE',priceLabel:'Price',contactForPrice:'Contact for a quote',addToQuote:'Add to enquiry',quoteProcessTitle:'A simple 3-step enquiry',quoteStepOne:'Choose a product',quoteStepTwo:'Enter your needs',quoteStepThree:'Confirm directly',
-    storyTitle:'Made from wood.<br><em>Handled batch by batch.</em>',storyText:'TOÀN TÂM introduces two white-charcoal product lines made from eucalyptus wood and coffee wood. This website combines family workshop photos with credited reference images to help customers explore the products and discuss their requirements clearly.',
+    storyTitle:'A family story.<br><em>Rooted in natural wood.</em>',storyText:'In Binh Dinh, the TOÀN TÂM family is connected to charcoal making through familiar wood sources: eucalyptus and coffee wood. From these, we introduce two distinct white-charcoal product lines. We believe a good partnership begins with clarity — from wood source and product information to specifications and each batch.',watchBrandStory:'Discover our family story',
     storyPointOne:'Clear product information',storyPointOneText:'Distinguish the two wood sources and reference images.',storyPointTwo:'Batch-based confirmation',storyPointTwoText:'Price, specifications and availability are discussed directly.',storyPointThree:'Different customer needs',storyPointThreeText:'Individuals, restaurants, dealers and business partners.',talkToUs:'Talk to TOÀN TÂM',
     galleryTitle:'Scenes from the<br><em>family workshop.</em>',galleryIntro:'A selection of product and packing photos supplied by the family. Photos are for reference and do not replace batch-specific specification confirmation.',
     galleryOne:'Eucalyptus white charcoal',galleryTwo:'Product close-up',galleryThree:'Carton arrangement',galleryFour:'Packed cartons',galleryFive:'Coffee wood charcoal',galleryNote:'Workshop photos supplied by the family. Product details, specifications and supply availability must be confirmed directly.',
@@ -170,6 +170,7 @@
   $('navToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('navToggle').setAttribute('aria-expanded',String(open));$('navToggle').textContent=open?'×':'☰';});
   document.querySelectorAll('#mainNav a').forEach(link=>link.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';}));
   $('openQuote').addEventListener('click',openQuote);$('mobileQuote').addEventListener('click',openQuote);$('contactQuote').addEventListener('click',openQuote);
+  $('detailAdd').addEventListener('click',()=>{addToCart(currentDetail);openQuote();});
   document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{addToCart(button.dataset.add);openQuote();}));
   document.querySelectorAll('[data-detail]').forEach(button=>button.addEventListener('click',()=>openDetail(button.dataset.detail)));
   document.querySelectorAll('[data-buyer]').forEach(button=>button.addEventListener('click',()=>{$('buyerType').value=button.dataset.buyer;openQuote();}));
@@ -184,9 +185,43 @@
   canvas.addEventListener('pointermove',event=>{if(!dragging)return;viewerState.y+=(event.clientX-lastX)*.65;viewerState.x+=(event.clientY-lastY)*.65;lastX=event.clientX;lastY=event.clientY;$('productModel').dispatchEvent(new CustomEvent('viewerchange',{detail:viewerState}));});
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>dragging=false));
   applyContent();renderCart();renderProcess();
-  if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12});
-    document.querySelectorAll('.product-card,.story-image,.gallery-item,.process-feature,.wholesale-visual').forEach(el=>observer.observe(el));
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver'in window&&!reducedMotion){
+    document.documentElement.classList.add('motion-ready');
+    const revealNodes=document.querySelectorAll('.proof-item,.section-heading,.product-card,.story-image,.story-copy,.gallery-item,.process-feature,.wholesale-copy,.wholesale-visual,.faq-heading,.faq-list,.contact-inner');
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target);}
+    }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+    revealNodes.forEach((node,index)=>{node.classList.add('reveal');node.style.setProperty('--reveal-delay',(index%4)*75+'ms');revealObserver.observe(node);});
   }
+  const header=$('.site-header'),progress=$('scrollProgressBar');
+  let scrollFrame=0;
+  function updateScrollDecor(){
+    const top=window.scrollY||document.documentElement.scrollTop;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    if(header)header.classList.toggle('is-scrolled',top>12);
+    if(progress)progress.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,top/max)):0)+')';
+    scrollFrame=0;
+  }
+  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScrollDecor);},{passive:true});
+  updateScrollDecor();
+  const heroVisual=document.querySelector('.hero-visual');
+  if(heroVisual&&!reducedMotion&&window.matchMedia('(pointer:fine)').matches){
+    heroVisual.addEventListener('pointermove',event=>{
+      const rect=heroVisual.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;
+      heroVisual.style.setProperty('--hero-tilt-x',(x*2.2).toFixed(2)+'deg');
+      heroVisual.style.setProperty('--hero-tilt-y',(-y*1.6).toFixed(2)+'deg');
+    });
+    heroVisual.addEventListener('pointerleave',()=>{heroVisual.style.setProperty('--hero-tilt-x','0deg');heroVisual.style.setProperty('--hero-tilt-y','0deg');});
+  }
+  const sectionObserver='IntersectionObserver'in window?new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id=entry.target.id;
+      document.querySelectorAll('.main-nav a').forEach(link=>{
+        if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+      });
+    }
+  }),{rootMargin:'-28% 0px -62% 0px'}):null;
+  if(sectionObserver)document.querySelectorAll('main section[id]').forEach(section=>sectionObserver.observe(section));
   window.addEventListener('storage',event=>{if(event.key===CONTENT_KEY||event.key==='toantam_admin_beta_v1'){applyContent();renderCart();}});
 })();

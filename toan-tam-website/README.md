@@ -1,35 +1,28 @@
-# TOÀN TÂM — V6.0 Beta
+# TOÀN TÂM — V6.1 Premium Nature Beta
 
-Website than trắng TOÀN TÂM, giao diện Modern thương mại.
+## Hướng nâng cấp
+- Phong cách Premium Industrial – Modern Nature, responsive desktop/tablet/mobile.
+- Giữ hai dòng than trắng hiện có: bạch đàn và gỗ cà phê; không tự thêm sản phẩm, giá, thông số hoặc chứng nhận chưa xác minh.
+- Nâng cấp chuyển động: scroll progress, sticky header, reveal theo cuộn, parallax nhẹ trên desktop, hover chuyển động tinh tế, chuyển cảnh quy trình và storyboard 60 giây.
+- Trang câu chuyện thương hiệu `brand-story.html` gồm 6 phân cảnh, lời dẫn tiếng Việt/Anh, gợi ý hình ảnh, chuyển động máy quay và chữ trên màn hình; có thể phát thử dạng slideshow và sao chép lời dẫn.
+- Trang quản trị Beta hiện tại được giữ nguyên, hoạt động cục bộ trong trình duyệt; chưa có backend, đăng nhập hoặc đồng bộ dữ liệu.
+- Cải thiện SEO metadata, Open Graph, structured data Organization, favicon, accessibility skip link và hỗ trợ reduced-motion.
 
-## Website công khai
-- Responsive cho desktop, tablet và điện thoại.
-- Hai dòng sản phẩm: than trắng bạch đàn và than trắng gỗ cà phê.
-- Giữ ảnh xưởng do gia đình cung cấp trong assets/workshop.
-- Ảnh tư liệu có ghi nguồn và giấy phép tham khảo ở cuối website.
-- Chuyển đổi tiếng Việt / tiếng Anh.
-- Danh sách yêu cầu báo giá, nhập số lượng, chọn nhóm khách hàng và chuẩn bị nội dung để khách tự gửi qua Zalo hoặc SMS.
-- Xem ảnh sản phẩm và mô hình 3D minh họa.
-
-## Quản trị Beta
-- Mở admin.html để xem giao diện quản trị.
-- Có tổng quan, ghi nhận yêu cầu thủ công, cập nhật trạng thái, tìm kiếm, danh sách khách hàng, quản lý mô tả sản phẩm, báo cáo và xuất/khôi phục JSON/CSV.
-- Dữ liệu quản trị lưu trong localStorage của trình duyệt hiện tại; không đồng bộ giữa thiết bị.
-- Mô tả sản phẩm chỉnh trong admin có thể hiển thị trên website khi mở cùng trình duyệt.
-- Chưa có đăng nhập thật, phân quyền hoặc backend; không lưu thông tin khách hàng thật trong bản Beta.
-- Form công khai chỉ chuẩn bị nội dung để khách tự gửi; không tự động tạo đơn trong Admin.
+## Nội dung thương hiệu
+TOÀN TÂM là xưởng gia đình tại khu vực Bình Định, giới thiệu than trắng từ gỗ bạch đàn và gỗ cà phê. Thông tin giá, quy cách và khả năng cung ứng cần được xác nhận theo từng lô. Ảnh xưởng do gia đình cung cấp; ảnh tư liệu quá trình được đánh dấu riêng và không đại diện cho hoạt động thực tế của xưởng.
 
 ## Triển khai Netlify
-- Website tĩnh HTML, CSS và JavaScript; không cần build command.
-- Root repository netlify.toml đặt publish directory là toan-tam-website.
-- Nhánh v6-beta dùng cho branch preview. Không merge vào main trước khi chủ sở hữu duyệt.
+- Static HTML/CSS/JavaScript; build command để trống.
+- Publish directory: `toan-tam-website` (được cấu hình tại `netlify.toml` ở repository root).
+- Dùng nhánh `v6-beta` cho branch deploy và Deploy Preview của PR; không merge vào `main` trước khi chủ sở hữu duyệt.
 
-## Thông tin hiển thị
+## Thông tin liên hệ hiển thị
 - Zalo: 0867795377
-- Điện thoại / SMS: 0913442436
+- Điện thoại/SMS: 0913442436
 - Khu vực: Bình Định, Việt Nam
 
 ## Giới hạn
-- Không niêm yết giá cố định; giá, quy cách và tình trạng hàng cần xác nhận theo từng lô.
-- Mô hình 3D là minh họa procedural, không phải bản quét hay kích thước đo thực tế.
-- Ảnh tư liệu không xác nhận công suất, tiêu chuẩn, chứng nhận hoặc khả năng cung ứng của TOÀN TÂM.
+- Storyboard 60 giây là bản xem thử kịch bản bằng ảnh tĩnh và chuyển cảnh, không phải video quay thật và chưa có giọng đọc/nhạc.
+- Cảnh lò nung/làm nguội dùng ảnh tư liệu tham khảo; cần thay bằng cảnh quay thực tế của xưởng khi sản xuất video.
+- Không đưa thông tin về số năm hoạt động, công suất, nhiệt độ, thời gian cháy, chứng nhận hay tiêu chuẩn nếu chưa được xác minh.
+- Admin Beta lưu localStorage trên thiết bị/trình duyệt hiện tại; không dùng lưu dữ liệu khách hàng thật.
