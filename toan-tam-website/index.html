@@ -19,6 +19,36 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"TOÀN TÂM White Charcoal","description":"Than trắng từ gỗ bạch đàn và gỗ cà phê; tiếp nhận nhu cầu bán lẻ, bán sỉ và hợp tác thương mại.","telephone":"+84913442436","areaServed":{"@type":"AdministrativeArea","name":"Bình Định, Việt Nam"},"contactPoint":{"@type":"ContactPoint","telephone":"+84913442436","contactType":"sales","availableLanguage":["Vietnamese","English"]}}
   </script>
+  <style>
+    .hero, .products-section {
+      padding-inline: max(5%, calc((100% - 1060px) / 2));
+    }
+    .hero {
+      min-height: 0;
+      padding-block: 42px 56px;
+      gap: clamp(24px, 4vw, 52px);
+    }
+    .hero-copy { padding-left: 0; }
+    .hero h1 { font-size: clamp(38px, 4.1vw, 58px); line-height: 1.05; margin-block: 16px; }
+    .hero-lead { font-size: 14px; line-height: 1.65; }
+    .hero-actions, .hero-footnote { margin-top: 18px; }
+    .hero-image-wrap { height: clamp(250px, 26vw, 334px); }
+    .hero-scroll { left: max(5%, calc((100% - 1060px) / 2)); bottom: 16px; }
+    .products-section { padding-block: clamp(36px, 4vw, 58px); }
+    .products-section .section-heading { margin-bottom: 24px; }
+    .products-section h2 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.06; }
+    .products-section .product-grid { gap: 18px; }
+    .products-section .product-media { aspect-ratio: 16 / 9; }
+    .products-section .product-info { padding: 18px 20px; }
+    .products-section .product-info h3 { font-size: clamp(21px, 2vw, 26px); }
+    .products-section .product-info > p { min-height: 0; }
+    @media (max-width: 760px) {
+      .hero { padding-block: 30px; gap: 20px; }
+      .hero h1 { font-size: clamp(34px, 7vw, 46px); }
+      .hero-visual { width: min(100%, 490px); }
+      .hero-image-wrap { height: auto; aspect-ratio: 16 / 9; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Bỏ qua điều hướng</a>
@@ -126,51 +156,6 @@
       <div class="proof-item"><span class="proof-number">04</span><div><strong data-i18n="proofFourTitle">Báo giá trực tiếp</strong><small data-i18n="proofFourText">Xác nhận theo yêu cầu</small></div></div>
     </section>
 
-    <section class="section products-section" id="products">
-      <div class="section-heading">
-        <div><span class="section-kicker" data-i18n="productsKicker">DANH MỤC SẢN PHẨM</span><h2 data-i18n="productsTitle">SẢN PHẨM<br><em>NỔI BẬT.</em></h2></div>
-        <div class="section-intro"><p data-i18n="productsIntro">Hai dòng than từ gỗ cà phê và gỗ bạch đàn. Ảnh sản phẩm thực tế; giá, quy cách và tình trạng hàng được xác nhận theo từng lô.</p><span class="heading-rule"></span></div>
-      </div>
-
-      <div class="product-grid">
-        <article class="product-card" id="product-eucalyptus" data-product-card="eucalyptus">
-          <div class="product-media">
-            <img src="assets/workshop/eucalyptus-white-charcoal.webp" alt="Ảnh sản phẩm than trắng bạch đàn do TOÀN TÂM cung cấp" loading="lazy">
-            <span class="media-index" data-i18n="eucalyptusBadge">THAN TRẮNG</span>
-            <span class="media-tag" data-i18n="productPhoto">ẢNH THỰC TẾ</span>
-            <button class="media-expand" data-detail="eucalyptus" aria-label="Xem chi tiết than trắng bạch đàn">↗</button>
-          </div>
-          <div class="product-info">
-            <div class="product-meta"><span data-i18n="eucalyptusWood">GỖ BẠCH ĐÀN</span><span>01</span></div>
-            <h3 data-product-name="eucalyptus">Than trắng bạch đàn</h3>
-            <p data-product-description="eucalyptus">Sản xuất từ gỗ bạch đàn. Quy cách thanh, phân hạng và đóng gói cần xác nhận theo từng lô.</p>
-            <div class="product-footer"><div><small data-i18n="priceLabel">Giá bán</small><strong data-i18n="contactForPrice">Liên hệ báo giá</strong></div><button class="button button-dark" data-add="eucalyptus"><span data-i18n="requestQuote">Thêm vào yêu cầu</span><span>＋</span></button></div>
-          </div>
-        </article>
-
-        <article class="product-card" id="product-coffee" data-product-card="coffee">
-          <div class="product-media">
-            <img src="assets/workshop/coffee-wood-charcoal.webp" alt="Ảnh sản phẩm than củi cà phê do TOÀN TÂM cung cấp" loading="lazy">
-            <span class="media-index" data-i18n="coffeeBadge">THAN CỦI</span>
-            <span class="media-tag" data-i18n="productPhoto">ẢNH THỰC TẾ</span>
-            <button class="media-expand" data-detail="coffee" aria-label="Xem chi tiết than củi cà phê">↗</button>
-          </div>
-          <div class="product-info">
-            <div class="product-meta"><span data-i18n="coffeeWood">GỖ CÀ PHÊ</span><span>02</span></div>
-            <h3 data-product-name="coffee">Than củi cà phê</h3>
-            <p data-product-description="coffee">Than củi làm từ gỗ cà phê. Hình dạng, kích thước và quy cách đóng gói cần xác nhận theo từng lô.</p>
-            <div class="product-footer"><div><small data-i18n="priceLabel">Giá bán</small><strong data-i18n="contactForPrice">Liên hệ báo giá</strong></div><button class="button button-dark" data-add="coffee"><span data-i18n="requestQuote">Thêm vào yêu cầu</span><span>＋</span></button></div>
-          </div>
-        </article>
-      </div>
-      <div class="quote-process" id="quote-process">
-        <div class="quote-process-title"><span class="section-kicker" data-i18n="quoteProcessKicker">Cách gửi yêu cầu</span><strong data-i18n="quoteProcessTitle">Trao đổi đơn hàng trong 3 bước</strong></div>
-        <div class="quote-step"><b>01</b><span data-i18n="quoteStepOne">Chọn loại than</span></div><span class="quote-arrow">→</span>
-        <div class="quote-step"><b>02</b><span data-i18n="quoteStepTwo">Nhập nhu cầu</span></div><span class="quote-arrow">→</span>
-        <div class="quote-step"><b>03</b><span data-i18n="quoteStepThree">Xác nhận trực tiếp</span></div>
-      </div>
-    </section>
-
     <section class="story-section" id="story">
       <div class="story-image">
         <img src="assets/workshop/coffee-sack.webp" alt="Than gỗ cà phê thành phẩm trong bao tại xưởng" loading="lazy">
@@ -233,6 +218,51 @@
         <a class="button button-primary" href="contact.html"><span data-i18n="wholesaleCta">Trao đổi nhu cầu</span><span>↗</span></a>
       </div>
       <div class="wholesale-visual"><img src="assets/documentary/truck.webp" alt="Ảnh tư liệu tàu container tại cảng Hải Phòng" loading="lazy"><div class="wholesale-note"><span>SUPPLY & LOGISTICS</span><strong data-i18n="wholesaleNote">Thông tin vận chuyển xác nhận theo đơn hàng</strong></div></div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading">
+        <div><span class="section-kicker" data-i18n="productsKicker">DANH MỤC SẢN PHẨM</span><h2 data-i18n="productsTitle">SẢN PHẨM<br><em>NỔI BẬT.</em></h2></div>
+        <div class="section-intro"><p data-i18n="productsIntro">Hai dòng than từ gỗ cà phê và gỗ bạch đàn. Ảnh sản phẩm thực tế; giá, quy cách và tình trạng hàng được xác nhận theo từng lô.</p><span class="heading-rule"></span></div>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card" id="product-eucalyptus" data-product-card="eucalyptus">
+          <div class="product-media">
+            <img src="assets/workshop/eucalyptus-white-charcoal.webp" alt="Ảnh sản phẩm than trắng bạch đàn do TOÀN TÂM cung cấp" loading="lazy">
+            <span class="media-index" data-i18n="eucalyptusBadge">THAN TRẮNG</span>
+            <span class="media-tag" data-i18n="productPhoto">ẢNH THỰC TẾ</span>
+            <button class="media-expand" data-detail="eucalyptus" aria-label="Xem chi tiết than trắng bạch đàn">↗</button>
+          </div>
+          <div class="product-info">
+            <div class="product-meta"><span data-i18n="eucalyptusWood">GỖ BẠCH ĐÀN</span><span>01</span></div>
+            <h3 data-product-name="eucalyptus">Than trắng bạch đàn</h3>
+            <p data-product-description="eucalyptus">Sản xuất từ gỗ bạch đàn. Quy cách thanh, phân hạng và đóng gói cần xác nhận theo từng lô.</p>
+            <div class="product-footer"><div><small data-i18n="priceLabel">Giá bán</small><strong data-i18n="contactForPrice">Liên hệ báo giá</strong></div><button class="button button-dark" data-add="eucalyptus"><span data-i18n="requestQuote">Thêm vào yêu cầu</span><span>＋</span></button></div>
+          </div>
+        </article>
+
+        <article class="product-card" id="product-coffee" data-product-card="coffee">
+          <div class="product-media">
+            <img src="assets/workshop/coffee-wood-charcoal.webp" alt="Ảnh sản phẩm than củi cà phê do TOÀN TÂM cung cấp" loading="lazy">
+            <span class="media-index" data-i18n="coffeeBadge">THAN CỦI</span>
+            <span class="media-tag" data-i18n="productPhoto">ẢNH THỰC TẾ</span>
+            <button class="media-expand" data-detail="coffee" aria-label="Xem chi tiết than củi cà phê">↗</button>
+          </div>
+          <div class="product-info">
+            <div class="product-meta"><span data-i18n="coffeeWood">GỖ CÀ PHÊ</span><span>02</span></div>
+            <h3 data-product-name="coffee">Than củi cà phê</h3>
+            <p data-product-description="coffee">Than củi làm từ gỗ cà phê. Hình dạng, kích thước và quy cách đóng gói cần xác nhận theo từng lô.</p>
+            <div class="product-footer"><div><small data-i18n="priceLabel">Giá bán</small><strong data-i18n="contactForPrice">Liên hệ báo giá</strong></div><button class="button button-dark" data-add="coffee"><span data-i18n="requestQuote">Thêm vào yêu cầu</span><span>＋</span></button></div>
+          </div>
+        </article>
+      </div>
+      <div class="quote-process" id="quote-process">
+        <div class="quote-process-title"><span class="section-kicker" data-i18n="quoteProcessKicker">Cách gửi yêu cầu</span><strong data-i18n="quoteProcessTitle">Trao đổi đơn hàng trong 3 bước</strong></div>
+        <div class="quote-step"><b>01</b><span data-i18n="quoteStepOne">Chọn loại than</span></div><span class="quote-arrow">→</span>
+        <div class="quote-step"><b>02</b><span data-i18n="quoteStepTwo">Nhập nhu cầu</span></div><span class="quote-arrow">→</span>
+        <div class="quote-step"><b>03</b><span data-i18n="quoteStepThree">Xác nhận trực tiếp</span></div>
+      </div>
     </section>
 
     <section class="faq-section" id="faq">
