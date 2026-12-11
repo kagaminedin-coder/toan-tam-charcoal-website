@@ -88,9 +88,6 @@
   document.querySelectorAll('.scene-card').forEach(button=>button.addEventListener('click',()=>jump(Number(button.dataset.scene))));
   $('copyVoiceover').addEventListener('click',copyVoiceover);
   $('storyYear').textContent=new Date().getFullYear();buildProgress();renderScene(0);updatePlayState();
-  if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12});
-    document.querySelectorAll('.film-section,.scene-card,.voiceover-section,.production-notes article').forEach((node,index)=>{node.classList.add('story-reveal');node.style.setProperty('--delay',(index%5)*55+'ms');observer.observe(node);});
-  }
+  // V6.2: keep motion focused on the story player and user-controlled scene changes; no repeated scroll reveals.
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)stop();});
 })();
