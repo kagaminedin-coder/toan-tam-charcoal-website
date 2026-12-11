@@ -1,29 +1,44 @@
-# TOÀN TÂM — Website than trắng | V6.0 Beta
+# TOÀN TÂM — White Charcoal Website
 
-Repository chứa mã nguồn website TOÀN TÂM. Nhánh main giữ website hiện tại; nhánh v6-beta dành riêng cho phát triển và xem thử V6.0.
+## Current preview: V6.1 Premium Nature
 
-## V6.0 Beta
-- Giao diện Modern thương mại, responsive.
-- Hai dòng sản phẩm: than trắng bạch đàn và than trắng gỗ cà phê.
-- Ảnh xưởng gia đình được giữ lại; ảnh tư liệu có ghi nguồn.
-- Danh sách yêu cầu báo giá, nội dung gửi thủ công qua Zalo/SMS.
-- Tiếng Việt / tiếng Anh, xem ảnh và mô hình 3D minh họa.
-- Trang admin.html là prototype cục bộ: yêu cầu, khách hàng, sản phẩm và xuất/khôi phục dữ liệu.
+The `v6-beta` branch contains the current website preview. The `main` branch remains the existing production version until the owner approves a merge.
 
-## Netlify
-- Website tĩnh HTML, CSS và JavaScript.
-- Build command: để trống.
-- Publish directory: toan-tam-website.
-- Cấu hình tại repository root: netlify.toml.
-- Nhánh v6-beta dùng cho branch preview; không merge vào main trước khi được duyệt.
+### Website features
+- Premium Industrial – Modern Nature visual direction.
+- Responsive desktop, tablet and mobile layouts.
+- Two existing product lines only: eucalyptus white charcoal and coffee wood white charcoal.
+- Family workshop photographs retained.
+- Product detail dialog, illustrative 3D model and quote request list.
+- Vietnamese / English interface.
+- Direct Zalo and phone contact options.
+- Scroll progress, sticky-header feedback, reveal-on-scroll, subtle desktop parallax, image hover motion and smooth process transitions.
+- Accessibility skip link and reduced-motion support.
+- SEO metadata, Open Graph, Organization structured data and favicon.
 
-## Thông tin hiển thị
-- Zalo: 0867795377
-- Điện thoại / SMS: 0913442436
-- Khu vực: Bình Định, Việt Nam
+### Family brand story
+Open `toan-tam-website/brand-story.html` for the 60-second brand-film storyboard:
+- Six scenes with a timed visual preview.
+- Vietnamese and English narration.
+- Suggested footage, camera movement and on-screen text.
+- Copyable voice-over script.
+- Reference images are labelled separately from real family workshop photos.
 
-## Lưu ý
-- Không niêm yết giá hoặc thông số chưa xác minh.
-- Form công khai không tự động gửi đơn hoặc lưu thông tin khách hàng lên máy chủ.
-- Admin Beta lưu dữ liệu trong localStorage của trình duyệt, chưa có đăng nhập thật hoặc backend. Không dùng để lưu dữ liệu khách hàng thật.
-- Không đưa mật khẩu, token, khóa API hoặc dữ liệu nhạy cảm vào mã nguồn.
+### Netlify
+- Static HTML, CSS and JavaScript; no build command.
+- Publish directory: `toan-tam-website`.
+- Deploy Preview is attached to the draft pull request from `v6-beta` into `main`.
+- Do not merge the pull request until the owner has reviewed and approved the preview.
+
+### Product and contact information
+- Eucalyptus white charcoal.
+- Coffee wood white charcoal, made from coffee tree trunks and branches.
+- Zalo: 0867795377.
+- Phone / SMS: 0913442436.
+- Workshop region: Binh Dinh, Vietnam.
+
+### Important limitations
+- Prices, specifications, availability and delivery details are confirmed per batch; do not invent them.
+- Reference images for kiln/cooling stages are illustrative and are not proof of TOÀN TÂM operations.
+- The storyboard is a timed image preview, not a finished filmed video; it has no recorded narration or soundtrack.
+- Admin Beta uses browser localStorage only. It has no shared database, real authentication or secure multi-device sync. Do not store real customer information there.
