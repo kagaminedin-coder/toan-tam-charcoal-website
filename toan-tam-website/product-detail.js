@@ -5,30 +5,30 @@
     eucalyptus:{
       number:'01',nameVi:'Than trắng bạch đàn',nameEn:'Eucalyptus white charcoal',
       categoryVi:'THAN TRẮNG · GỖ BẠCH ĐÀN',categoryEn:'WHITE CHARCOAL · EUCALYPTUS WOOD',
-      descVi:'Than trắng được làm từ gỗ bạch đàn. Đây là một trong những dòng than gia đình TOÀN TÂM đang giới thiệu và tiếp nhận yêu cầu.',
-      descEn:'White charcoal made from eucalyptus wood. This is one of the charcoal lines introduced by the TOÀN TÂM family workshop.',
-      paragraph2Vi:'TOÀN TÂM tiếp nhận nhu cầu từ khách hàng cá nhân, nhà hàng, quán nướng, đại lý và đối tác có nhu cầu mua số lượng lớn.',
-      paragraph2En:'TOÀN TÂM welcomes enquiries from individuals, restaurants, BBQ venues, dealers and partners looking for larger quantities.',
-      paragraph3Vi:'Bạn có thể chọn số lượng dự kiến và gửi yêu cầu. Gia đình TOÀN TÂM sẽ liên hệ để trao đổi quy cách, tình trạng hàng, giá bán và phương án giao nhận trước khi xác nhận.',
-      paragraph3En:'Choose an estimated quantity and send an enquiry. The TOÀN TÂM team will contact you to discuss specifications, availability, pricing and delivery before confirming.',
-      longVi:'Than trắng TOÀN TÂM được giới thiệu từ nguồn gỗ bạch đàn. Khách hàng có thể trao đổi trực tiếp về hình dạng, quy cách, phân hạng, số lượng và cách đóng gói. Thông tin cụ thể sẽ được xác nhận theo từng lô hàng.',
-      longEn:'TOÀN TÂM white charcoal is introduced from eucalyptus wood. Customers can discuss shape, specifications, grade, quantity and packaging directly. Specific details are confirmed for each batch.',
+      descVi:"Than trắng bạch đàn TOÀN TÂM mang đến lựa chọn từ gỗ bạch đàn, với dáng thanh tự nhiên và bề mặt xám bạc đặc trưng của dòng than trắng.",
+      descEn:"TOÀN TÂM eucalyptus white charcoal features natural wood sticks and the characteristic silver-gray surface of white charcoal.",
+      paragraph2Vi:"Phù hợp để tìm hiểu cho nhu cầu nướng BBQ, bếp nhà hàng hoặc kinh doanh than. Khách hàng có thể trao đổi kích thước thanh và cách phân loại theo mục đích sử dụng.",
+      paragraph2En:"An option to consider for BBQ, restaurant grills or charcoal trading. Discuss stick size and grading for your intended use.",
+      paragraph3Vi:"Từ hình dạng thanh đến cách đóng gói, TOÀN TÂM hướng đến sự rõ ràng trong từng yêu cầu. Chọn số lượng dự kiến để trao đổi báo giá và khả năng cung ứng.",
+      paragraph3En:"From stick shape to packaging, we aim for clarity in every enquiry. Choose an estimated quantity to discuss pricing and availability.",
+      longVi:"Than trắng bạch đàn là dòng than được sản xuất từ gỗ bạch đàn, có hình dạng thanh gỗ tự nhiên và bề mặt xám bạc. TOÀN TÂM giới thiệu dòng than này cho người mua quan tâm đến quy cách thanh, phân hạng và cách bố trí than trong bếp. Với khách hàng nhà hàng hoặc đại lý, hãy trao đổi kích thước, khối lượng, đóng gói và thông số cần kiểm tra trước khi chốt lô hàng.",
+      longEn:"Eucalyptus white charcoal is made from eucalyptus wood, with natural stick shapes and a silver-gray surface. TOÀN TÂM presents this line to buyers who value stick size, grading and grill arrangement. Restaurant and distributor customers can discuss sizes, weight, packaging and required test parameters before confirming a batch.",
       woodVi:'Gỗ bạch đàn',woodEn:'Eucalyptus wood',categoryTextVi:'Than trắng',categoryTextEn:'White charcoal',tagsVi:'Than trắng bạch đàn, Gỗ bạch đàn',tagsEn:'Eucalyptus white charcoal, Eucalyptus wood',
-      images:['assets/workshop/eucalyptus-close.webp','assets/workshop/eucalyptus-rack.webp','assets/workshop/eucalyptus-white-charcoal.webp']
+      images:['assets/studio/eucalyptus-1.webp','assets/studio/eucalyptus-2.webp','assets/studio/eucalyptus-3.webp','assets/workshop/eucalyptus-close.webp','assets/workshop/eucalyptus-rack.webp']
     },
     coffee:{
       number:'02',nameVi:'Than củi cà phê',nameEn:'Coffee wood charcoal',
       categoryVi:'THAN CỦI · GỖ CÀ PHÊ',categoryEn:'WOOD CHARCOAL · COFFEE WOOD',
-      descVi:'Than củi được làm từ gỗ cà phê. Đây là dòng than riêng biệt với than trắng bạch đàn của TOÀN TÂM.',
-      descEn:'Charcoal made from coffee wood. This is a separate product line from TOÀN TÂM eucalyptus white charcoal.',
-      paragraph2Vi:'TOÀN TÂM tiếp nhận nhu cầu từ khách hàng cá nhân, nhà hàng, quán nướng, đại lý và đối tác có nhu cầu mua số lượng lớn.',
-      paragraph2En:'TOÀN TÂM welcomes enquiries from individuals, restaurants, BBQ venues, dealers and partners looking for larger quantities.',
-      paragraph3Vi:'Bạn có thể chọn số lượng dự kiến và gửi yêu cầu. Gia đình TOÀN TÂM sẽ liên hệ để trao đổi quy cách, tình trạng hàng, giá bán và phương án giao nhận trước khi xác nhận.',
-      paragraph3En:'Choose an estimated quantity and send an enquiry. The TOÀN TÂM team will contact you to discuss specifications, availability, pricing and delivery before confirming.',
-      longVi:'Than củi cà phê TOÀN TÂM được giới thiệu từ nguồn gỗ cà phê. Khách hàng có thể trao đổi trực tiếp về hình dạng, kích thước, số lượng và quy cách đóng gói. Thông tin cụ thể sẽ được xác nhận theo từng lô hàng.',
-      longEn:'TOÀN TÂM coffee wood charcoal is introduced from coffee wood. Customers can discuss shape, size, quantity and packaging directly. Specific details are confirmed for each batch.',
+      descVi:"Than củi cà phê TOÀN TÂM được làm từ gỗ cây cà phê, với các đoạn than đen tự nhiên có kích thước và hình dạng đa dạng.",
+      descEn:"TOÀN TÂM coffee wood charcoal is made from coffee tree wood, with naturally dark pieces of varying sizes and shapes.",
+      paragraph2Vi:"Một lựa chọn dành cho khách hàng tìm mua than từ gỗ cà phê để sử dụng trong bữa nướng, quán ăn hoặc kinh doanh. Quy cách được trao đổi phù hợp với nhu cầu từng khách.",
+      paragraph2En:"An option for buyers seeking coffee wood charcoal for barbecues, eateries or trading. Specifications are discussed according to each customer’s needs.",
+      paragraph3Vi:"Hình ảnh đóng thùng giúp khách hàng hình dung cách sắp xếp sản phẩm. TOÀN TÂM tiếp nhận yêu cầu theo số lượng và trao đổi quy cách, tình trạng hàng và giá bán trước khi xác nhận.",
+      paragraph3En:"Packaging photographs help buyers visualize product arrangement. TOÀN TÂM accepts quantity enquiries and discusses specifications, availability and price before confirmation.",
+      longVi:"Than củi cà phê sử dụng gỗ cây cà phê, tạo thành các đoạn than có đặc trưng hình dáng gỗ tự nhiên. Khi chọn mua, khách hàng có thể cân nhắc kích cỡ đoạn than, loại bếp và nhu cầu sử dụng. TOÀN TÂM tiếp nhận yêu cầu từ khách lẻ, nhà hàng và đại lý; quy cách đóng gói, khối lượng và thông số chất lượng được trao đổi riêng cho từng lô.",
+      longEn:"Coffee wood charcoal uses coffee tree wood, producing pieces with natural wood shapes. When choosing, buyers can consider piece size, grill type and intended use. TOÀN TÂM welcomes retail, restaurant and distributor enquiries; packaging, weight and quality information are discussed for individual batches.",
       woodVi:'Gỗ cà phê',woodEn:'Coffee wood',categoryTextVi:'Than củi',categoryTextEn:'Wood charcoal',tagsVi:'Than củi cà phê, Gỗ cà phê',tagsEn:'Coffee wood charcoal, Coffee wood',
-      images:['assets/workshop/coffee-box-close.webp','assets/workshop/coffee-sack.webp','assets/workshop/coffee-boxes.webp','assets/workshop/coffee-bag.webp']
+      images:['assets/studio/coffee-1.webp','assets/studio/coffee-2.webp','assets/studio/coffee-3.webp','assets/workshop/coffee-box-close.webp','assets/workshop/coffee-boxes.webp','assets/workshop/coffee-sack.webp']
     }
   };
   const $=id=>document.getElementById(id);
