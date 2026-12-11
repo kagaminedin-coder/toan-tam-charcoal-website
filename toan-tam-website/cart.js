@@ -6,8 +6,8 @@
   const ZALO='0867795377';
   const PRICE_PER_KG=12000;
   const products={
-    eucalyptus:{name:'Than trắng bạch đàn',photo:'assets/workshop/eucalyptus-white-charcoal.webp'},
-    coffee:{name:'Than củi cà phê',photo:'assets/workshop/coffee-wood-charcoal.webp'}
+    eucalyptus:{name:'Than trắng bạch đàn',photo:'assets/workshop/eucalyptus-rack.webp'},
+    coffee:{name:'Than củi cà phê',photo:'assets/workshop/coffee-boxes.webp'}
   };
   const $=(s,r=document)=>r.querySelector(s);
   const money=value=>new Intl.NumberFormat('vi-VN').format(Math.round(value))+'đ';

@@ -10,7 +10,7 @@
       longVi:'Than trắng TOÀN TÂM được giới thiệu từ nguồn gỗ bạch đàn. Khách hàng có thể trao đổi về hình dạng, quy cách, phân hạng, số lượng và cách đóng gói. Các thông tin cụ thể sẽ được xác nhận theo từng lô hàng.',
       longEn:'TOÀN TÂM white charcoal is introduced from eucalyptus wood. Customers can discuss shape, specifications, grade, quantity and packaging. Specific details are confirmed for each batch.',
       woodVi:'Gỗ bạch đàn',woodEn:'Eucalyptus wood',
-      images:['assets/workshop/eucalyptus-white-charcoal.webp','assets/workshop/eucalyptus-close.webp','assets/workshop/eucalyptus-rack.webp']
+      images:['assets/workshop/eucalyptus-close.webp','assets/workshop/eucalyptus-rack.webp','assets/workshop/eucalyptus-white-charcoal.webp']
     },
     coffee:{
       number:'02',nameVi:'Than củi cà phê',nameEn:'Coffee wood charcoal',
@@ -20,7 +20,7 @@
       longVi:'Than củi cà phê TOÀN TÂM được giới thiệu từ nguồn gỗ cà phê. Khách hàng có thể trao đổi về hình dạng, kích thước, số lượng và quy cách đóng gói. Các thông tin cụ thể sẽ được xác nhận theo từng lô hàng.',
       longEn:'TOÀN TÂM coffee wood charcoal is introduced from coffee wood. Customers can discuss shape, size, quantity and packaging. Specific details are confirmed for each batch.',
       woodVi:'Gỗ cà phê',woodEn:'Coffee wood',
-      images:['assets/workshop/coffee-wood-charcoal.webp','assets/workshop/coffee-bag.webp','assets/workshop/coffee-boxes.webp','assets/workshop/coffee-sack.webp']
+      images:['assets/workshop/coffee-box-close.webp','assets/workshop/coffee-sack.webp','assets/workshop/coffee-boxes.webp','assets/workshop/coffee-bag.webp']
     }
   };
   const $=id=>document.getElementById(id);
