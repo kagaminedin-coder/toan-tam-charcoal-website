@@ -176,3 +176,31 @@ html[data-theme="dark"] .detail-socials a{color:#e6ede2}
 html[data-theme="dark"] .detail-quote-panel{background:#203329;border-color:#495a44}
 html[data-theme="dark"] .detail-quote-panel>strong{color:#e4b17a}
 html[data-theme="dark"] .detail-quote-panel>p{color:#bac5b7}
+
+
+/* V6.9 — light product header for logo clarity */
+.product-detail-page .site-header,
+html[data-theme="dark"] .product-detail-page .site-header,
+html[data-theme="dark"] .product-detail-page .site-header.is-scrolled{
+  background:rgba(255,255,255,.98)!important;color:#26372b!important;
+  border-bottom:1px solid #e8e1d6!important;box-shadow:0 5px 22px rgba(34,49,38,.07)!important;
+}
+.product-detail-page .site-header .brand-word strong{color:#173c2d!important}
+.product-detail-page .site-header .brand-word small{color:#718276!important}
+.product-detail-page .site-header .main-nav .nav-direct,
+.product-detail-page .site-header .main-nav .nav-menu-trigger{color:#39483d!important}
+.product-detail-page .site-header .main-nav .nav-direct:hover,
+.product-detail-page .site-header .main-nav .nav-menu-trigger:hover{color:#a96631!important}
+.product-detail-page .site-header .theme-toggle,
+.product-detail-page .site-header .mobile-search-toggle,
+.product-detail-page .site-header .header-icon-button{
+  background:#fff!important;border-color:#e5dfd4!important;color:#334538!important;
+}
+.product-detail-page .site-header .language-toggle{color:#667268!important}
+.product-detail-page .site-header .header-quote{background:#173c2d!important;color:#fff!important}
+.product-detail-page .site-header .nav-contact-cta{background:#b57431!important;border-color:#b57431!important;color:#fff!important}
+.product-detail-page .site-header .mega-panel{background:#fff!important;border-color:#e7e0d5!important;color:#26372b!important}
+.product-detail-page .site-header .mega-panel-heading strong,
+.product-detail-page .site-header .mega-link-copy strong{color:#26372b!important}
+.product-detail-page .site-header .mega-panel-heading p,
+.product-detail-page .site-header .mega-link-copy small{color:#788277!important}

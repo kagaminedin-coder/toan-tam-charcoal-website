@@ -8,8 +8,8 @@
     coffee: {nameVi:'Than củi cà phê',nameEn:'Coffee wood charcoal',descVi:'Than củi làm từ gỗ cà phê. Hình dạng, kích thước và quy cách đóng gói cần xác nhận theo từng lô.',descEn:'Charcoal made from coffee wood. Shape, size and packaging are confirmed for each batch.',photo:'assets/workshop/coffee-wood-charcoal.webp',detailPhoto:'assets/workshop/coffee-wood-charcoal.webp',visible:true}
   };
   const en = {
-    navHome:'Home',navAbout:'About TOÀN TÂM',navGallery:'Workshop photos',
-    navProducts:'Products',navStory:'Our workshop',navProcess:'Process',navWholesale:'Wholesale',navContact:'Contact',quoteList:'Quote list',
+    navHome:'Home',navAbout:'About us',navGallery:'Workshop photos',
+    navProducts:'Products',navStory:'Our workshop',navProcess:'Process',navWholesale:'Wholesale',navContact:'Contact us',openContactPage:'Open contact page',quoteList:'Quote list',
     navExplore:'Explore',navOrdering:'Ordering guide',navSupport:'Customer support',
     productsEucalyptus:'Eucalyptus white charcoal',productsEucalyptusDesc:'Charcoal made from eucalyptus wood',
     productsCoffee:'Coffee wood charcoal',productsCoffeeDesc:'Charcoal made from coffee wood',

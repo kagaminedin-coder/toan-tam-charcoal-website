@@ -1028,3 +1028,16 @@ html[data-theme="dark"] .site-search{background:#1a2a20;border-color:#405441}
   .mega-panel-products .mega-link-grid{grid-template-columns:1fr;gap:3px}
   .mega-panel-products .mega-link{min-height:60px;padding:10px}
 }
+
+
+/* V6.9 — Contact Us navigation CTA */
+.main-nav .nav-direct.nav-contact-cta{
+ display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:39px;padding:9px 16px;
+ border:1px solid #b57431;border-radius:5px;background:#b57431;color:#fff!important;
+ font-weight:800;letter-spacing:.035em;box-shadow:0 5px 13px rgba(145,83,35,.14);
+ transition:background .2s,border-color .2s,transform .2s;
+}
+.main-nav .nav-direct.nav-contact-cta::after{display:none!important}
+.main-nav .nav-direct.nav-contact-cta:hover{background:#995d2d;color:#fff!important;border-color:#995d2d;transform:translateY(-1px)}
+html[data-theme="dark"] .main-nav .nav-direct.nav-contact-cta{background:#c1874b;color:#fff!important;border-color:#c1874b}
+@media(max-width:680px){.main-nav .nav-direct.nav-contact-cta{width:calc(100% - 28px);margin:8px 14px 13px;min-height:44px}}
