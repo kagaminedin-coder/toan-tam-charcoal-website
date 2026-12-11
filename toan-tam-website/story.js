@@ -35,7 +35,12 @@
     $('sceneNumber').textContent=String(current+1).padStart(2,'0')+' / 06';
     $('scenePhotoKind').textContent=scene.kind[lang];$('sceneKicker').textContent=data.kicker;
     $('sceneTitle').textContent=data.title;$('sceneOverlay').textContent=data.overlay;
-    document.querySelectorAll('.scene-card').forEach((button,i)=>button.classList.toggle('active',i===current));
+    document.querySelectorAll('.scene-card').forEach((button,i)=>{
+      button.classList.toggle('active',i===current);
+      const cardTitle=button.querySelector('strong'),cardNote=button.querySelector('em');
+      if(cardTitle)cardTitle.textContent=scenes[i][lang].title;
+      if(cardNote)cardNote.textContent=scenes[i][lang].overlay;
+    });
     $('sceneVoice').textContent=data.voice;$('sceneVisual').textContent=data.visual;$('sceneCamera').textContent=data.camera;$('sceneOverlayText').textContent=data.overlayText;$('scenePhotoLabel').textContent=scene.label[lang];
     updateProgress();
   }
@@ -68,7 +73,7 @@
   }
   async function copyVoiceover(){
     const text=scenes.map(scene=>scene.vi.voice).join('\n\n');
-    try{await navigator.clipboard.writeText(text);$('copyFeedback').textContent=lang==='vi'?'Đã sao chép lời dẫn tiếng Việt.':'Vietnamese voice-over copied.';}
+    try{await navigator.clipboard.writeText(text);$('copyFeedback').textContent=lang==='vi'?'Đã sao chép lời dẫn tiếng Việt.':'English voice-over copied.';}
     catch{const area=document.createElement('textarea');area.value=text;document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();$('copyFeedback').textContent=ok?(lang==='vi'?'Đã sao chép lời dẫn tiếng Việt.':'Vietnamese voice-over copied.'):(lang==='vi'?'Hãy chọn và sao chép lời dẫn.':'Please select and copy the voice-over.');}
   }
   function buildProgress(){
@@ -77,7 +82,7 @@
   }
   $('storyLanguage').addEventListener('click',()=>setLanguage(lang==='vi'?'en':'vi'));
   $('playPause').addEventListener('click',play);$('togglePlayback').addEventListener('click',play);
-  $('startStory').addEventListener('click',()=>{jump(0);play();$('filmPlayer').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+  $('startStory').addEventListener('click',()=>{stop();jump(0);play();$('filmPlayer').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
   $('previousScene').addEventListener('click',()=>jump(Math.max(0,current-1)));
   $('nextScene').addEventListener('click',()=>jump(Math.min(scenes.length-1,current+1)));
   document.querySelectorAll('.scene-card').forEach(button=>button.addEventListener('click',()=>jump(Number(button.dataset.scene))));

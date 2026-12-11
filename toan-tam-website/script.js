@@ -194,7 +194,7 @@
     }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
     revealNodes.forEach((node,index)=>{node.classList.add('reveal');node.style.setProperty('--reveal-delay',(index%4)*75+'ms');revealObserver.observe(node);});
   }
-  const header=$('.site-header'),progress=$('scrollProgressBar');
+  const header=document.querySelector('.site-header'),progress=$('scrollProgressBar');
   let scrollFrame=0;
   function updateScrollDecor(){
     const top=window.scrollY||document.documentElement.scrollTop;
