@@ -950,3 +950,18 @@ html[data-theme="dark"] .site-search{background:#1a2a20;border-color:#405441}
   .site-header,.main-nav .nav-direct,.main-nav .nav-menu-trigger,.main-nav .nav-direct::after,
   .main-nav .nav-menu-trigger::after,.mobile-search-toggle,.theme-toggle,.header-icon-button,.header-quote{transition:none!important}
 }
+
+
+/* V6.6.1 — keep the customer-support panel anchored to its icon on mobile. */
+@media(max-width:920px){
+  .header-support .mega-panel{
+    display:none;position:absolute;top:calc(100% + 8px);left:auto;right:0;
+    width:min(850px,calc(100vw - 20px));max-height:52vh;overflow:auto;margin:0;
+    padding:12px;grid-template-columns:1fr;gap:9px;border-radius:13px;
+    box-shadow:0 18px 45px rgba(20,34,24,.16);transform:translateY(-7px);
+    opacity:0;visibility:hidden;pointer-events:none;
+  }
+  .header-support.is-open .mega-panel{
+    display:grid;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
+  }
+}
