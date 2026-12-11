@@ -4,8 +4,8 @@
   const CART_KEY = 'toantam-v6-cart';
   const phone = { zalo: '0867795377', sms: '0913442436' };
   const products = {
-    eucalyptus: {nameVi:'Than trắng bạch đàn',nameEn:'Eucalyptus white charcoal',descVi:'Sản xuất từ gỗ bạch đàn. Quy cách thanh, phân hạng và đóng gói cần xác nhận theo từng lô.',descEn:'Made from eucalyptus wood. Stick size, grade and packaging are confirmed for each batch.',photo:'assets/workshop/eucalyptus-rack.webp',detailPhoto:'assets/workshop/eucalyptus-close.webp',visible:true},
-    coffee: {nameVi:'Than củi cà phê',nameEn:'Coffee wood charcoal',descVi:'Than củi làm từ gỗ cà phê. Hình dạng, kích thước và quy cách đóng gói cần xác nhận theo từng lô.',descEn:'Charcoal made from coffee wood. Shape, size and packaging are confirmed for each batch.',photo:'assets/workshop/coffee-boxes.webp',detailPhoto:'assets/workshop/coffee-sack.webp',visible:true}
+    eucalyptus: {nameVi:'Than trắng bạch đàn',nameEn:'Eucalyptus white charcoal',descVi:'Sản xuất từ gỗ bạch đàn. Quy cách thanh, phân hạng và đóng gói cần xác nhận theo từng lô.',descEn:'Made from eucalyptus wood. Stick size, grade and packaging are confirmed for each batch.',photo:'assets/workshop/eucalyptus-white-charcoal.webp',detailPhoto:'assets/workshop/eucalyptus-white-charcoal.webp',visible:true},
+    coffee: {nameVi:'Than củi cà phê',nameEn:'Coffee wood charcoal',descVi:'Than củi làm từ gỗ cà phê. Hình dạng, kích thước và quy cách đóng gói cần xác nhận theo từng lô.',descEn:'Charcoal made from coffee wood. Shape, size and packaging are confirmed for each batch.',photo:'assets/workshop/coffee-wood-charcoal.webp',detailPhoto:'assets/workshop/coffee-wood-charcoal.webp',visible:true}
   };
   const en = {
     navProducts:'Products',navStory:'Our workshop',navProcess:'Process',navWholesale:'Wholesale',navContact:'Contact',quoteList:'Quote list',
@@ -19,10 +19,10 @@
     searchPlaceholder:'Search products, wood sources...',searchAction:'Search',
     heroOverline:'Family workshop · Wood-based charcoal',heroTitle:'Two charcoal lines<br><em>from natural wood.</em>',heroLead:'TOÀN TÂM introduces eucalyptus white charcoal and coffee wood charcoal for retail, wholesale and business enquiries.',
     exploreProducts:'Choose a charcoal line',requestQuote:'Request a quote',heroFootnote:'Family workshop in Binh Dinh · Retail & wholesale',realWorkshopPhoto:'Real workshop photo',twoWoodSources:'TWO WOOD SOURCES',
-    productsKicker:'Our products',storyKicker:'Our family workshop',galleryKicker:'Workshop photographs',processKicker:'Reference process',wholesaleKicker:'Retail, wholesale & partnerships',faqKicker:'Common questions',contactKicker:'Talk with us',quoteProcessKicker:'How to enquire',
+    productsKicker:'Featured products',storyKicker:'Our family workshop',galleryKicker:'Workshop photographs',processKicker:'Reference process',wholesaleKicker:'Retail, wholesale & partnerships',faqKicker:'Common questions',contactKicker:'Talk with us',quoteProcessKicker:'How to enquire',
     proofOneTitle:'Family workshop',proofOneText:'Binh Dinh region',proofTwoTitle:'Two charcoal lines',proofTwoText:'Eucalyptus & coffee wood',proofThreeTitle:'Retail & wholesale',proofThreeText:'Batch-based enquiries',proofFourTitle:'Direct quotation',proofFourText:'Confirmed to your needs',
-    productsTitle:'Choose the charcoal<br><em>for your needs.</em>',productsIntro:'Each product line has its own wood source. Choose a type, enter an estimated quantity and send an enquiry for a direct discussion.',
-    workshopPhoto:'Workshop photo',woodSource:'WOOD SOURCE',priceLabel:'Price',contactForPrice:'Contact for a quote',addToQuote:'Add to enquiry',quoteProcessTitle:'A simple 3-step enquiry',quoteStepOne:'Choose a product',quoteStepTwo:'Enter your needs',quoteStepThree:'Confirm directly',
+    productsTitle:'Featured<br><em>charcoal lines.</em>',productsIntro:'Two charcoal lines made from coffee wood and eucalyptus wood. Real product photographs; price, specifications and availability are confirmed for each batch.',
+    workshopPhoto:'Workshop photo',productPhoto:'REAL PRODUCT PHOTO',eucalyptusBadge:'WHITE CHARCOAL',coffeeBadge:'COFFEE WOOD CHARCOAL',eucalyptusWood:'EUCALYPTUS WOOD',coffeeWood:'COFFEE WOOD',woodSource:'WOOD SOURCE',priceLabel:'Price',contactForPrice:'Contact for a quote',addToQuote:'Add to enquiry',quoteProcessTitle:'A simple 3-step enquiry',quoteStepOne:'Choose a product',quoteStepTwo:'Enter your needs',quoteStepThree:'Confirm directly',
     storyTitle:'A family story.<br><em>Rooted in natural wood.</em>',storyText:'In Binh Dinh, the TOÀN TÂM family introduces two products from familiar wood sources: eucalyptus white charcoal and coffee wood charcoal. We believe a good partnership begins with clarity — from wood source and product information to specifications and each batch.',watchBrandStory:'Discover our family story',
     storyPointOne:'Clear product information',storyPointOneText:'Distinguish the two wood sources and reference images.',storyPointTwo:'Batch-based confirmation',storyPointTwoText:'Price, specifications and availability are discussed directly.',storyPointThree:'Different customer needs',storyPointThreeText:'Individuals, restaurants, dealers and business partners.',talkToUs:'Talk to TOÀN TÂM',
     galleryTitle:'Scenes from the<br><em>family workshop.</em>',galleryIntro:'A selection of product and packing photos supplied by the family. Photos are for reference and do not replace batch-specific specification confirmation.',
@@ -144,7 +144,7 @@
     $('detailPhoto').src=products[key].detailPhoto;$('detailPhoto').alt=lang==='vi'?item.nameVi:item.nameEn;
     $('productModel').dataset.product=key;$('productModel').hidden=true;$('detailPhoto').hidden=false;$('viewerControls').hidden=true;
     $('photoMode').classList.add('active');$('modelMode').classList.remove('active');viewerState={x:-10,y:-28,zoom:1};
-    $('detailImageCaption').textContent=lang==='vi'?'Ảnh thực tế từ xưởng':'Workshop photograph';openDialog('detailDialog');
+    $('detailImageCaption').textContent=lang==='vi'?'Ảnh sản phẩm thực tế':'Actual product photograph';openDialog('detailDialog');
   }
   function renderProcess(){
     const index=Number(document.querySelector('.process-tab.active')?.dataset.stage||0),stage=stages[index];if(!stage)return;
@@ -184,7 +184,7 @@
     $('detailPhoto').hidden=enabled;$('productModel').hidden=!enabled;$('viewerControls').hidden=!enabled;
     $('photoMode').classList.toggle('active',!enabled);$('modelMode').classList.toggle('active',enabled);
     if(enabled){$('productModel').dataset.product=currentDetail;requestAnimationFrame(()=>$('productModel').dispatchEvent(new CustomEvent('viewerchange',{detail:viewerState})));$('detailImageCaption').textContent=lang==='vi'?'Mô hình 3D minh họa':'3D concept model';}
-    else $('detailImageCaption').textContent=lang==='vi'?'Ảnh thực tế từ xưởng':'Workshop photograph';
+    else $('detailImageCaption').textContent=lang==='vi'?'Ảnh sản phẩm thực tế':'Actual product photograph';
   }
   function changeView(action){
     if(action==='left')viewerState.y-=12;if(action==='right')viewerState.y+=12;

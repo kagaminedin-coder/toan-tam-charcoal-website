@@ -1,11 +1,14 @@
 # TOÀN TÂM — White Charcoal Website
 
-## Current preview: V6.1 Premium Nature
+## Current preview: V6.5 — Logo A & Featured Product Cards
 
 The `v6-beta` branch contains the current website preview. The `main` branch remains the existing production version until the owner approves a merge.
 
 ### Website features
 - Premium Industrial – Modern Nature visual direction.
+- Selected Logo Concept A (Ngọn Than): vector TT monogram with a restrained flame mark.
+- Two NARO-inspired featured product cards using the exact family-supplied coffee charcoal and eucalyptus white-charcoal photographs.
+- Product photos are presented without invented discounts, minimum quantities, prices or technical claims.
 - Responsive desktop, tablet and mobile layouts.
 - Two existing product lines only: eucalyptus white charcoal and coffee wood white charcoal.
 - Family workshop photographs retained.
