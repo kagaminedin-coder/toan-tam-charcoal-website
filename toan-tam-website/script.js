@@ -219,23 +219,59 @@
   applyTheme(document.documentElement.dataset.theme||'light',false);
 
   const dropdowns=[...document.querySelectorAll('.nav-dropdown')];
+  const dropdownCloseTimers=new WeakMap();
+  const hoverCapable=()=>window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function clearDropdownClose(dropdown){
+    const timer=dropdownCloseTimers.get(dropdown);
+    if(timer){window.clearTimeout(timer);dropdownCloseTimers.delete(dropdown);}
+  }
   function setDropdown(dropdown,open){
     if(!dropdown)return;
+    if(open)clearDropdownClose(dropdown);
+    else clearDropdownClose(dropdown);
     dropdown.classList.toggle('is-open',open);
     const trigger=dropdown.querySelector('[data-menu-trigger]'),panel=dropdown.querySelector('.mega-panel');
     if(trigger)trigger.setAttribute('aria-expanded',String(open));
     if(panel)panel.setAttribute('aria-hidden',String(!open));
   }
-  function closeDropdowns(except=null){dropdowns.forEach(dropdown=>{if(dropdown!==except)setDropdown(dropdown,false);});}
+  function scheduleDropdownClose(dropdown){
+    clearDropdownClose(dropdown);
+    const timer=window.setTimeout(()=>{
+      dropdownCloseTimers.delete(dropdown);
+      const panel=dropdown.querySelector('.mega-panel');
+      const pointerStillInside=dropdown.matches(':hover')||Boolean(panel&&panel.matches(':hover'));
+      if(!pointerStillInside&&!dropdown.contains(document.activeElement))setDropdown(dropdown,false);
+    },260);
+    dropdownCloseTimers.set(dropdown,timer);
+  }
+  function closeDropdowns(except=null){
+    dropdowns.forEach(dropdown=>{
+      if(dropdown!==except){clearDropdownClose(dropdown);setDropdown(dropdown,false);}
+    });
+  }
   dropdowns.forEach(dropdown=>{
     const trigger=dropdown.querySelector('[data-menu-trigger]');
+    const panel=dropdown.querySelector('.mega-panel');
     trigger.addEventListener('click',event=>{
       event.stopPropagation();
       const open=!dropdown.classList.contains('is-open');
       closeDropdowns(dropdown);setDropdown(dropdown,open);
     });
-    dropdown.addEventListener('mouseenter',()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){closeDropdowns(dropdown);setDropdown(dropdown,true);}});
-    dropdown.addEventListener('mouseleave',()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches&&!dropdown.contains(document.activeElement))setDropdown(dropdown,false);});
+    dropdown.addEventListener('mouseenter',()=>{
+      if(hoverCapable()){
+        clearDropdownClose(dropdown);
+        closeDropdowns(dropdown);setDropdown(dropdown,true);
+      }
+    });
+    dropdown.addEventListener('mouseleave',()=>{
+      if(hoverCapable()&&!dropdown.contains(document.activeElement))scheduleDropdownClose(dropdown);
+    });
+    if(panel){
+      panel.addEventListener('mouseenter',()=>clearDropdownClose(dropdown));
+      panel.addEventListener('mouseleave',()=>{
+        if(hoverCapable()&&!dropdown.contains(document.activeElement))scheduleDropdownClose(dropdown);
+      });
+    }
     trigger.addEventListener('keydown',event=>{
       if(event.key==='ArrowDown'){event.preventDefault();setDropdown(dropdown,true);dropdown.querySelector('.mega-link')?.focus();}
     });
