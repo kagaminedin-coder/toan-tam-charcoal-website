@@ -122,7 +122,6 @@ html[data-theme="dark"] .catalog-card-cta{background:#2c3d2c;border-color:#775a3
   .catalog-heading h1{font-size:31px}
   .catalog-heading p{font-size:11px}
   .catalog-sidebar{grid-template-columns:1fr}
-  .sidebar-info{display:none}
   .catalog-toolbar{gap:13px}
   .catalog-tools{align-items:stretch;flex-direction:column}
   .catalog-search,.catalog-sort select{width:100%;max-width:none}
