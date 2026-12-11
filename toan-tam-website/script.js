@@ -8,8 +8,14 @@
     coffee: {nameVi:'Than củi cà phê',nameEn:'Coffee wood charcoal',descVi:'Than củi làm từ gỗ cà phê. Hình dạng, kích thước và quy cách đóng gói cần xác nhận theo từng lô.',descEn:'Charcoal made from coffee wood. Shape, size and packaging are confirmed for each batch.',photo:'assets/workshop/coffee-wood-charcoal.webp',detailPhoto:'assets/workshop/coffee-wood-charcoal.webp',visible:true}
   };
   const en = {
+    navHome:'Home',navAbout:'About TOÀN TÂM',navGallery:'Workshop photos',
     navProducts:'Products',navStory:'Our workshop',navProcess:'Process',navWholesale:'Wholesale',navContact:'Contact',quoteList:'Quote list',
-    navExplore:'Explore',navOrdering:'Ordering guide',navSupport:'Support',
+    navExplore:'Explore',navOrdering:'Ordering guide',navSupport:'Customer support',
+    productsMenuEyebrow:'TOÀN TÂM PRODUCTS',productsMenuTitle:'Two natural wood sources. Two charcoal lines.',productsMenuText:'Explore each charcoal line and product information confirmed batch by batch.',
+    productsEucalyptus:'Eucalyptus white charcoal',productsEucalyptusDesc:'Charcoal made from eucalyptus wood',
+    productsCoffee:'Coffee wood charcoal',productsCoffeeDesc:'Charcoal made from coffee wood',
+    productsGallery:'Product photographs',productsGalleryDesc:'See workshop and packing photographs',
+    productsQuote:'Request a quotation',productsQuoteDesc:'Discuss your actual requirements',
     exploreMenuEyebrow:'EXPLORE',exploreMenuTitle:'Two wood sources. Two white-charcoal lines.',exploreMenuText:'Discover the products, family story and workshop photographs from TOÀN TÂM.',
     exploreEucalyptus:'Eucalyptus white charcoal',exploreEucalyptusDesc:'Charcoal made from eucalyptus wood',exploreCoffee:'Coffee wood charcoal',exploreCoffeeDesc:'Charcoal made from coffee wood',exploreStory:'Our family story',exploreStoryDesc:'Learn about the TOÀN TÂM workshop',exploreGallery:'Workshop photographs',exploreGalleryDesc:'Product and packing photographs',
     orderingMenuEyebrow:'ORDERING',orderingMenuTitle:'Share your needs. Discuss the details directly.',orderingMenuText:'Choose a product, provide your requirements and confirm the details with TOÀN TÂM.',
@@ -371,8 +377,9 @@
   const sectionObserver='IntersectionObserver'in window?new IntersectionObserver(entries=>entries.forEach(entry=>{
     if(entry.isIntersecting){
       const id=entry.target.id;
-      document.querySelectorAll('.main-nav a').forEach(link=>{
-        if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+      document.querySelectorAll('.main-nav [data-nav-section]').forEach(item=>{
+        if(item.dataset.navSection===id)item.setAttribute('aria-current','location');
+        else item.removeAttribute('aria-current');
       });
     }
   }),{rootMargin:'-28% 0px -62% 0px'}):null;
