@@ -965,3 +965,23 @@ html[data-theme="dark"] .site-search{background:#1a2a20;border-color:#405441}
     display:grid;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
   }
 }
+
+
+/* V6.6.2 — compact, optically centered product-menu chevron. */
+.main-nav .nav-menu-trigger{gap:6px}
+.main-nav .nav-chevron{
+  display:inline-block;flex:0 0 7px;width:7px;height:7px;
+  margin:0 0 2px 0;padding:0;border:0;border-right:1.6px solid currentColor;
+  border-bottom:1.6px solid currentColor;border-radius:0;
+  font-size:0;line-height:0;
+  transform:rotate(45deg);transform-origin:50% 50%;
+  transition:transform .22s ease;
+}
+.main-nav .nav-dropdown.is-open .nav-chevron{transform:rotate(225deg)}
+@media(max-width:920px){
+  .main-nav .nav-menu-trigger{justify-content:flex-start;gap:8px}
+  .main-nav .nav-chevron{margin-bottom:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .main-nav .nav-chevron{transition:none!important}
+}
