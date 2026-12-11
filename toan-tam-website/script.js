@@ -335,6 +335,7 @@
     if(target instanceof HTMLDetailsElement)target.open=true;
     $('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';closeDropdowns();
   }));
+  document.querySelectorAll('.header-support .mega-link').forEach(link=>link.addEventListener('click',()=>closeDropdowns()));
   $('openQuote').addEventListener('click',openQuote);$('mobileQuote').addEventListener('click',openQuote);$('contactQuote').addEventListener('click',openQuote);
   $('detailAdd').addEventListener('click',()=>{addToCart(currentDetail);openQuote();});
   document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{addToCart(button.dataset.add);openQuote();}));
