@@ -215,3 +215,11 @@ html[data-theme="dark"] .catalog-card-cta{background:#2c3d2c;border-color:#775a3
     font-size: 8px;
   }
 }
+
+
+/* V6.7 — shared cart controls */
+.catalog-page .header-quote{position:relative;border:0;cursor:pointer}
+.catalog-page .cart-count{position:absolute;top:-3px;right:-4px;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#b97843;color:#fff;font-size:9px;font-weight:850;line-height:1}
+.catalog-mobile-bar button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.catalog-mobile-bar button b{display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#b97843;color:#fff;font-size:9px}
+html[data-theme="dark"] .catalog-mobile-bar button{color:#e8eee5}

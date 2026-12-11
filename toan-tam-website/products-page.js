@@ -119,7 +119,7 @@
     }
     const count=$('#catalogCount');
     if(count)count.textContent=lang==='vi'?String(visible).padStart(2,'0')+' sản phẩm':String(visible).padStart(2,'0')+' products';
-    $('#catalogEmpty').hidden=visible!==0;
+    const empty=$('#catalogEmpty');if(empty)empty.hidden=visible!==0;
   }
   $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
     activeFilter=button.dataset.filter;
@@ -133,7 +133,7 @@
     $$('[data-filter]').forEach(button=>{const active=button.dataset.filter==='all';button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
     updateCatalog();search?.focus();
   });
-  $('#year').textContent=String(new Date().getFullYear());
+  const year=$('#year');if(year)year.textContent=String(new Date().getFullYear());
   const progress=$('#scrollProgressBar');
   const updateProgress=()=>{
     if(!progress)return;
