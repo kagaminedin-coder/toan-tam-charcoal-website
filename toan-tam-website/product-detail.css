@@ -166,3 +166,13 @@ html[data-theme="dark"] .detail-contact-strip{background:#233329;border-color:#3
 html[data-theme="dark"] .detail-contact-strip strong{color:#e6ede2}
 html[data-theme="dark"] .detail-socials{border-color:#3b5140}
 html[data-theme="dark"] .detail-socials a{color:#e6ede2}
+
+
+/* V6.8 — quotation panel replaces public product pricing */
+.detail-quote-panel{margin:20px 0 18px;padding:16px 18px;border:1px solid #e3d2bb;border-radius:8px;background:#fbf7ef}
+.detail-quote-panel .detail-price-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#99754e;font-size:9px;font-weight:850;letter-spacing:.1em}
+.detail-quote-panel>strong{display:block;margin:12px 0 7px;color:#ad6e35;font-size:clamp(17px,1.7vw,22px);font-weight:800;letter-spacing:-.025em}
+.detail-quote-panel>p{margin:0;color:#777267;font-size:10px;line-height:1.7}
+html[data-theme="dark"] .detail-quote-panel{background:#203329;border-color:#495a44}
+html[data-theme="dark"] .detail-quote-panel>strong{color:#e4b17a}
+html[data-theme="dark"] .detail-quote-panel>p{color:#bac5b7}
