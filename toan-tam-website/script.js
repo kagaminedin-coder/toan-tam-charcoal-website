@@ -133,7 +133,13 @@
     $('processImage').src=stage.image;$('processImage').alt=stage.alt;$('processCounter').textContent=String(index+1).padStart(2,'0')+' / 04';
     $('processHeading').textContent=lang==='vi'?stage.titleVi:stage.titleEn;$('processDescription').textContent=lang==='vi'?stage.descVi:stage.descEn;
   }
-  function selectProcessStage(index){\n    const feature=document.querySelector('.process-feature');\n    if(feature)feature.classList.add('is-changing');\n    document.querySelectorAll('.process-tab').forEach(tab=>tab.classList.toggle('active',Number(tab.dataset.stage)===index));\n    renderProcess();\n    if(feature)requestAnimationFrame(()=>requestAnimationFrame(()=>feature.classList.remove('is-changing')));\n  }
+  function selectProcessStage(index){
+    const feature=document.querySelector('.process-feature');
+    if(feature)feature.classList.add('is-changing');
+    document.querySelectorAll('.process-tab').forEach(tab=>tab.classList.toggle('active',Number(tab.dataset.stage)===index));
+    renderProcess();
+    if(feature)requestAnimationFrame(()=>requestAnimationFrame(()=>feature.classList.remove('is-changing')));
+  }
   function buyerLabel(value){
     const labels=lang==='vi'?{retail:'Khách hàng cá nhân',restaurant:'Nhà hàng / quán nướng',dealer:'Đại lý / nhà phân phối',container:'Nhu cầu container'}:{retail:'Individual customer',restaurant:'Restaurant / BBQ',dealer:'Dealer / distributor',container:'Container enquiry'};
     return labels[value]||labels.retail;
@@ -187,14 +193,7 @@
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>dragging=false));
   applyContent();renderCart();renderProcess();
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if('IntersectionObserver'in window&&!reducedMotion){
-    document.documentElement.classList.add('motion-ready');
-    const revealNodes=document.querySelectorAll('.proof-item,.section-heading,.product-card,.story-image,.story-copy,.gallery-item,.process-feature,.wholesale-copy,.wholesale-visual,.faq-heading,.faq-list,.contact-inner');
-    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target);}
-    }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
-    revealNodes.forEach((node,index)=>{node.classList.add('reveal');node.style.setProperty('--reveal-delay',(index%4)*75+'ms');revealObserver.observe(node);});
-  }
+  // V6.2: one intentional hero entrance; keep motion tied to user actions instead of repeated scroll reveals.
   const header=document.querySelector('.site-header'),progress=$('scrollProgressBar');
   let scrollFrame=0;
   function updateScrollDecor(){
