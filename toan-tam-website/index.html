@@ -153,6 +153,8 @@
     .tt-banner-dots [data-banner-slide]::after { content: ""; display: block; margin: auto; width: 8px; height: 8px; border-radius: 50%; background: #d2d9ce; }
     .tt-banner-dots [aria-pressed="true"]:not(.tt-banner-pause) { border-color: #e5bd8e; }
     .tt-banner-dots [data-banner-slide][aria-pressed="true"]::after { background: #e5bd8e; }
+    .tt-banner-pause::after { content: ""; display: block; width: 10px; height: 13px; margin: auto; border-inline: 3px solid currentColor; }
+    .tt-banner-pause[aria-pressed="true"]::after { width: 0; height: 0; border: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 10px solid currentColor; }
     .tt-banner-credit { font-size: 11px; background: #173c2d; padding: 4px 9px; }
     .tt-benefits.proof-strip { padding: 24px max(5%,calc((100% - 1060px)/2)); grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
     .tt-benefits .proof-item { padding: 2px 12px; }
@@ -283,7 +285,7 @@
         <h1><span class="tt-banner-message" data-banner-message="0"><span lang="vi">Than từ gỗ, làm nên giá trị.</span><span lang="en">Wood charcoal, made with care.</span></span><span class="tt-banner-message" data-banner-message="1" hidden><span lang="vi">Hai nguồn gỗ. Nhiều lựa chọn.</span><span lang="en">Two wood sources. More choices.</span></span><span class="tt-banner-message" data-banner-message="2" hidden><span lang="vi">Cùng xây dựng nguồn hàng phù hợp.</span><span lang="en">Find the right charcoal supply.</span></span></h1>
         <div class="hero-lead"><p class="tt-banner-message" data-banner-message="0"><span lang="vi">Hai dòng than của xưởng gia đình TOÀN TÂM tại Bình Định.</span><span lang="en">Two wood charcoal products from our family workshop in Binh Dinh.</span></p><p class="tt-banner-message" data-banner-message="1" hidden><span lang="vi">Than trắng bạch đàn và than củi cà phê dành cho nhu cầu gia đình, quán nướng và kinh doanh.</span><span lang="en">Eucalyptus white charcoal and coffee wood charcoal for households, BBQ venues and businesses.</span></p><p class="tt-banner-message" data-banner-message="2" hidden><span lang="vi">Trao đổi trực tiếp về mua lẻ, mua sỉ và đơn container cùng TOÀN TÂM.</span><span lang="en">Discuss retail, wholesale and container enquiries directly with TOÀN TÂM.</span></p></div>
         <div class="hero-actions">
-          <a class="button button-primary" href="#products"><span data-i18n="exploreProducts">Chọn dòng than</span><span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="#products"><span data-i18n="exploreProducts">Chọn dòng than</span></a>
           <a class="button button-quiet" href="#story"><span lang="vi">Về chúng tôi</span><span lang="en">About us</span></a>
         </div>
       </div>
@@ -292,7 +294,7 @@
           <button type="button" data-banner-slide="0" aria-label="1: Than trắng bạch đàn được xếp tại xưởng / Eucalyptus white charcoal at the workshop" aria-pressed="true"></button>
           <button type="button" data-banner-slide="1" aria-label="2: Than củi cà phê được đóng trong thùng / Coffee wood charcoal packed in boxes" aria-pressed="false"></button>
           <button type="button" data-banner-slide="2" aria-label="3: Cận cảnh thanh than trắng bạch đàn / Close-up of eucalyptus white charcoal sticks" aria-pressed="false"></button>
-          <button type="button" class="tt-banner-pause" aria-label="Tạm dừng slideshow / Pause slideshow" aria-pressed="false">Ⅱ</button>
+          <button type="button" class="tt-banner-pause" aria-label="Tạm dừng slideshow / Pause slideshow" aria-pressed="false"></button>
         </div>
         <span class="tt-banner-credit"><span lang="vi">Ảnh thực tế từ xưởng</span><span lang="en">Actual workshop photos</span></span>
       </div>
@@ -313,7 +315,7 @@
         <p><span lang="vi">Chúng tôi hướng tới sự chỉn chu từ quy cách sản phẩm đến đóng gói, đặt sự minh bạch và nhu cầu của khách hàng làm nền tảng cho mỗi cuộc trao đổi. Từ bữa nướng gia đình đến đơn hàng kinh doanh, TOÀN TÂM mong muốn trở thành người đồng hành đáng tin cậy.</span><span lang="en">We aim for care in product specifications and packaging, putting clear communication and customer needs at the heart of each enquiry. From home barbecues to business orders, TOÀN TÂM strives to be a dependable partner.</span></p>
         <div class="story-actions">
           <a class="button button-primary" href="contact.html"><span lang="vi">Trao đổi nhu cầu</span><span lang="en">Discuss your needs</span></a>
-          <a class="text-link" href="brand-story.html"><span data-i18n="watchBrandStory">Khám phá câu chuyện gia đình</span><span>↗</span></a>
+          <a class="text-link" href="brand-story.html"><span data-i18n="watchBrandStory">Khám phá câu chuyện gia đình</span></a>
         </div>
       </div>
       <div class="tt-film">
@@ -600,7 +602,6 @@
       function updatePause() {
         pause.setAttribute('aria-pressed', String(stopped));
         pause.setAttribute('aria-label', stopped ? 'Tiếp tục slideshow / Play slideshow' : 'Tạm dừng slideshow / Pause slideshow');
-        pause.textContent = stopped ? '▶' : 'Ⅱ';
       }
       dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); schedule(); }));
       pause.addEventListener('click', () => { stopped = !stopped; updatePause(); schedule(); });
