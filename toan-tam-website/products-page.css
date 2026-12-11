@@ -79,9 +79,8 @@
 html[data-theme="dark"] .catalog-page{background:#14251b;color:#e8eee5}
 html[data-theme="dark"] .catalog-breadcrumb{border-color:#3a4b3b;color:#a9b5a6}
 html[data-theme="dark"] .catalog-heading h1,html[data-theme="dark"] .catalog-toolbar h2,html[data-theme="dark"] .catalog-product-content h3{color:#e6ede3}
-html[data-theme="dark"] .catalog-heading p,html[data-theme="dark"] .catalog-product-content>p,html[data-theme="dark"] .sidebar-info p,html[data-theme="dark"] .sidebar-note p,html[data-theme="dark"] .catalog-bottom-note p{color:#aab7a8}
+html[data-theme="dark"] .catalog-heading p,html[data-theme="dark"] .catalog-product-content>p{color:#aab7a8}
 html[data-theme="dark"] .catalog-count,html[data-theme="dark"] .sidebar-block,html[data-theme="dark"] .catalog-product-card,html[data-theme="dark"] .catalog-search,html[data-theme="dark"] .catalog-sort select,html[data-theme="dark"] .catalog-empty{background:#1b3023;border-color:#3b5140;color:#e6ede3}
-html[data-theme="dark"] .sidebar-info,html[data-theme="dark"] .sidebar-note,html[data-theme="dark"] .catalog-bottom-note{background:#203528;border-color:#3b5140}
 html[data-theme="dark"] .sidebar-block h2,html[data-theme="dark"] .catalog-search input,html[data-theme="dark"] .catalog-product-content h3 a{color:#e6ede3}
 html[data-theme="dark"] .filter-button{color:#bdc9bb}
 html[data-theme="dark"] .filter-button.active{background:#344632;border-color:#a77a4d;color:#f1c49b}
@@ -105,8 +104,7 @@ html[data-theme="dark"] .catalog-card-cta{background:#2c3d2c;border-color:#775a3
   .catalog-page .main-nav{gap:0}
   .catalog-page .main-nav .nav-products-toggle{min-width:42px;padding:0}
   .catalog-layout{grid-template-columns:1fr;gap:17px}
-  .catalog-sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px}
-  .sidebar-note{display:none}
+  .catalog-sidebar{position:static;display:grid;grid-template-columns:1fr;align-items:start;gap:12px}
   .sidebar-block{padding:15px}
   .catalog-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .catalog-toolbar{align-items:flex-start;flex-direction:column}
@@ -134,7 +132,6 @@ html[data-theme="dark"] .catalog-card-cta{background:#2c3d2c;border-color:#775a3
   .catalog-product-content>p{min-height:0}
   .catalog-product-bottom{align-items:flex-end}
   .catalog-card-cta{min-height:37px;padding:0 10px;font-size:8px}
-  .catalog-bottom-note{padding:14px;gap:10px}
   .catalog-footer{gap:11px;font-size:9px}
   .catalog-footer>span:last-of-type{width:100%}
 }
