@@ -989,3 +989,20 @@ html[data-theme="dark"] .site-search{background:#1a2a20;border-color:#405441}
 
 /* V6.6.4 — keep the products mega-menu open while moving into its panel. */
 .main-nav .mega-panel{top:76px}
+
+
+/* V6.6.5 — separate the all-products page link from the dropdown toggle. */
+.main-nav .nav-dropdown{gap:0}
+.main-nav .nav-products-link{padding-right:2px}
+.main-nav .nav-products-toggle{flex:none;min-width:27px;padding:0 10px 0 3px;color:var(--nav-accent)}
+.main-nav .nav-products-toggle::after{display:none!important}
+.main-nav .nav-dropdown.is-open .nav-products-link,
+.main-nav .nav-products-link:hover,
+.main-nav .nav-products-link[aria-current="page"]{color:var(--nav-accent)}
+.main-nav .nav-products-link[aria-current="page"]::after{transform:scaleX(1)}
+@media(max-width:920px){
+  .main-nav .nav-dropdown{display:flex!important;align-items:center;width:100%;height:auto}
+  .main-nav .nav-products-link{flex:1;width:auto!important;min-height:44px;justify-content:flex-start!important;padding:0 12px!important}
+  .main-nav .nav-products-toggle{width:42px;min-width:42px;min-height:44px;padding:0;justify-content:center}
+  .main-nav .nav-products-link::after{display:none}
+}
