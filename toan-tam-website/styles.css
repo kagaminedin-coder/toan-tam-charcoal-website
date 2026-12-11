@@ -521,7 +521,7 @@ dialog::backdrop{background:rgba(12,29,20,.76)}
 .site-search input::-webkit-search-cancel-button{cursor:pointer}
 .site-search kbd{
   flex:none;padding:4px 7px;border:1px solid #e1e1d8;border-radius:7px;
-  background:#f7f6f0;color:#737c72;font:10px/1.2 inherit;white-space:nowrap;
+  background:#f7f6f0;color:#737c72;font:inherit;font-size:10px;line-height:1.2;white-space:nowrap;
 }
 .search-submit{
   display:inline-flex;align-items:center;gap:8px;flex:none;min-height:34px;
