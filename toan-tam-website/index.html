@@ -48,6 +48,49 @@
       .hero-visual { width: min(100%, 490px); }
       .hero-image-wrap { height: auto; aspect-ratio: 16 / 9; }
     }
+  
+    html[lang="vi"] .customer-reviews [lang="en"], html[lang="vi"] .tt-footer [lang="en"],
+    html[lang="en"] .customer-reviews [lang="vi"], html[lang="en"] .tt-footer [lang="vi"] { display: none; }
+    .product-photo-link { display: block; width: 100%; height: 100%; }
+    .product-photo-link .media-expand { display: grid; place-items: center; z-index: 2; }
+    .product-title-link { color: inherit; text-decoration: none; }
+    .product-title-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .product-photo-link:focus-visible { outline: 3px solid var(--copper); outline-offset: -4px; }
+    .customer-reviews { padding: 56px max(5%, calc((100% - 1060px) / 2)); background: #f7f5ef; color: #193a2d; }
+    .reviews-heading { text-align: center; max-width: 620px; margin: 0 auto 28px; }
+    .reviews-heading h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.15; margin-bottom: 12px; }
+    .reviews-heading p { font-size: 14px; line-height: 1.65; }
+    .reviews-heading .review-status { color: #626e63; font-size: 12px; margin-top: 8px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .review-slot { padding: 20px; border-top: 2px solid #b58450; background: #fff; }
+    .review-stars { color: #987041; font-size: 20px; letter-spacing: 1px; }
+    .review-slot h3 { font-size: 15px; line-height: 1.45; margin: 12px 0 7px; }
+    .review-slot p { font-size: 13px; line-height: 1.6; color: #626e63; }
+    .reviews-contact { display: table; margin: 24px auto 0; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; color: inherit; }
+    .site-footer.tt-footer { display: block; background: #193a2d; color: #dce5db; padding: 42px max(5%, calc((100% - 1060px) / 2)) 20px; font-size: 13px; }
+    .tt-footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1fr; gap: 26px; align-items: start; }
+    .tt-footer-grid > div { min-width: 0; }
+    .tt-footer .footer-brand { margin-bottom: 16px; width: auto; }
+    .tt-footer .brand-word strong, .tt-footer .brand-word small { color: #f7f5ef; }
+    .tt-footer .footer-brand .brand-symbol { background: #f7f5ef; border-radius: 4px; padding: 3px; }
+    .tt-footer h3 { font-size: 15px; color: #fff; margin: 0 0 15px; }
+    .tt-footer p { line-height: 1.75; }
+    .tt-footer-grid > div > a:not(.brand), .tt-footer-grid > div > span { display: block; line-height: 1.55; margin-bottom: 10px; }
+    .tt-footer a { color: inherit; }
+    .tt-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .tt-footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #567268; padding-top: 17px; margin-top: 28px; font-size: 12px; }
+    html[data-theme="dark"] .customer-reviews { background: #142219; color: #f7f5ef; }
+    html[data-theme="dark"] .review-slot { background: #203328; }
+    html[data-theme="dark"] .review-slot p, html[data-theme="dark"] .reviews-heading .review-status { color: #c3d1c2; }
+    html[data-theme="dark"] .review-stars { color: #d5ae7d; }
+    @media (max-width: 920px) {
+      .reviews-grid, .tt-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .customer-reviews { padding-block: 36px; }
+      .reviews-grid, .tt-footer-grid { grid-template-columns: 1fr; }
+      .site-footer.tt-footer { padding-bottom: 90px; }
+    }
   </style>
 </head>
 <body>
@@ -229,14 +272,13 @@
       <div class="product-grid">
         <article class="product-card" id="product-eucalyptus" data-product-card="eucalyptus">
           <div class="product-media">
-            <img src="assets/workshop/eucalyptus-white-charcoal.webp" alt="Ảnh sản phẩm than trắng bạch đàn do TOÀN TÂM cung cấp" loading="lazy">
+            <a class="product-photo-link" href="product-detail.html?product=eucalyptus"><img src="assets/workshop/eucalyptus-white-charcoal.webp" alt="Ảnh sản phẩm than trắng bạch đàn do TOÀN TÂM cung cấp" loading="lazy"><span class="media-expand" aria-hidden="true">↗</span></a>
             <span class="media-index" data-i18n="eucalyptusBadge">THAN TRẮNG</span>
             <span class="media-tag" data-i18n="productPhoto">ẢNH THỰC TẾ</span>
-            <button class="media-expand" data-detail="eucalyptus" aria-label="Xem chi tiết than trắng bạch đàn">↗</button>
           </div>
           <div class="product-info">
             <div class="product-meta"><span data-i18n="eucalyptusWood">GỖ BẠCH ĐÀN</span><span>01</span></div>
-            <h3 data-product-name="eucalyptus">Than trắng bạch đàn</h3>
+            <h3><a class="product-title-link" href="product-detail.html?product=eucalyptus" data-product-name="eucalyptus">Than trắng bạch đàn</a></h3>
             <p data-product-description="eucalyptus">Sản xuất từ gỗ bạch đàn. Quy cách thanh, phân hạng và đóng gói cần xác nhận theo từng lô.</p>
             <div class="product-footer"><div><small data-i18n="priceLabel">Giá bán</small><strong data-i18n="contactForPrice">Liên hệ báo giá</strong></div><button class="button button-dark" data-add="eucalyptus"><span data-i18n="requestQuote">Thêm vào yêu cầu</span><span>＋</span></button></div>
           </div>
@@ -244,14 +286,13 @@
 
         <article class="product-card" id="product-coffee" data-product-card="coffee">
           <div class="product-media">
-            <img src="assets/workshop/coffee-wood-charcoal.webp" alt="Ảnh sản phẩm than củi cà phê do TOÀN TÂM cung cấp" loading="lazy">
+            <a class="product-photo-link" href="product-detail.html?product=coffee"><img src="assets/workshop/coffee-wood-charcoal.webp" alt="Ảnh sản phẩm than củi cà phê do TOÀN TÂM cung cấp" loading="lazy"><span class="media-expand" aria-hidden="true">↗</span></a>
             <span class="media-index" data-i18n="coffeeBadge">THAN CỦI</span>
             <span class="media-tag" data-i18n="productPhoto">ẢNH THỰC TẾ</span>
-            <button class="media-expand" data-detail="coffee" aria-label="Xem chi tiết than củi cà phê">↗</button>
           </div>
           <div class="product-info">
             <div class="product-meta"><span data-i18n="coffeeWood">GỖ CÀ PHÊ</span><span>02</span></div>
-            <h3 data-product-name="coffee">Than củi cà phê</h3>
+            <h3><a class="product-title-link" href="product-detail.html?product=coffee" data-product-name="coffee">Than củi cà phê</a></h3>
             <p data-product-description="coffee">Than củi làm từ gỗ cà phê. Hình dạng, kích thước và quy cách đóng gói cần xác nhận theo từng lô.</p>
             <div class="product-footer"><div><small data-i18n="priceLabel">Giá bán</small><strong data-i18n="contactForPrice">Liên hệ báo giá</strong></div><button class="button button-dark" data-add="coffee"><span data-i18n="requestQuote">Thêm vào yêu cầu</span><span>＋</span></button></div>
           </div>
@@ -276,6 +317,37 @@
         <details id="faq-terms"><summary data-i18n="faqSixQ">Khi nào yêu cầu được xem là đơn hàng đã xác nhận?</summary><p data-i18n="faqSixA">Giá, quy cách, số lượng, khả năng cung ứng và giao nhận được trao đổi theo từng yêu cầu. Website chỉ chuẩn bị nội dung tin nhắn; yêu cầu không tự động gửi đi hoặc trở thành đơn hàng đã xác nhận.</p></details>
         <details id="faq-privacy"><summary data-i18n="faqSevenQ">Website xử lý thông tin cá nhân như thế nào?</summary><p data-i18n="faqSevenA">Danh sách sản phẩm được lưu trong trình duyệt hiện tại. Họ tên, số điện thoại và nội dung bạn nhập chỉ được dùng để tạo tin nhắn trên trang; website không tự gửi dữ liệu này lên máy chủ. Nếu bạn tự gửi qua Zalo hoặc SMS, thông tin sẽ được xử lý theo chính sách của dịch vụ đó.</p></details>
       </div>
+    </section>
+
+    <section class="customer-reviews" id="reviews">
+      <div class="reviews-heading">
+        <h2><span lang="vi">Khách hàng đánh giá</span><span lang="en">Customer feedback</span></h2>
+        <p><span lang="vi">TOÀN TÂM trân trọng những góp ý từ khách hàng sau khi sử dụng sản phẩm.</span><span lang="en">TOÀN TÂM welcomes feedback from customers after using our products.</span></p>
+        <p class="review-status"><span lang="vi">Đang chờ đánh giá thực tế từ khách hàng.</span><span lang="en">Awaiting genuine customer reviews.</span></p>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-slot">
+          <span class="review-stars" aria-hidden="true">☆ ☆ ☆ ☆ ☆</span>
+          <h3><span lang="vi">Nhà hàng / quán nướng</span><span lang="en">Restaurants / BBQ venues</span></h3>
+          <p><span lang="vi">Chưa có đánh giá được xác nhận.</span><span lang="en">No verified review yet.</span></p>
+        </article>
+        <article class="review-slot">
+          <span class="review-stars" aria-hidden="true">☆ ☆ ☆ ☆ ☆</span>
+          <h3><span lang="vi">Đại lý phân phối</span><span lang="en">Distributors</span></h3>
+          <p><span lang="vi">Chưa có đánh giá được xác nhận.</span><span lang="en">No verified review yet.</span></p>
+        </article>
+        <article class="review-slot">
+          <span class="review-stars" aria-hidden="true">☆ ☆ ☆ ☆ ☆</span>
+          <h3><span lang="vi">Khách mua lẻ</span><span lang="en">Retail customers</span></h3>
+          <p><span lang="vi">Chưa có đánh giá được xác nhận.</span><span lang="en">No verified review yet.</span></p>
+        </article>
+        <article class="review-slot">
+          <span class="review-stars" aria-hidden="true">☆ ☆ ☆ ☆ ☆</span>
+          <h3><span lang="vi">Đối tác mua sỉ</span><span lang="en">Wholesale partners</span></h3>
+          <p><span lang="vi">Chưa có đánh giá được xác nhận.</span><span lang="en">No verified review yet.</span></p>
+        </article>
+      </div>
+      <a class="reviews-contact" href="contact.html"><span lang="vi">Gửi góp ý cho TOÀN TÂM</span><span lang="en">Send feedback to TOÀN TÂM</span></a>
     </section>
 
     <section class="contact-section" id="contact-callout">
@@ -304,11 +376,36 @@
     </div></details>
   </main>
 
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="#home"><img class="brand-symbol" src="logo-mark.svg" alt=""><span class="brand-word"><strong>TOÀN TÂM</strong><small>CHARCOAL &amp; BBQ</small></span></a>
-    <span data-i18n="footerLocation">Khu vực Bình Định · Việt Nam</span>
-    <span>© <span id="year"></span> TOÀN TÂM</span>
-    <a class="admin-link" href="admin.html">Quản trị · Beta</a>
+  <footer class="site-footer tt-footer">
+    <div class="tt-footer-grid">
+      <div class="tt-footer-about">
+        <a class="brand footer-brand" href="#home"><img class="brand-symbol" src="logo-mark.svg" alt=""><span class="brand-word"><strong>TOÀN TÂM</strong><small>CHARCOAL &amp; BBQ</small></span></a>
+        <p><span lang="vi">TOÀN TÂM là thương hiệu than từ xưởng gia đình tại Bình Định. Chúng tôi giới thiệu hai dòng than từ gỗ bạch đàn và gỗ cà phê, phục vụ khách mua lẻ, nhà hàng, đại lý và đối tác thương mại.</span><span lang="en">TOÀN TÂM is a family-workshop charcoal brand in Binh Dinh, Vietnam. We offer eucalyptus and coffee wood charcoal for retail customers, restaurants, distributors and trade partners.</span></p>
+      </div>
+      <div><h3><span lang="vi">Khám phá</span><span lang="en">Explore</span></h3>
+        <a href="#story"><span lang="vi">Về chúng tôi</span><span lang="en">About us</span></a>
+        <a href="#gallery"><span lang="vi">Ảnh xưởng</span><span lang="en">Workshop photos</span></a>
+        <a href="#process"><span lang="vi">Quy trình sản xuất</span><span lang="en">Production process</span></a>
+        <a href="#wholesale"><span lang="vi">Bán sỉ & hợp tác</span><span lang="en">Wholesale & partnerships</span></a>
+      </div>
+      <div><h3><span lang="vi">Sản phẩm & hỗ trợ</span><span lang="en">Products & support</span></h3>
+        <a href="product-detail.html?product=eucalyptus"><span lang="vi">Than trắng bạch đàn</span><span lang="en">Eucalyptus white charcoal</span></a>
+        <a href="product-detail.html?product=coffee"><span lang="vi">Than củi cà phê</span><span lang="en">Coffee wood charcoal</span></a>
+        <a href="#faq"><span lang="vi">Hướng dẫn mua hàng</span><span lang="en">Ordering guide</span></a>
+        <a href="#faq-quality"><span lang="vi">Chất lượng & đổi trả</span><span lang="en">Quality & returns</span></a>
+        <a href="#faq-privacy"><span lang="vi">Bảo mật thông tin</span><span lang="en">Privacy</span></a>
+      </div>
+      <div><h3><span lang="vi">Thông tin liên hệ</span><span lang="en">Contact information</span></h3>
+        <span data-i18n="footerLocation">Khu vực Bình Định · Việt Nam</span>
+        <a href="tel:+84913442436"><span lang="vi">Gọi điện: 0913 442 436</span><span lang="en">Phone: 0913 442 436</span></a>
+        <a href="https://zalo.me/0867795377">Zalo: 0867 795 377</a>
+        <a href="contact.html"><span lang="vi">Liên hệ báo giá</span><span lang="en">Request a quotation</span></a>
+      </div>
+    </div>
+    <div class="tt-footer-bottom">
+      <span>© <span id="year"></span> TOÀN TÂM</span>
+      <a class="admin-link" href="admin.html">Quản trị · Beta</a>
+    </div>
   </footer>
 
   <div class="mobile-dock"><a href="tel:+84913442436">☎ <span data-i18n="callNow">Gọi điện</span></a><button id="mobileQuote"><span data-i18n="quoteList">Danh sách mua</span> <b id="mobileCartCount">0</b></button></div>
