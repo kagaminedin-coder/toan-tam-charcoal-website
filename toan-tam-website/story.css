@@ -21,7 +21,7 @@
 
 
 /* V6.2 — the brand story shares the same material-led identity as the storefront. */
-:root{--forest:#1d3b2e;--deep:#14291f;--sage:#93a58d;--paper:#f0eee6;--cream:#d4ad7d;--copper:#b27c4e;--ink:#272d27;--muted:#6e776e;--line:#d5d8cf;--ease:cubic-bezier(.2,.72,.2,1)}
+:root{--forest:#1d3b2e;--deep:#14291f;--sage:#93a58d;--paper:#f0eee6;--cream:#d4ad7d;--copper:#b27c4e;--ink:#272d27;--muted:#6e776e;--line:#d5d8cf;--ease:cubic-bezier(.2,.72,.2,1);--forest-soft:#42644d;--timber:#9a7048}
 .story-header{height:76px;background:rgba(248,247,240,.97);border-color:#d6d8ce}
 .story-brand b{color:var(--forest);font-size:15px;letter-spacing:.12em}
 .brand-symbol{color:var(--forest-soft)}
