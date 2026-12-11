@@ -9,8 +9,9 @@
   };
   const en = {
     navProducts:'Products',navStory:'Our workshop',navProcess:'Process',navWholesale:'Wholesale',navContact:'Contact',quoteList:'Quote list',
-    heroOverline:'WHITE CHARCOAL · NATURAL WOOD SOURCES',heroTitle:'White charcoal<br><em>from natural wood.</em>',heroLead:'Two product lines made from eucalyptus wood and coffee wood, for retail, wholesale and business enquiries.',
-    exploreProducts:'Explore products',requestQuote:'Request a quote',heroFootnote:'Family workshop in Binh Dinh · Retail & wholesale',realWorkshopPhoto:'Real workshop photo',twoWoodSources:'TWO WOOD SOURCES',
+    heroOverline:'Family workshop · Wood charcoal',heroTitle:'White charcoal<br><em>from two wood sources.</em>',heroLead:'Two product lines made from eucalyptus wood and coffee wood, for retail, wholesale and business enquiries.',
+    exploreProducts:'Choose a charcoal line',requestQuote:'Request a quote',heroFootnote:'Family workshop in Binh Dinh · Retail & wholesale',realWorkshopPhoto:'Real workshop photo',twoWoodSources:'TWO WOOD SOURCES',
+    productsKicker:'Our products',storyKicker:'Our family workshop',galleryKicker:'Workshop photographs',processKicker:'Reference process',wholesaleKicker:'Wholesale & partnerships',faqKicker:'Common questions',contactKicker:'Talk with us',quoteProcessKicker:'How to enquire',
     proofOneTitle:'Family workshop',proofOneText:'Binh Dinh region',proofTwoTitle:'Two charcoal lines',proofTwoText:'Eucalyptus & coffee wood',proofThreeTitle:'Retail & wholesale',proofThreeText:'Batch-based enquiries',proofFourTitle:'Direct quotation',proofFourText:'Confirmed to your needs',
     productsTitle:'Choose the charcoal<br><em>for your needs.</em>',productsIntro:'Each product line has its own wood source. Choose a type, enter an estimated quantity and send an enquiry for a direct discussion.',
     workshopPhoto:'Workshop photo',woodSource:'WOOD SOURCE',priceLabel:'Price',contactForPrice:'Contact for a quote',addToQuote:'Add to enquiry',quoteProcessTitle:'A simple 3-step enquiry',quoteStepOne:'Choose a product',quoteStepTwo:'Enter your needs',quoteStepThree:'Confirm directly',
@@ -132,7 +133,7 @@
     $('processImage').src=stage.image;$('processImage').alt=stage.alt;$('processCounter').textContent=String(index+1).padStart(2,'0')+' / 04';
     $('processHeading').textContent=lang==='vi'?stage.titleVi:stage.titleEn;$('processDescription').textContent=lang==='vi'?stage.descVi:stage.descEn;
   }
-  function selectProcessStage(index){document.querySelectorAll('.process-tab').forEach(tab=>tab.classList.toggle('active',Number(tab.dataset.stage)===index));renderProcess();}
+  function selectProcessStage(index){\n    const feature=document.querySelector('.process-feature');\n    if(feature)feature.classList.add('is-changing');\n    document.querySelectorAll('.process-tab').forEach(tab=>tab.classList.toggle('active',Number(tab.dataset.stage)===index));\n    renderProcess();\n    if(feature)requestAnimationFrame(()=>requestAnimationFrame(()=>feature.classList.remove('is-changing')));\n  }
   function buyerLabel(value){
     const labels=lang==='vi'?{retail:'Khách hàng cá nhân',restaurant:'Nhà hàng / quán nướng',dealer:'Đại lý / nhà phân phối',container:'Nhu cầu container'}:{retail:'Individual customer',restaurant:'Restaurant / BBQ',dealer:'Dealer / distributor',container:'Container enquiry'};
     return labels[value]||labels.retail;
