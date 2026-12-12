@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1d3b2e">
+  <meta name="description" content="Câu chuyện gia đình TOÀN TÂM và hành trình giới thiệu hai dòng than trắng từ gỗ bạch đàn, gỗ cà phê tại Bình Định.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Câu chuyện TOÀN TÂM | Từ gỗ đến than trắng">
+  <meta property="og:description" content="Một câu chuyện về xưởng gia đình TOÀN TÂM và hai dòng than trắng từ gỗ tự nhiên.">
+  <title>Câu chuyện TOÀN TÂM | Từ gỗ đến than trắng</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="story.css?v=6.2">
+  <link rel="stylesheet" href="modern-ivory.css?v=1.0.1">
+<link rel="stylesheet" href="premium.css?v=7"><link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#storyMain">Bỏ qua điều hướng</a>
+  <header class="story-header">
+    <a class="story-brand" href="index.html"><span class="brand-symbol">♨</span><span><b>TOÀN TÂM</b><small>WHITE CHARCOAL</small></span></a>
+    <nav aria-label="Story navigation">
+      <a href="index.html#products" data-copy="navProducts">Sản phẩm</a>
+      <a href="index.html#story" data-copy="navWorkshop">Về chúng tôi</a>
+      <a href="contact.html" data-copy="navContact">Liên hệ</a>
+    </nav>
+    <div class="story-header-actions">
+      <button class="language-button" id="storyLanguage" type="button">VI / EN</button>
+      <a class="header-contact" href="contact.html"><span data-copy="headerCta">Liên hệ</span><span>↗</span></a>
+    </div>
+  </header>
+  <main id="storyMain">
+    <section class="story-hero">
+      <div class="story-hero-copy">
+        <span class="eyebrow"><i></i><span data-copy="eyebrow">CÂU CHUYỆN THƯƠNG HIỆU · BÌNH ĐỊNH</span></span>
+        <h1 data-copy-html="heroTitle">Từ nguồn gỗ<br><em>đến câu chuyện gia đình.</em></h1>
+        <p data-copy="heroLead">Một hành trình của xưởng gia đình TOÀN TÂM, với hai dòng than trắng từ gỗ bạch đàn và gỗ cà phê.</p>
+        <div class="hero-actions">
+          <button class="play-story-button" id="startStory" type="button"><span class="play-icon">▶</span><span data-copy="startStory">Xem câu chuyện 60 giây</span></button>
+          <span class="duration-label"><span class="live-dot"></span><span data-copy="previewLabel">BẢN XEM THỬ KỊCH BẢN</span></span>
+        </div>
+      </div>
+      <div class="story-hero-image">
+        <img src="assets/workshop/eucalyptus-rack.webp" alt="Than trắng bạch đàn trong khay tại xưởng gia đình TOÀN TÂM">
+        <span class="image-index">TOÀN TÂM / 01</span>
+        <span class="image-note" data-copy="realWorkshop">Ảnh thực tế từ xưởng gia đình</span>
+      </div>
+      <div class="hero-watermark" aria-hidden="true">TÂM</div>
+    </section>
+
+    <section class="film-section" id="filmPlayer">
+      <div class="film-intro">
+        <span class="eyebrow"><i></i><span data-copy="filmKicker">THE BRAND FILM · 60 SECONDS</span></span>
+        <h2 data-copy-html="filmTitle">Một hành trình.<br><em>Hai nguồn gỗ.</em></h2>
+        <p data-copy="filmIntro">Bản xem thử kịch bản bằng hình ảnh, lời dẫn và chuyển cảnh. Đây chưa phải video quay thực tế, chưa có giọng đọc hoặc nhạc nền.</p>
+        <div class="film-progress-summary"><strong id="filmClock">00:00</strong><span>/ 01:00</span><div class="overall-progress"><span id="overallProgress"></span></div></div>
+        <div class="film-actions">
+          <button class="control-primary" id="playPause" type="button"><span id="playIcon">▶</span><span id="playLabel" data-copy="play">Phát câu chuyện</span></button>
+          <button class="control-secondary" id="copyVoiceover" type="button" data-copy="copyVoiceover">Sao chép lời dẫn</button>
+        </div>
+        <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="film-player">
+        <div class="film-screen" id="filmScreen">
+          <img id="sceneImage" src="assets/workshop/eucalyptus-rack.webp" alt="Ảnh thực tế tại xưởng TOÀN TÂM" fetchpriority="high">
+          <div class="film-vignette"></div>
+          <div class="film-screen-top"><span id="sceneNumber">01 / 06</span><span id="scenePhotoKind">ẢNH XƯỞNG GIA ĐÌNH</span></div>
+          <div class="film-screen-caption"><span class="scene-kicker" id="sceneKicker">CHƯƠNG 01 · KHỞI ĐẦU</span><h3 id="sceneTitle">Nơi câu chuyện bắt đầu</h3><p id="sceneOverlay">Bình Định · Xưởng gia đình TOÀN TÂM</p></div>
+          <span class="film-screen-grain" aria-hidden="true"></span>
+        </div>
+        <div class="player-controls">
+          <div class="scene-progress" id="sceneProgress" aria-label="Tiến trình các phân cảnh"></div>
+          <div class="player-bottom"><div class="player-buttons"><button id="previousScene" type="button" aria-label="Phân cảnh trước">←</button><button id="togglePlayback" type="button" aria-label="Phát hoặc tạm dừng"><span id="toggleIcon">▶</span></button><button id="nextScene" type="button" aria-label="Phân cảnh tiếp theo">→</button></div><span id="sceneTime">00:00 — 00:08</span></div>
+        </div>
+        <div class="scene-script-meta">
+          <div><small data-copy="visualLabel">HÌNH ẢNH GỢI Ý</small><p id="sceneVisual">Mở bằng toàn cảnh xưởng và những hình ảnh thật do gia đình cung cấp.</p></div>
+          <div><small data-copy="cameraLabel">CHUYỂN ĐỘNG MÁY QUAY</small><p id="sceneCamera">Máy quay tiến chậm, ánh sáng tự nhiên, chuyển động ổn định.</p></div>
+          <div><small data-copy="overlayLabel">CHỮ TRÊN MÀN HÌNH</small><p id="sceneOverlayText">TOÀN TÂM · BÌNH ĐỊNH</p></div>
+          <div><small data-copy="photoLabel">LOẠI HÌNH ẢNH</small><p id="scenePhotoLabel">Ảnh thực tế từ xưởng</p></div>
+        </div>
+        <p class="voice-preview"><small data-copy="voicePreviewLabel">LỜI DẪN PHÂN CẢNH</small><span id="sceneVoice">Ở Bình Định, câu chuyện TOÀN TÂM bắt đầu từ những nguồn gỗ quen thuộc.</span></p>
+      </div>
+    </section>
+
+    <section class="storyboard-section">
+      <div class="section-heading"><div><span class="eyebrow"><i></i><span data-copy="boardKicker">STORYBOARD · KỊCH BẢN CHI TIẾT</span></span><h2 data-copy-html="boardTitle">Sáu phân cảnh.<br><em>Một câu chuyện.</em></h2></div><p data-copy="boardIntro">Mỗi cảnh gồm hình ảnh gợi ý, chuyển động máy quay, lời dẫn và chữ xuất hiện trên màn hình. Các ảnh tư liệu được đánh dấu riêng để tránh nhầm với ảnh xưởng thật.</p></div>
+      <div class="scene-list" id="sceneList">
+        <button class="scene-card active" data-scene="0" type="button"><span class="scene-card-number">01</span><span class="scene-card-image"><img src="assets/workshop/eucalyptus-rack.webp" alt=""></span><span class="scene-card-copy"><small>00:00 — 00:08</small><strong>Nơi câu chuyện bắt đầu</strong><em>Toàn cảnh xưởng gia đình, ánh sáng buổi sớm.</em></span><span class="scene-card-arrow">↗</span></button>
+        <button class="scene-card" data-scene="1" type="button"><span class="scene-card-number">02</span><span class="scene-card-image"><img src="assets/workshop/eucalyptus-close.webp" alt=""></span><span class="scene-card-copy"><small>00:08 — 00:18</small><strong>Hai nguồn gỗ</strong><em>Cận cảnh hai dòng sản phẩm bạch đàn và gỗ cà phê.</em></span><span class="scene-card-arrow">↗</span></button>
+        <button class="scene-card" data-scene="2" type="button"><span class="scene-card-number">03</span><span class="scene-card-image"><img src="assets/documentary/kiln.webp" alt=""></span><span class="scene-card-copy"><small>00:18 — 00:30</small><strong>Hành trình tạo than</strong><em>Ảnh tư liệu minh họa công đoạn nung.</em></span><span class="scene-card-arrow">↗</span></button>
+        <button class="scene-card" data-scene="3" type="button"><span class="scene-card-number">04</span><span class="scene-card-image"><img src="assets/documentary/cooling.webp" alt=""></span><span class="scene-card-copy"><small>00:30 — 00:40</small><strong>Sự chỉn chu trong từng công đoạn</strong><em>Ảnh tư liệu tham khảo; thay bằng cảnh quay thật khi sản xuất video.</em></span><span class="scene-card-arrow">↗</span></button>
+        <button class="scene-card" data-scene="4" type="button"><span class="scene-card-number">05</span><span class="scene-card-image"><img src="assets/workshop/coffee-boxes.webp" alt=""></span><span class="scene-card-copy"><small>00:40 — 00:50</small><strong>Thành phẩm đến tay khách hàng</strong><em>Ảnh xưởng thật về sản phẩm và đóng gói.</em></span><span class="scene-card-arrow">↗</span></button>
+        <button class="scene-card" data-scene="5" type="button"><span class="scene-card-number">06</span><span class="scene-card-image"><img src="assets/workshop/coffee-sack.webp" alt=""></span><span class="scene-card-copy"><small>00:50 — 01:00</small><strong>Lời mời kết nối</strong><em>Hai dòng sản phẩm, thương hiệu và thông tin liên hệ.</em></span><span class="scene-card-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="voiceover-section">
+      <div class="voiceover-heading"><span class="eyebrow"><i></i><span data-copy="voiceKicker">VOICE OVER · LỜI DẪN</span></span><h2 data-copy-html="voiceTitle">Lời kể từ<br><em>gia đình TOÀN TÂM.</em></h2><p data-copy="voiceIntro">Đây là bản lời dẫn hoàn chỉnh cho video thương hiệu 60 giây. Có thể dùng để thu âm hoặc làm nền cho video AI sau khi thay ảnh tư liệu bằng cảnh quay thực tế phù hợp.</p></div>
+      <div class="voiceover-paper">
+        <div class="paper-top"><span>TOÀN TÂM / BRAND FILM</span><span>60 SEC · VIETNAMESE</span></div>
+        <div class="voiceover-text" id="fullVoiceover">
+          <p>Ở Bình Định, câu chuyện TOÀN TÂM bắt đầu từ những nguồn gỗ quen thuộc.</p>
+          <p>Từ gỗ bạch đàn đến thân và cành cây cà phê, chúng tôi phát triển hai dòng than trắng riêng biệt.</p>
+          <p>Trên hành trình tạo nên than trắng, mỗi công đoạn đều cần sự cẩn trọng. Chúng tôi luôn hướng đến sự chỉn chu trong từng sản phẩm.</p>
+          <p>Với chúng tôi, làm ra sản phẩm không chỉ là hoàn thành một công đoạn, mà còn là giữ sự cẩn trọng từ nguyên liệu đến thành phẩm.</p>
+          <p>Khi hoàn thiện, sản phẩm được đóng gói; quy cách và số lượng được trao đổi rõ ràng theo từng lô.</p>
+          <p>Dù bạn là khách hàng cá nhân, nhà hàng, đại lý hay đối tác thương mại, TOÀN TÂM luôn sẵn sàng lắng nghe nhu cầu. TOÀN TÂM — than trắng từ gỗ bạch đàn và gỗ cà phê.</p>
+        </div>
+        <div class="paper-bottom"><span>END FRAME / TOÀN TÂM</span><span>WOOD · WHITE CHARCOAL</span></div>
+      </div>
+    </section>
+
+    <section class="production-notes">
+      <div><span class="eyebrow"><i></i><span data-copy="productionKicker">PRODUCTION NOTES</span></span><h2 data-copy-html="productionTitle">Khi đưa vào<br><em>sản xuất video thật.</em></h2></div>
+      <div class="production-list">
+        <article><b>01</b><div><strong data-copy="noteOneTitle">Ưu tiên cảnh quay xưởng thật</strong><p data-copy="noteOneText">Quay người thân, khu vực làm việc, sản phẩm thật và đóng gói tại xưởng TOÀN TÂM. Không dùng ảnh tư liệu để giả làm nhà máy của gia đình.</p></div></article>
+        <article><b>02</b><div><strong data-copy="noteTwoTitle">Giữ chuyển động liền mạch</strong><p data-copy="noteTwoText">Dùng chuyển động máy quay chậm, match cut theo hướng chuyển động và nối cảnh từ nguyên liệu đến thành phẩm.</p></div></article>
+        <article><b>03</b><div><strong data-copy="noteThreeTitle">Âm thanh chân thực</strong><p data-copy="noteThreeText">Thu tiếng môi trường tại xưởng, tiếng xếp than và đóng thùng; dùng nhạc nền có bản quyền phù hợp khi phát hành.</p></div></article>
+        <article><b>04</b><div><strong data-copy="noteFourTitle">Không thêm thông tin chưa xác minh</strong><p data-copy="noteFourText">Không tự đưa vào video số năm hoạt động, công suất, nhiệt độ lò, thời gian cháy, chứng nhận hay tiêu chuẩn nếu chưa có dữ liệu xác nhận.</p></div></article>
+      </div>
+    </section>
+    <section class="story-end"><span>TOÀN TÂM</span><h2 data-copy-html="endTitle">Từ gỗ tự nhiên.<br><em>Với sự tận tâm của gia đình.</em></h2><a href="index.html#products"><span data-copy="viewProducts">Khám phá sản phẩm</span><span>↗</span></a></section>
+  </main>
+  <footer class="story-footer"><a href="index.html">← TOÀN TÂM WHITE CHARCOAL</a><span>© <span id="storyYear"></span> TOÀN TÂM · <span data-copy="footerLocation">Bình Định, Việt Nam</span></span><a href="index.html#photo-credits" data-copy="creditsLink">Nguồn ảnh & ghi chú</a></footer>
+  <script src="story.js?v=6.2"></script>
+<script src="premium.js?v=9.0" defer></script></body>
+</html>
