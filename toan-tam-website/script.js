@@ -1,120 +1,405 @@
 'use strict';
-const $=id=>document.getElementById(id);
-const data={
- eucalyptus:{vi:'Than trắng bạch đàn',en:'Eucalyptus white charcoal',descVi:'Từ gỗ bạch đàn. Quy cách thanh, phân hạng và thông số được xác nhận theo từng lô.',descEn:'Made from eucalyptus wood. Stick sizes, grades and specifications are confirmed by batch.'},
- coffee:{vi:'Than trắng gỗ cà phê',en:'Coffee wood white charcoal',descVi:'Từ thân và cành cây cà phê, không phải hạt hay bã cà phê. Quy cách theo từng lô.',descEn:'Made from coffee tree trunks and branches, not coffee beans or grounds. Specifications confirmed by batch.'}
-};
-const productPhotoSrc={
- eucalyptus:'assets/workshop/eucalyptus-rack.webp',
- coffee:'assets/workshop/coffee-boxes.webp'
-};
-const detailPhotoSrc={
- eucalyptus:'assets/workshop/eucalyptus-close.webp',
- coffee:'assets/workshop/coffee-sack.webp'
-};
-const stages=[
- ['forest','Rừng bạch đàn','Eucalyptus plantation','Nguồn gỗ bạch đàn được lựa chọn riêng.','Eucalyptus is selected separately.'],
- ['coffee-farm','Vườn cà phê','Coffee plantation','Nguyên liệu sử dụng là gỗ thân và cành cây cà phê.','The raw material is coffee tree trunks and branches.'],
- ['logs','Tập kết và sơ chế','Wood preparation','Gỗ được cắt và tập kết trước khi vào lò. Ảnh tư liệu chụp tại Scotland.','Wood is cut and stacked before firing. Reference photograph taken in Scotland.'],
- ['kiln','Nung và ra than','Firing and unloading','Khi mẻ nung hoàn tất, thợ đưa than nóng ra khỏi lò.','At the end of firing, workers draw the hot charcoal from the kiln.'],
- ['cooling','Nung hoàn thiện & làm nguội','Finishing & cooling','Than nóng được làm nguội bằng hỗn hợp tro/cát.','Hot charcoal is cooled with an ash/sand mixture.'],
- ['packing','Phân loại và đóng gói','Sorting & packing','Than nguội được phân loại, kiểm tra và đóng gói.','Cooled charcoal is sorted, checked and packed.'],
- ['truck','Chuẩn bị vận chuyển','Transport planning','Bao bì và phương án giao nhận xác nhận theo từng đơn hàng.','Packaging and delivery arrangements are confirmed by order.']
-];
-const productPhotoLabels = {
- eucalyptus: ['Than trắng bạch đàn · ảnh xưởng cung cấp','Eucalyptus white charcoal · workshop photo'],
- coffee: ['Than trắng gỗ cà phê · ảnh xưởng cung cấp','Coffee wood white charcoal · workshop photo']
-};
-const stagePhotoLabels = {
- forest: ['Rừng bạch đàn tại Việt Nam','Eucalyptus plantation in Vietnam'],
- 'coffee-farm': ['Vườn cà phê gần Đà Lạt','Coffee plantation near Da Lat'],
- logs: ['Gỗ bạch đàn đã cắt tại Scotland','Cut eucalyptus logs in Scotland'],
- kiln: ['Thợ ra than tại Vietnam Binchotan','Charcoal being drawn from a kiln at Vietnam Binchotan'],
- cooling: ['Dùng cát làm nguội than tại Vietnam Binchotan','Cooling hot charcoal with sand at Vietnam Binchotan'],
- packing: ['Than gỗ cà phê được xếp vào thùng · ảnh xưởng cung cấp','Coffee-wood charcoal packed into boxes · workshop photo'],
- truck: ['Tàu container tại cảng Hải Phòng','Container ship in Hai Phong']
-};
-let lang='vi', stage=0, detailKey='eucalyptus', isModel=false, cart={}, toastTimer;
-const tr=(vi,en)=>lang==='vi'?vi:en;
-const transNodes=[...document.querySelectorAll('[data-en]')]; transNodes.forEach(el=>el.dataset.vi=el.innerHTML);
-function updateLang(){document.documentElement.lang=lang;transNodes.forEach(el=>el.innerHTML=lang==='vi'?el.dataset.vi:el.dataset.en);$('lang').textContent=lang==='vi'?'VI / EN':'EN / VI';document.title=tr('TOÀN TÂM | Than trắng từ gỗ tự nhiên','TOÀN TÂM | White charcoal from natural wood');renderStages();renderCart();updateDetail();$('request').hidden=true;}
-$('lang').onclick=()=>{lang=lang==='vi'?'en':'vi';updateLang()};
-$('menu').onclick=()=>{$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String($('nav').classList.contains('open')))};
-$('nav').querySelectorAll('a').forEach(a=>a.onclick=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')});
-$('year').textContent=new Date().getFullYear();
-function renderStages(){ $('steps').replaceChildren();stages.forEach((s,i)=>{let b=document.createElement('button');b.className='step'+(i===stage?' active':'');b.setAttribute('aria-pressed',String(i===stage));let n=document.createElement('b');n.textContent=String(i+1).padStart(2,'0');let t=document.createElement('span');t.textContent=tr(s[1],s[2]);b.append(n,t);b.onclick=()=>{stage=i;renderStages();$('steps').children[i].focus()};$('steps').append(b)});let s=stages[stage];$('stageImg').src=s[0]==='packing'?'assets/workshop/coffee-boxes.webp':'assets/documentary/'+s[0]+'.webp';$('stageImg').alt=tr(...stagePhotoLabels[s[0]]);$('stageNote').textContent=s[0]==='packing'?tr('Ảnh thực tế từ xưởng','Workshop photo'):tr('Ảnh tư liệu','Documentary photograph');$('stageNo').textContent=String(stage+1).padStart(2,'0')+' / 07';$('stageTitle').textContent=tr(s[1],s[2]);$('stageDesc').textContent=tr(s[3],s[4]);}
-function show(id){const dialog=$(id);if(!dialog.open)dialog.showModal()}
-function close(id){$(id).close()}
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));
-document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
-function announce(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
-function add(key){if(!cart[key])cart[key]={qty:1,unit:'kg'};renderCart();$('request').hidden=true;announce(tr('Đã thêm vào danh sách mua','Added to quote list'))}
-function openCart(){close('detail');renderCart();show('cart')}
-document.querySelectorAll('[data-open-cart]').forEach(b=>b.onclick=openCart);
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{add(b.dataset.add);openCart()});
-document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{$('customer').value=b.dataset.type;openCart()});
-$('detailAdd').onclick=()=>{add(detailKey);openCart()};
-document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{detailKey=b.dataset.detail;isModel=false;updateDetail();show('detail')});
-function updateDetail(){let p=data[detailKey];$('detailTitle').textContent=p[lang];$('detailImg').src=detailPhotoSrc[detailKey];$('detailImg').alt=tr(...productPhotoLabels[detailKey]);$('detailDesc').textContent=tr(p.descVi,p.descEn);$('productModel').dataset.product=detailKey;$('detailImg').hidden=isModel;$('productModel').hidden=!isModel;$('viewerControls').hidden=!isModel;$('photoTab').classList.toggle('active',!isModel);$('modelTab').classList.toggle('active',isModel);$('detailNote').textContent=isModel?tr('Mô hình minh họa 3D','3D concept illustration'):tr(...productPhotoLabels[detailKey]);}
-$('photoTab').onclick=()=>{isModel=false;updateDetail()};$('modelTab').onclick=()=>{isModel=true;updateDetail();sendView()};
-let x=-10,y=-28,z=1, drag=null;
-function sendView(){$('productModel').dispatchEvent(new CustomEvent('viewerchange',{detail:{x,y,zoom:z}}))}
-function view(action){if(action==='left')y-=18;else if(action==='right')y+=18;else if(action==='in')z=Math.min(1.5,z+.12);else if(action==='out')z=Math.max(.7,z-.12);else{x=-10;y=-28;z=1}sendView()}
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
-$('productModel').addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId)});
-$('productModel').addEventListener('pointermove',e=>{if(!drag)return;y+=(e.clientX-drag.x)*.65;x=Math.max(-35,Math.min(35,x+(e.clientY-drag.y)*.45));drag={x:e.clientX,y:e.clientY};sendView()});
-['pointerup','pointercancel','lostpointercapture'].forEach(e=>$('productModel').addEventListener(e,()=>drag=null));
-$('productModel').onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();view({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'in',ArrowDown:'out'}[e.key])}};
-function renderCart(){const items=$('cartItems');items.replaceChildren();let keys=Object.keys(cart);$('count').textContent=keys.length;
- if(!keys.length){let empty=document.createElement('div');empty.className='empty';empty.textContent=tr('Chưa chọn sản phẩm. Bạn vẫn có thể gửi yêu cầu tư vấn chung.','No product selected. You can still request general advice.');let a=document.createElement('button');a.type='button';a.className='btn outline dark full';a.textContent=tr('Xem và chọn sản phẩm','Explore products');a.onclick=()=>{close('cart');location.hash='products'};items.append(empty,a);return}
- keys.forEach(key=>{let p=data[key], row=document.createElement('div');row.className='cart-row';let im=document.createElement('img');im.src=productPhotoSrc[key];im.alt=tr(...productPhotoLabels[key]);let mid=document.createElement('div'),name=document.createElement('b');name.textContent=p[lang];let qty=document.createElement('div');qty.className='qty';let input=document.createElement('input');input.type='number';input.min='0.01';input.step='any';input.max='1000000';input.value=cart[key].qty;input.setAttribute('aria-label',tr('Số lượng','Quantity')+' '+p[lang]);input.onchange=()=>{let v=Number(input.value);cart[key].qty=Number.isFinite(v)&&v>0?Math.min(1000000,v):1;input.value=cart[key].qty;$('request').hidden=true};let unit=document.createElement('select');unit.setAttribute('aria-label',tr('Đơn vị','Unit'));[['kg','kg','kg'],['ton','tấn','tonnes'],['container','container','containers']].forEach(([v,vi,en])=>{let o=new Option(tr(vi,en),v);unit.add(o)});unit.value=cart[key].unit;unit.onchange=()=>{cart[key].unit=unit.value;$('request').hidden=true};qty.append(input,unit);mid.append(name,qty);let remove=document.createElement('button');remove.className='remove';remove.type='button';remove.textContent='×';remove.setAttribute('aria-label',tr('Xóa ','Remove ')+p[lang]);remove.onclick=()=>{delete cart[key];renderCart();$('request').hidden=true};row.append(im,mid,remove);items.append(row)});let more=document.createElement('button');more.type='button';more.className='btn outline dark full';more.textContent=tr('＋ Chọn thêm sản phẩm','＋ Choose more products');more.onclick=()=>{close('cart');location.hash='products'};items.append(more)
-}
-$('quoteForm').addEventListener('input',()=>{$('request').hidden=true;if($('formFeedback'))$('formFeedback').textContent='';});
-const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const smsSeparator = appleMobile ? '&' : '?';
-$('quoteForm').addEventListener('submit',e=>{
- e.preventDefault();
- const items=Object.keys(cart).map(k=>'• '+data[k][lang]+': '+cart[k].qty+' '+(cart[k].unit==='ton'?tr('tấn','tonnes'):cart[k].unit==='container'?'container':'kg'));
- const f=[
-  tr('YÊU CẦU BÁO GIÁ — TOÀN TÂM','QUOTE REQUEST — TOÀN TÂM'),
-  tr('Họ tên: ','Name: ')+$('name').value.trim(),
-  tr('SĐT: ','Phone: ')+$('phone').value.trim(),
-  tr('Khách hàng: ','Customer: ')+$('customer').selectedOptions[0].textContent,
-  tr('Sản phẩm:','Products:'),
-  ...(items.length?items:[tr('Cần tư vấn loại than và số lượng','Please advise on charcoal type and quantity')]),
-  tr('Nơi nhận: ','Delivery location: ')+($('delivery').value.trim()||'—'),
-  tr('Ghi chú: ','Notes: ')+($('notes').value.trim()||'—'),
-  '',
-  tr('Vui lòng xác nhận giá, quy cách và khả năng cung ứng.','Please confirm price, specifications and availability.')
- ];
- $('message').value=f.join('\n');
- $('sms').href='sms:+84913442436'+smsSeparator+'body='+encodeURIComponent($('message').value);
- $('zaloOpen').href='https://zalo.me/0867795377';
- $('request').hidden=false;
- $('status').textContent='';
- $('zaloStatus').textContent='';
- $('formFeedback').textContent=tr('Đã tạo nội dung đơn hàng. Kéo xuống bên dưới để sao chép và gửi qua Zalo, hoặc mở SMS.','Your order message is ready. Scroll down to copy it for Zalo or open SMS.');
- $('request').scrollIntoView({block:'start',behavior:'smooth'});
- $('request').focus({preventScroll:true});
-});
-async function copyOrder(target){
- const message=$('message');
- try{
-  if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(message.value);return true;}
-  throw new Error('Clipboard API unavailable');
- }catch{
-  message.focus();message.select();
-  try{if(document.execCommand('copy'))return true;}catch{}
-  target.textContent=tr('Nội dung đã được chọn. Nhấn Ctrl+C để sao chép.','Message selected. Press Ctrl+C to copy.');
-  return false;
- }
-}
-$('zaloCopy').onclick=async()=>{const ok=await copyOrder($('zaloStatus'));$('zaloStatus').textContent=ok?tr('Đã sao chép! Bấm “Mở Zalo”, chọn cuộc trò chuyện với 086 779 5377, dán nội dung và tự bấm Gửi.','Copied! Next, choose “Open Zalo”, open the conversation with 086 779 5377, paste the message and press Send.'):tr('Nội dung đã được chọn bên trên. Nhấn Ctrl+C hoặc Sao chép, sau đó mở Zalo và dán vào cuộc trò chuyện với 086 779 5377.','The message is selected above. Press Ctrl+C or Copy, then open Zalo and paste it into the conversation with 086 779 5377.');};
-$('copy').onclick=async()=>{const ok=await copyOrder($('status'));if(ok)$('status').textContent=tr('Đã sao chép nội dung. Bạn có thể dán vào Zalo hoặc ứng dụng Tin nhắn.','Copied. Paste it into Zalo or your messaging app.');else $('status').textContent=tr('Nội dung đã được chọn. Nhấn Ctrl+C để sao chép.','Message selected. Press Ctrl+C to copy.');};
-updateLang();
+(() => {
+  const CONTENT_KEY = 'toantam-v6-content';
+  const CART_KEY = 'toantam-v6-cart';
+  const phone = { zalo: '0867795377', sms: '0913442436' };
+  const products = {
+    eucalyptus: {nameVi:'Than trắng bạch đàn',nameEn:'Eucalyptus white charcoal',descVi:'Sản xuất từ gỗ bạch đàn. Quy cách thanh, phân hạng và đóng gói cần xác nhận theo từng lô.',descEn:'Made from eucalyptus wood. Stick size, grade and packaging are confirmed for each batch.',photo:'assets/workshop/eucalyptus-white-charcoal.webp',detailPhoto:'assets/workshop/eucalyptus-white-charcoal.webp',visible:true},
+    coffee: {nameVi:'Than củi cà phê',nameEn:'Coffee wood charcoal',descVi:'Than củi làm từ gỗ cà phê. Hình dạng, kích thước và quy cách đóng gói cần xác nhận theo từng lô.',descEn:'Charcoal made from coffee wood. Shape, size and packaging are confirmed for each batch.',photo:'assets/workshop/coffee-wood-charcoal.webp',detailPhoto:'assets/workshop/coffee-wood-charcoal.webp',visible:true}
+  };
+  const en = {
+    navHome:'Home',navAbout:'About us',navGallery:'Workshop photos',
+    navProducts:'Products',navStory:'Our workshop',navProcess:'Process',navWholesale:'Wholesale',navContact:'Contact us',openContactPage:'Open contact page',quoteList:'Quote list',
+    navExplore:'Explore',navOrdering:'Ordering guide',navSupport:'Customer support',
+    productsEucalyptus:'Eucalyptus white charcoal',productsEucalyptusDesc:'Charcoal made from eucalyptus wood',
+    productsCoffee:'Coffee wood charcoal',productsCoffeeDesc:'Charcoal made from coffee wood',
+    exploreMenuEyebrow:'EXPLORE',exploreMenuTitle:'Two wood sources. Two white-charcoal lines.',exploreMenuText:'Discover the products, family story and workshop photographs from TOÀN TÂM.',
+    exploreEucalyptus:'Eucalyptus white charcoal',exploreEucalyptusDesc:'Charcoal made from eucalyptus wood',exploreCoffee:'Coffee wood charcoal',exploreCoffeeDesc:'Charcoal made from coffee wood',exploreStory:'Our family story',exploreStoryDesc:'Learn about the TOÀN TÂM workshop',exploreGallery:'Workshop photographs',exploreGalleryDesc:'Product and packing photographs',
+    orderingMenuEyebrow:'ORDERING',orderingMenuTitle:'Share your needs. Discuss the details directly.',orderingMenuText:'Choose a product, provide your requirements and confirm the details with TOÀN TÂM.',
+    orderSteps:'How to send an enquiry',orderStepsDesc:'Three steps to prepare a quotation request',orderWholesale:'Wholesale & partnerships',orderWholesaleDesc:'For restaurants, dealers and business partners',orderProcess:'Reference process',orderProcessDesc:'View reference photographs of selected stages',orderFaq:'Frequently asked questions',orderFaqDesc:'Answers before sending an enquiry',
+    supportMenuEyebrow:'CUSTOMER SUPPORT',supportMenuTitle:'TOÀN TÂM is ready to talk.',supportMenuText:'Product, ordering and policy information — presented clearly.',
+    supportAbout:'About TOÀN TÂM',supportAboutDesc:'The story of our family workshop',supportContact:'Contact support',supportContactDesc:'Call or message us on Zalo',supportQuality:'Product quality & returns',supportQualityDesc:'Published information and items still to confirm',supportTerms:'Ordering terms',supportTermsDesc:'Price, specifications and delivery per order',supportPrivacy:'Privacy',supportPrivacyDesc:'How the website handles enquiry information',
+    searchPlaceholder:'Search products, wood sources...',searchAction:'Search',
+    heroOverline:'Family workshop · Wood-based charcoal',heroTitle:'Two charcoal lines<br><em>from natural wood.</em>',heroLead:'TOÀN TÂM introduces eucalyptus white charcoal and coffee wood charcoal for retail, wholesale and business enquiries.',
+    exploreProducts:'Choose a charcoal line',requestQuote:'Request a quote',heroFootnote:'Family workshop in Binh Dinh · Retail & wholesale',realWorkshopPhoto:'Real workshop photo',twoWoodSources:'TWO WOOD SOURCES',
+    productsKicker:'Featured products',storyKicker:'Our family workshop',galleryKicker:'Workshop photographs',processKicker:'The charcoal journey',wholesaleKicker:'Retail, wholesale & partnerships',faqKicker:'Common questions',contactKicker:'Talk with us',quoteProcessKicker:'How to enquire',
+    proofOneTitle:'Family workshop',proofOneText:'Binh Dinh region',proofTwoTitle:'Two charcoal lines',proofTwoText:'Eucalyptus & coffee wood',proofThreeTitle:'Retail & wholesale',proofThreeText:'Batch-based enquiries',proofFourTitle:'Direct quotation',proofFourText:'Confirmed to your needs',
+    productsTitle:'Featured<br><em>charcoal lines.</em>',productsIntro:'Two charcoal lines made from coffee and eucalyptus wood. AI illustrations are based on family product samples; specifications and availability are confirmed by batch.',
+    workshopPhoto:'Workshop photo',productPhoto:'REAL PRODUCT PHOTO',eucalyptusBadge:'WHITE CHARCOAL',coffeeBadge:'COFFEE WOOD CHARCOAL',eucalyptusWood:'EUCALYPTUS WOOD',coffeeWood:'COFFEE WOOD',woodSource:'WOOD SOURCE',priceLabel:'Price',contactForPrice:'Contact for a quote',addToQuote:'Add to enquiry',quoteProcessTitle:'A simple 3-step enquiry',quoteStepOne:'Choose a product',quoteStepTwo:'Enter your needs',quoteStepThree:'Confirm directly',
+    storyTitle:'A family story.<br><em>Rooted in natural wood.</em>',storyText:'In Binh Dinh, the TOÀN TÂM family introduces two products from familiar wood sources: eucalyptus white charcoal and coffee wood charcoal. We believe a good partnership begins with clarity — from wood source and product information to specifications and each batch.',watchBrandStory:'Discover our family story',
+    storyPointOne:'Clear product information',storyPointOneText:'Distinguish the two wood sources and reference images.',storyPointTwo:'Batch-based confirmation',storyPointTwoText:'Price, specifications and availability are discussed directly.',storyPointThree:'Different customer needs',storyPointThreeText:'Individuals, restaurants, dealers and business partners.',talkToUs:'Talk to TOÀN TÂM',
+    galleryTitle:'Scenes from the<br><em>family workshop.</em>',galleryIntro:'A selection of product and packing photos supplied by the family. Photos are for reference and do not replace batch-specific specification confirmation.',
+    galleryOne:'Eucalyptus white charcoal',galleryTwo:'Product close-up',galleryThree:'Carton arrangement',galleryFour:'Packed cartons',galleryFive:'Coffee wood charcoal',galleryNote:'Workshop photos supplied by the family. Product details, specifications and supply availability must be confirmed directly.',
+    processTitle:'From wood sources<br><em>to finished batches.</em>',processIntro:'Discover wood origins, carbonisation and packing. These photographs show actual family products, not kiln footage.',
+    referenceImage:'Reference photograph',processDisclaimer:'Reference photographs are credited at the bottom of this page. Do not use them to infer production capacity, technical specifications or product certifications.',
+    wholesaleTitle:'Looking for a suitable<br><em>charcoal source?</em>',wholesaleText:'TOÀN TÂM welcomes enquiries from individual customers, restaurants, BBQ venues, dealers, distributors and trade partners. Prices, specifications, quantities and delivery details are discussed for each request.',
+    buyerOne:'Individual customer',buyerTwo:'Restaurant / BBQ',buyerThree:'Dealer / distributor',buyerFour:'Container enquiry',routeRetailTitle:'Retail purchase',routeRetailText:'For individual customers buying by kilogram.',routeWholesaleTitle:'Wholesale / sample enquiry',routeWholesaleText:'For restaurants, dealers and distributors.',routeContainerTitle:'Container enquiry',routeContainerText:'Discuss quantity, packaging and destination port.',buyerRouteNote:'Choose a route to open the enquiry form. The website prepares a message; it does not take payment or confirm an order automatically.',wholesaleCta:'Discuss your requirements',wholesaleNote:'Delivery details are confirmed for each order',
+    faqTitle:'A few frequently<br><em>asked questions.</em>',faqIntro:'For more specific information, send an enquiry and TOÀN TÂM will discuss it directly.',
+    faqOneQ:'Which charcoal products are available?',faqOneA:'The website currently introduces two products: eucalyptus white charcoal and coffee wood charcoal.',
+    faqTwoQ:'How is the product price determined?',faqTwoA:'Prices are not fixed on the website. Please share the product type, quantity and delivery location for a quotation.',
+    faqThreeQ:'Do you accept wholesale or container enquiries?',faqThreeA:'TOÀN TÂM accepts wholesale and container enquiries. Quantity, specifications, delivery schedule and shipping conditions must be confirmed directly before an order is finalised.',
+    faqFourQ:'Does the website automatically send an order?',faqFourA:'No. The website prepares an enquiry message. You send it yourself through Zalo or SMS so TOÀN TÂM can receive and respond.',
+    faqFiveQ:'What is the current quality and returns policy?',faqFiveA:'TOÀN TÂM has not published a general warranty or returns period for every batch. Please confirm product condition, specifications, packaging and how any discrepancy would be handled directly before confirming an order.',
+    faqSixQ:'When is an enquiry considered a confirmed order?',faqSixA:'Price, specifications, quantity, availability and delivery are discussed for each enquiry. The website only prepares a message; it does not send or confirm an order automatically.',
+    faqSevenQ:'How does the website handle personal information?',faqSevenA:'The product list is stored in the current browser. Your name, phone number and message details are used only to prepare the message on this page; the website does not automatically send them to a server. If you send the message through Zalo or SMS, that service handles the information under its own policies.',
+    contactTitle:'Let’s discuss<br><em>what you need.</em>',contactText:'Choose a charcoal type, share an estimated quantity and delivery location. TOÀN TÂM will discuss and confirm the details with you.',
+    createRequest:'Prepare a quote request',locationLabel:'Binh Dinh region, Vietnam',photoCredits:'Photo credits & usage notes',
+    creditsWorkshop:'Workshop photos supplied by the TOÀN TÂM family: eucalyptus charcoal, coffee wood charcoal and packing examples.',
+    creditsDisclaimer:'Reference photographs are illustrative only. They are not evidence of TOÀN TÂM facilities, production capacity, certifications or shipping capability.',
+    footerLocation:'Binh Dinh region · Vietnam',familyWorkshop:'FAMILY WORKSHOP',callNow:'Call',quoteDialogTitle:'Request a quotation',
+    quoteDialogIntro:'Choose products and enter basic details. The website prepares a message for you to send yourself through Zalo or SMS.',
+    yourName:'Your name *',yourPhone:'Phone number *',buyerType:'Customer type',deliveryLocation:'Delivery location',extraNotes:'Additional requirements',
+    prepareMessage:'Prepare enquiry message',messageReady:'Your message is ready',messageReadySub:'Review it, then send it to TOÀN TÂM yourself.',copyMessage:'Copy message',openZalo:'Open Zalo ↗',openSms:'SMS ↗',
+    manualSendNote:'The website does not send orders automatically or store customer details on a server.',productDetail:'PRODUCT DETAIL',photoMode:'Photograph',
+    modelMode:'3D concept model',resetView:'Reset',modelDisclaimer:'The 3D model is a graphic illustration, not a scan or a measured representation of the actual product.',
+    processOneTitle:'Wood sources',processOneText:'The two product lines are identified by eucalyptus wood and coffee wood.',
+    processTwoTitle:'Wood preparation',processTwoText:'A reference photograph of wood prepared before the kiln stage.',
+    processThreeTitle:'Kiln stage',processThreeText:'A documentary image illustrating a charcoal kiln stage; not a record of TOÀN TÂM operations.',
+    processFourTitle:'Sorting and packing',processFourText:'A family workshop photo showing an example of charcoal arrangement and carton packing.',
+    processTabOne:'Wood sources',processTabTwo:'Carbonisation & cooling',processTabThree:'Specifications',processTabFour:'Packing',
+    themeToLight:'Switch to light mode',themeToDark:'Switch to dark mode',
+    noSearchResults:'No matching content. Try “eucalyptus” or “coffee wood”.',
+    searchResultProducts:'Product information',searchResultStory:'About the workshop',searchResultGallery:'Workshop photographs',searchResultProcess:'Reference process',searchResultWholesale:'Wholesale information',searchResultFaq:'Frequently asked questions',searchResultContact:'Contact TOÀN TÂM'
+  };
+  const stages = [{"image":"assets/workshop/eucalyptus-rack.webp","alt":"Actual eucalyptus charcoal","titleVi":"Hai nguồn gỗ riêng biệt","titleEn":"Two distinct wood sources","descVi":"Than trắng bạch đàn và than củi cà phê có nguồn gỗ khác nhau. Tên sản phẩm giúp khách nhận diện đúng dòng than.","descEn":"Eucalyptus and coffee tree wood are distinct sources; product names identify each line."},{"image":"assets/workshop/eucalyptus-close.webp","alt":"Finished white charcoal photograph","titleVi":"Nung và làm nguội","titleEn":"Carbonisation and cooling","descVi":"Gỗ được chuyển thành than bằng nhiệt trong điều kiện phù hợp. Hình ảnh thể hiện than thành phẩm, không phải ảnh công đoạn lò.","descEn":"Wood becomes charcoal through heat under suitable conditions. This photograph shows finished charcoal, not kiln footage."},{"image":"assets/workshop/coffee-box-close.webp","alt":"Actual coffee wood charcoal","titleVi":"Nhận diện và thống nhất quy cách","titleEn":"Identify and agree specifications","descVi":"Quan sát hình dạng, kích thước và sự đồng đều của than. Các thông số chất lượng cần kiểm tra theo từng lô trước khi công bố.","descEn":"Inspect piece shape, dimensions and uniformity. Quality parameters require batch-specific verification."},{"image":"assets/workshop/coffee-boxes.webp","alt":"Actual family carton photo","titleVi":"Đóng thùng và chuẩn bị giao nhận","titleEn":"Carton packing and delivery preparation","descVi":"Thùng than thực tế từ gia đình. Quy cách đóng gói, khối lượng và nơi nhận được trao đổi theo nhu cầu.","descEn":"Actual family cartons. Packing, weight and destination are discussed for each enquiry."}];
+  const $ = id => document.getElementById(id);
+  let lang='vi', cart=loadJSON(CART_KEY,{}), currentDetail='eucalyptus', viewerState={x:-10,y:-28,zoom:1}, toastTimer;
+  const originalI18n=new Map(), originalPlaceholders=new Map();
+  document.querySelectorAll('[data-i18n]').forEach(el=>originalI18n.set(el,el.innerHTML));
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>originalPlaceholders.set(el,el.getAttribute('placeholder')||''));
+  function loadJSON(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value&&typeof value==='object'?value:fallback;}catch{return fallback;}}
+  function contentSettings(){
+    const settings=loadJSON(CONTENT_KEY,{});
+    const admin=loadJSON('toantam_admin_beta_v1',{});
+    if(Array.isArray(admin.products)){
+      settings.products=settings.products||{};
+      admin.products.forEach(p=>{
+        if((p.id==='eucalyptus'||p.id==='coffee')&&products[p.id]){
+          settings.products[p.id]={...(settings.products[p.id]||{}),nameVi:p.name||products[p.id].nameVi,descVi:p.description||products[p.id].descVi};
+        }
+      });
+    }
+    return settings;
+  }
+  function getProduct(key){const settings=contentSettings(),saved={...(settings.products&&settings.products[key]?settings.products[key]:{})};if(key==='coffee'&&saved.nameVi==='Than trắng gỗ cà phê')saved.nameVi='Than củi cà phê';if(key==='coffee'&&saved.nameEn==='Coffee wood white charcoal')saved.nameEn='Coffee wood charcoal';return {...products[key],...saved};}
+  function showToast(message){const node=$('toast');if(!node)return;node.textContent=message;node.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('show'),2300);}
+  function setLanguage(next){
+    lang=next;document.documentElement.lang=lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(lang==='en'&&en[key])el.innerHTML=en[key];else el.innerHTML=originalI18n.get(el)||el.innerHTML;});
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const key=el.dataset.i18nPlaceholder;el.placeholder=lang==='en'&&en[key]?en[key]:(originalPlaceholders.get(el)||'');});
+    $('languageToggle').innerHTML=lang==='vi'?'VI <span>/</span> EN':'EN <span>/</span> VI';
+    document.title=lang==='vi'?'TOÀN TÂM | Than trắng bạch đàn & than củi cà phê':'TOÀN TÂM | Eucalyptus white charcoal & coffee wood charcoal';
+    applyTheme(document.documentElement.dataset.theme||'light',false);
+    renderProducts();renderCart();renderProcess();
+    if($('siteSearchInput')?.value.trim())renderSearchResults($('siteSearchInput').value);
+  }
+  function applyContent(){
+    const settings=contentSettings();
+    Object.keys(products).forEach(key=>{
+      const card=document.querySelector('[data-product-card="'+key+'"]');if(!card)return;
+      const item=getProduct(key);card.hidden=item.visible===false;
+      const name=card.querySelector('[data-product-name]'),desc=card.querySelector('[data-product-description]');
+      if(name)name.textContent=lang==='en'?(item.nameEn||products[key].nameEn):(item.nameVi||products[key].nameVi);
+      if(desc)desc.textContent=lang==='en'?(item.descEn||products[key].descEn):(item.descVi||products[key].descVi);
+    });
+    const contact=settings.contact||{},channels=document.querySelectorAll('.contact-channels strong');
+    if(channels[0])channels[0].textContent=contact.zalo||phone.zalo;
+    if(channels[1])channels[1].textContent=contact.sms||phone.sms;
+    if($('openZalo'))$('openZalo').href='https://zalo.me/'+(contact.zalo||phone.zalo).replace(/\D/g,'');
+    document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:+84'+(contact.sms||phone.sms).replace(/^0/,'').replace(/\D/g,''));
+  }
+  function renderProducts(){applyContent();}
+  function saveCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart));renderCart();}
+  function updateCartCount(){const count=Object.values(cart).reduce((sum,item)=>sum+(Number(item.qty)>0?Number(item.qty):0),0);$('cartCount').textContent=count;$('mobileCartCount').textContent=count;}
+  function renderCart(){
+    const host=$('quoteItems');if(!host)return;host.replaceChildren();
+    const keys=Object.keys(cart).filter(key=>products[key]);
+    if(!keys.length){const empty=document.createElement('div');empty.className='quote-empty';empty.textContent=lang==='vi'?'Danh sách đang trống. Hãy chọn một loại than để bắt đầu.':'Your list is empty. Choose a charcoal type to begin.';host.append(empty);}
+    keys.forEach(key=>{
+      const item=getProduct(key),row=document.createElement('div');row.className='quote-item';
+      const img=document.createElement('img');img.src=products[key].photo;img.alt=lang==='vi'?item.nameVi:item.nameEn;
+      const text=document.createElement('div'),title=document.createElement('strong'),note=document.createElement('small');
+      title.textContent=lang==='vi'?item.nameVi:item.nameEn;note.textContent=lang==='vi'?'Số lượng dự kiến':'Estimated quantity';text.append(title,note);
+      const controls=document.createElement('div');controls.className='quote-item-controls';
+      const qty=document.createElement('input');qty.type='number';qty.min='1';qty.step='1';qty.value=cart[key].qty||1;qty.setAttribute('aria-label',lang==='vi'?'Số lượng':'Quantity');
+      qty.addEventListener('change',()=>{cart[key].qty=Math.max(1,Number(qty.value)||1);saveCart();});
+      const unit=document.createElement('select');unit.setAttribute('aria-label',lang==='vi'?'Đơn vị':'Unit');
+      [['kg','kg'],['ton',lang==='vi'?'tấn':'tonnes']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;unit.append(option);});
+      unit.value=cart[key].unit||'kg';unit.addEventListener('change',()=>{cart[key].unit=unit.value;localStorage.setItem(CART_KEY,JSON.stringify(cart));});
+      const remove=document.createElement('button');remove.type='button';remove.className='quote-remove';remove.textContent='×';remove.setAttribute('aria-label',lang==='vi'?'Xóa sản phẩm':'Remove product');
+      remove.addEventListener('click',()=>{delete cart[key];saveCart();$('sendPanel').hidden=true;});
+      controls.append(qty,unit,remove);row.append(img,text,controls);host.append(row);
+    });
+    updateCartCount();
+  }
+  function openDialog(id){const dialog=$(id);if(dialog&&!dialog.open)dialog.showModal();}
+  function closeDialog(id){const dialog=$(id);if(dialog&&dialog.open)dialog.close();}
+  function addToCart(key){if(!products[key])return;if(!cart[key])cart[key]={qty:1,unit:'kg'};saveCart();showToast(lang==='vi'?'Đã thêm sản phẩm vào danh sách yêu cầu.':'Product added to your enquiry list.');}
+  function openQuote(){closeDialog('detailDialog');renderCart();$('sendPanel').hidden=true;updateBuyerGuidance();openDialog('quoteDialog');}
+  function openDetail(key){
+    if(!products[key])return;currentDetail=key;const item=getProduct(key);
+    $('detailTitle').textContent=lang==='vi'?item.nameVi:item.nameEn;$('detailDescription').textContent=lang==='vi'?item.descVi:item.descEn;renderDetailFacts(key);
+    $('detailPhoto').src=products[key].detailPhoto;$('detailPhoto').alt=lang==='vi'?item.nameVi:item.nameEn;
+    $('detailPhoto').hidden=false;
+    $('detailImageCaption').textContent=lang==='vi'?'Ảnh sản phẩm thực tế':'Actual product photograph';openDialog('detailDialog');
+  }
+  function renderProcess(){
+    const index=Number(document.querySelector('.process-tab.active')?.dataset.stage||0),stage=stages[index];if(!stage)return;
+    $('processImage').src=stage.image;$('processImage').alt=stage.alt;$('processCounter').textContent=String(index+1).padStart(2,'0')+' / 04';
+    $('processHeading').textContent=lang==='vi'?stage.titleVi:stage.titleEn;$('processDescription').textContent=lang==='vi'?stage.descVi:stage.descEn;
+  }
+  function selectProcessStage(index){
+    const feature=document.querySelector('.process-feature');
+    if(feature)feature.classList.add('is-changing');
+    document.querySelectorAll('.process-tab').forEach(tab=>tab.classList.toggle('active',Number(tab.dataset.stage)===index));
+    renderProcess();
+    if(feature)requestAnimationFrame(()=>requestAnimationFrame(()=>feature.classList.remove('is-changing')));
+  }
+  function buyerLabel(value){
+    const labels=lang==='vi'?{retail:'Khách hàng cá nhân',restaurant:'Nhà hàng / quán nướng',dealer:'Đại lý / nhà phân phối',container:'Nhu cầu container'}:{retail:'Individual customer',restaurant:'Restaurant / BBQ',dealer:'Dealer / distributor',container:'Container enquiry'};
+    return labels[value]||labels.retail;
+  }
+  function updateBuyerGuidance(){const buyer=$('buyerType').value,company=$('businessNameField'),port=$('destinationPortField'),guide=$('buyerGuidance');if(company)company.hidden=buyer==='retail';if(port)port.hidden=buyer!=='container';if(guide){const text={retail:'Nhập loại than, số lượng dự kiến và nơi nhận hàng.',restaurant:'Cho biết nhu cầu của nhà hàng và lượng dự kiến.',dealer:'Có thể ghi tên đơn vị, khu vực phân phối và nhu cầu hỏi mẫu.',container:'Nếu đã biết, ghi cảng đến, quy cách đóng gói và lượng dự kiến.'};guide.textContent=text[buyer]||text.retail;}}
+  function renderDetailFacts(key){const host=$('detailFacts');if(!host)return;host.replaceChildren();const coffee=key==='coffee';const facts=coffee?[['Nguồn nguyên liệu','Gỗ cà phê'],['Loại sản phẩm','Than củi cà phê'],['Quy cách','Xác nhận theo từng lô']]:[['Nguồn nguyên liệu','Gỗ bạch đàn'],['Loại sản phẩm','Than trắng bạch đàn'],['Quy cách','Xác nhận theo từng lô']];facts.forEach(([label,value])=>{const row=document.createElement('div');row.className='detail-fact';const a=document.createElement('span');a.textContent=label;const b=document.createElement('strong');b.textContent=value;row.append(a,b);host.append(row);});}
+  function prepareMessage(event){
+    event.preventDefault();const keys=Object.keys(cart).filter(key=>products[key]);
+    if(!keys.length){showToast(lang==='vi'?'Bạn hãy chọn ít nhất một sản phẩm trước nhé.':'Please choose at least one product first.');return;}
+    const name=$('customerName').value.trim(),phoneNumber=$('customerPhone').value.trim();if(!name||!phoneNumber)return;
+    const lines=keys.map(key=>{const item=getProduct(key),qty=cart[key].qty||1,unit=cart[key].unit==='ton'?(lang==='vi'?'tấn':'tonnes'):'kg';return '- '+(lang==='vi'?item.nameVi:item.nameEn)+': '+qty+' '+unit;});
+    const location=$('deliveryLocation').value.trim(),notes=$('extraNotes').value.trim(),company=$('businessName').value.trim(),port=$('destinationPort').value.trim();
+    const message=lang==='vi'?['TOÀN TÂM - YÊU CẦU BÁO GIÁ','Họ tên: '+name,'Số điện thoại: '+phoneNumber,'Nhóm khách hàng: '+buyerLabel($('buyerType').value),...(company?['Đơn vị: '+company]:[]),...(port?['Cảng đến: '+port]:[]),'Sản phẩm:',...lines,'Địa điểm nhận hàng: '+(location||'Chưa cung cấp'),'Yêu cầu thêm: '+(notes||'Không có'),'Nhờ TOÀN TÂM tư vấn giá, quy cách và tình trạng hàng.'].join('\n'):['TOÀN TÂM - QUOTATION REQUEST','Name: '+name,'Phone: '+phoneNumber,'Customer type: '+buyerLabel($('buyerType').value),...(company?['Company: '+company]:[]),...(port?['Destination port: '+port]:[]),'Products:',...lines,'Delivery location: '+(location||'Not provided'),'Additional requirements: '+(notes||'None'),'Please advise price, specifications and availability.'].join('\n');
+    $('preparedMessage').value=message;const contact=contentSettings().contact||{},smsNumber=(contact.sms||phone.sms).replace(/\D/g,'');
+    $('openSms').href='sms:+84'+smsNumber.replace(/^0/,'')+'?body='+encodeURIComponent(message);
+    $('sendPanel').hidden=false;$('sendPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  async function copyMessage(){
+    const text=$('preparedMessage').value;
+    try{await navigator.clipboard.writeText(text);showToast(lang==='vi'?'Đã sao chép nội dung yêu cầu.':'Enquiry message copied.');}
+    catch{$('preparedMessage').focus();$('preparedMessage').select();const copied=document.execCommand('copy');showToast(copied?(lang==='vi'?'Đã sao chép nội dung yêu cầu.':'Enquiry message copied.'):(lang==='vi'?'Hãy chọn và sao chép nội dung.':'Please select and copy the message.'));}
+  }
+  $('year').textContent=new Date().getFullYear();
+  $('languageToggle').addEventListener('click',()=>setLanguage(lang==='vi'?'en':'vi'));
 
-// Subtle entry motion, never hides content if scripts are unavailable.
-if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
- const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('arrive');io.unobserve(e.target)}}),{threshold:.15});
- document.querySelectorAll('.product,.process-stage,.wholesale-image,.wholesale-copy').forEach(e=>io.observe(e));
-}
+  function applyTheme(next,save=true){
+    const theme='light';
+    document.documentElement.dataset.theme=theme;
+    const button=$('themeToggle'),isDark=theme==='dark';
+    if(button){
+      button.textContent=isDark?'☀':'☾';
+      button.setAttribute('aria-pressed',String(isDark));
+      button.setAttribute('aria-label',lang==='vi'?(isDark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối'):(isDark?'Switch to light mode':'Switch to dark mode'));
+      button.title=button.getAttribute('aria-label');
+    }
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=isDark?'#14291f':'#f0eee6';
+    if(save){try{localStorage.setItem('toantam-v6-theme',theme);}catch(e){}}
+  }
+
+  applyTheme(document.documentElement.dataset.theme||'light',false);
+
+  const dropdowns=[...document.querySelectorAll('.nav-dropdown')];
+  const dropdownCloseTimers=new WeakMap();
+  const hoverCapable=()=>window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function clearDropdownClose(dropdown){
+    const timer=dropdownCloseTimers.get(dropdown);
+    if(timer){window.clearTimeout(timer);dropdownCloseTimers.delete(dropdown);}
+  }
+  function setDropdown(dropdown,open){
+    if(!dropdown)return;
+    clearDropdownClose(dropdown);
+    dropdown.classList.toggle('is-open',open);
+    const trigger=dropdown.querySelector('[data-menu-trigger]'),panel=dropdown.querySelector('.mega-panel');
+    if(trigger)trigger.setAttribute('aria-expanded',String(open));
+    if(panel)panel.setAttribute('aria-hidden',String(!open));
+  }
+  function isDropdownSurface(dropdown,target){
+    if(!(target instanceof Node))return false;
+    const panel=dropdown.querySelector('.mega-panel');
+    return dropdown.contains(target)||Boolean(panel&&panel.contains(target));
+  }
+  function scheduleDropdownClose(dropdown){
+    clearDropdownClose(dropdown);
+    const timer=window.setTimeout(()=>{
+      dropdownCloseTimers.delete(dropdown);
+      const panel=dropdown.querySelector('.mega-panel');
+      const pointerStillInside=dropdown.matches(':hover')||Boolean(panel&&panel.matches(':hover'));
+      if(!pointerStillInside&&!dropdown.contains(document.activeElement))setDropdown(dropdown,false);
+    },260);
+    dropdownCloseTimers.set(dropdown,timer);
+  }
+  function handleDropdownPointerLeave(dropdown,event){
+    if(!hoverCapable())return;
+    if(isDropdownSurface(dropdown,event.relatedTarget)){clearDropdownClose(dropdown);return;}
+    if(!dropdown.contains(document.activeElement))scheduleDropdownClose(dropdown);
+  }
+  function closeDropdowns(except=null){
+    dropdowns.forEach(dropdown=>{
+      if(dropdown!==except){clearDropdownClose(dropdown);setDropdown(dropdown,false);}
+    });
+  }
+  dropdowns.forEach(dropdown=>{
+    const trigger=dropdown.querySelector('[data-menu-trigger]');
+    const panel=dropdown.querySelector('.mega-panel');
+    trigger.addEventListener('click',event=>{
+      event.stopPropagation();
+      const open=!dropdown.classList.contains('is-open');
+      closeDropdowns(dropdown);setDropdown(dropdown,open);
+    });
+    dropdown.addEventListener('pointerenter',()=>{
+      if(hoverCapable()){
+        clearDropdownClose(dropdown);
+        closeDropdowns(dropdown);setDropdown(dropdown,true);
+      }
+    });
+    dropdown.addEventListener('pointerleave',event=>handleDropdownPointerLeave(dropdown,event));
+    if(panel){
+      panel.addEventListener('pointerenter',()=>clearDropdownClose(dropdown));
+      panel.addEventListener('pointerleave',event=>handleDropdownPointerLeave(dropdown,event));
+    }
+    trigger.addEventListener('keydown',event=>{
+      if(event.key==='ArrowDown'){event.preventDefault();setDropdown(dropdown,true);dropdown.querySelector('.mega-link')?.focus();}
+    });
+  });
+
+  const searchEntries=[
+    {titleVi:'Than trắng bạch đàn',titleEn:'Eucalyptus white charcoal',descVi:'Sản phẩm từ gỗ bạch đàn',descEn:'Product made from eucalyptus wood',target:'product-detail.html?product=eucalyptus',keywords:'than trắng bạch đàn eucalyptus charcoal gỗ bạch đàn'},
+    {titleVi:'Than củi cà phê',titleEn:'Coffee wood charcoal',descVi:'Than củi làm từ gỗ cà phê',descEn:'Charcoal made from coffee wood',target:'product-detail.html?product=coffee',keywords:'than củi cà phê coffee wood charcoal'},
+    {titleVi:'Câu chuyện gia đình TOÀN TÂM',titleEn:'The TOÀN TÂM family story',descVi:'Tìm hiểu về xưởng gia đình',descEn:'Learn about the family workshop',target:'#story',keywords:'về chúng tôi câu chuyện gia đình xưởng'},
+    {titleVi:'Hình ảnh xưởng',titleEn:'Workshop photographs',descVi:'Ảnh sản phẩm và đóng gói',descEn:'Product and packing photographs',target:'products.html',keywords:'hình ảnh ảnh chụp than đóng gói thùng'},
+    {titleVi:'Quy trình tham khảo',titleEn:'Reference process',descVi:'Các công đoạn trong hình ảnh tư liệu',descEn:'Stages shown in reference photographs',target:'#process',keywords:'quy trình lò nung nguyên liệu thành phẩm'},
+    {titleVi:'Bán sỉ và hợp tác',titleEn:'Wholesale and partnerships',descVi:'Nhu cầu nhà hàng, đại lý và đối tác',descEn:'For restaurants, dealers and business partners',target:'#wholesale',keywords:'bán sỉ đại lý nhà phân phối nhà hàng container hợp tác'},
+    {titleVi:'Câu hỏi thường gặp',titleEn:'Frequently asked questions',descVi:'Thông tin đặt hàng và sản phẩm',descEn:'Product and ordering information',target:'faq.html',keywords:'faq câu hỏi giá số lượng vận chuyển'},
+    {titleVi:'Chính sách chất lượng & đổi trả',titleEn:'Product quality & returns',descVi:'Thông tin hiện có về chất lượng và đổi trả',descEn:'Current information about product quality and returns',target:'faq.html#faq-quality',keywords:'bảo hành đổi trả hư hỏng sai lệch chất lượng'},
+    {titleVi:'Điều khoản đặt hàng',titleEn:'Ordering terms',descVi:'Giá, quy cách, số lượng và giao nhận',descEn:'Price, specifications, quantity and delivery',target:'faq.html#faq-terms',keywords:'điều khoản mua hàng đơn hàng giao nhận vận chuyển'},
+    {titleVi:'Quyền riêng tư',titleEn:'Privacy',descVi:'Cách website xử lý thông tin yêu cầu',descEn:'How the website handles enquiry information',target:'faq.html#faq-privacy',keywords:'quyền riêng tư dữ liệu cá nhân thông tin khách hàng'},
+    {titleVi:'Liên hệ TOÀN TÂM',titleEn:'Contact TOÀN TÂM',descVi:'Gọi điện hoặc liên hệ qua Zalo',descEn:'Call or contact us on Zalo',target:'#contact',keywords:'liên hệ hỗ trợ số điện thoại zalo'}
+  ];
+  function normalizeSearchText(value){return String(value||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();}
+  function renderSearchResults(query){
+    const panel=$('searchResults'),input=$('siteSearchInput');
+    if(!panel||!input)return [];
+    panel.replaceChildren();
+    const normalized=normalizeSearchText(query);
+    if(!normalized){panel.hidden=true;input.setAttribute('aria-expanded','false');return [];}
+    const words=normalized.split(/\s+/).filter(Boolean);
+    const results=searchEntries.map(item=>{
+      const searchable=normalizeSearchText([item.titleVi,item.titleEn,item.descVi,item.descEn,item.keywords].join(' '));
+      const score=words.reduce((sum,word)=>sum+(searchable.includes(word)?1:0),0);
+      return {item,score};
+    }).filter(result=>result.score>0).sort((a,b)=>b.score-a.score).slice(0,6);
+    if(!results.length){
+      const empty=document.createElement('div');empty.className='search-empty';
+      empty.textContent=lang==='vi'?'Chưa tìm thấy nội dung phù hợp. Thử “bạch đàn” hoặc “gỗ cà phê”.':en.noSearchResults;
+      panel.append(empty);
+    }else{
+      results.forEach(({item})=>{
+        const link=document.createElement('a');link.className='search-result';link.href=item.target;link.setAttribute('role','option');
+        const icon=document.createElement('span');icon.className='search-result-icon';icon.textContent='⌕';
+        const copy=document.createElement('span');copy.className='search-result-copy';
+        const title=document.createElement('strong'),description=document.createElement('small');
+        title.textContent=lang==='vi'?item.titleVi:item.titleEn;description.textContent=lang==='vi'?item.descVi:item.descEn;
+        copy.append(title,description);
+        const arrow=document.createElement('span');arrow.className='search-result-arrow';arrow.textContent='↗';
+        link.append(icon,copy,arrow);
+        link.addEventListener('click',event=>{event.preventDefault();navigateToSearchResult(item.target);});
+        panel.append(link);
+      });
+    }
+    panel.hidden=false;input.setAttribute('aria-expanded','true');
+    return results.map(result=>result.item);
+  }
+  function navigateToSearchResult(target){
+    if(!target.startsWith('#')){window.location.href=target;return;}
+    const section=document.querySelector(target);
+    $('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');$('siteSearch').classList.remove('is-open');
+    closeDropdowns();$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';
+    if(section){if(section instanceof HTMLDetailsElement)section.open=true;history.replaceState(null,'',target);section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+  }
+  $('siteSearchInput').addEventListener('input',event=>renderSearchResults(event.target.value));
+  $('siteSearchInput').addEventListener('focus',event=>{if(event.target.value.trim())renderSearchResults(event.target.value);});
+  $('siteSearch').addEventListener('submit',event=>{
+    event.preventDefault();const results=renderSearchResults($('siteSearchInput').value);
+    if(results.length)navigateToSearchResult(results[0].target);
+    else if($('siteSearchInput').value.trim())showToast(lang==='vi'?'Chưa tìm thấy nội dung phù hợp.':'No matching content found.');
+  });
+  $('mobileSearchToggle').addEventListener('click',()=>{
+    const form=$('siteSearch'),open=!form.classList.contains('is-open');
+    form.classList.toggle('is-open',open);
+    if(open){$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';closeDropdowns();$('siteSearchInput').focus();}
+    else{$('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');}
+  });
+  document.addEventListener('click',event=>{
+    if(!document.querySelector('.site-header').contains(event.target)){
+      closeDropdowns();
+      if(window.matchMedia('(max-width: 920px)').matches){
+        $('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';
+      }
+    }
+    if(!$('siteSearch').contains(event.target)&&!$('mobileSearchToggle').contains(event.target)){
+      $('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');
+      if(window.matchMedia('(max-width: 920px)').matches)$('siteSearch').classList.remove('is-open');
+    }
+  });
+  document.addEventListener('keydown',event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+      event.preventDefault();$('siteSearch').classList.add('is-open');$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';$('siteSearchInput').focus();
+    }
+    if(event.key==='Escape'){
+      closeDropdowns();$('searchResults').hidden=true;$('siteSearchInput').setAttribute('aria-expanded','false');$('siteSearch').classList.remove('is-open');
+      if(window.matchMedia('(max-width: 920px)').matches){$('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';}
+    }
+  });
+
+  $('navToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('navToggle').setAttribute('aria-expanded',String(open));$('navToggle').textContent=open?'×':'☰';if(open){$('siteSearch').classList.remove('is-open');$('searchResults').hidden=true;}else closeDropdowns();});
+  document.querySelectorAll('#mainNav a').forEach(link=>link.addEventListener('click',()=>{
+    const href=link.getAttribute('href');
+    const target=href?.startsWith('#')?document.querySelector(href):null;
+    if(target instanceof HTMLDetailsElement)target.open=true;
+    $('mainNav').classList.remove('open');$('navToggle').setAttribute('aria-expanded','false');$('navToggle').textContent='☰';closeDropdowns();
+  }));
+  document.querySelectorAll('.header-support .mega-link').forEach(link=>link.addEventListener('click',()=>closeDropdowns()));
+  $('openQuote').addEventListener('click',openQuote);$('mobileQuote').addEventListener('click',openQuote);$('contactQuote').addEventListener('click',openQuote);
+  $('detailAdd').addEventListener('click',()=>{addToCart(currentDetail);openQuote();});
+  document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{addToCart(button.dataset.add);openQuote();}));
+  document.querySelectorAll('[data-detail]').forEach(button=>button.addEventListener('click',()=>openDetail(button.dataset.detail)));
+  document.querySelectorAll('[data-buyer]').forEach(button=>button.addEventListener('click',()=>{$('buyerType').value=button.dataset.buyer;openQuote();}));
+  document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>closeDialog(button.dataset.close)));
+  document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}}));
+  document.querySelectorAll('.process-tab').forEach(tab=>tab.addEventListener('click',()=>selectProcessStage(Number(tab.dataset.stage))));
+  $('buyerType').addEventListener('change',updateBuyerGuidance);
+  $('quoteForm').addEventListener('submit',prepareMessage);$('copyMessage').addEventListener('click',copyMessage);
+  applyContent();renderCart();renderProcess();updateBuyerGuidance();
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // V6.2: one intentional hero entrance; keep motion tied to user actions instead of repeated scroll reveals.
+  const header=document.querySelector('.site-header'),progress=$('scrollProgressBar');
+  let scrollFrame=0;
+  function updateScrollDecor(){
+    const top=window.scrollY||document.documentElement.scrollTop;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    if(header)header.classList.toggle('is-scrolled',top>12);
+    if(progress)progress.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,top/max)):0)+')';
+    scrollFrame=0;
+  }
+  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScrollDecor);},{passive:true});
+  updateScrollDecor();
+  const heroVisual=document.querySelector('.hero-visual');
+  if(heroVisual&&!reducedMotion&&window.matchMedia('(pointer:fine)').matches){
+    heroVisual.addEventListener('pointermove',event=>{
+      const rect=heroVisual.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;
+      heroVisual.style.setProperty('--hero-tilt-x',(x*2.2).toFixed(2)+'deg');
+      heroVisual.style.setProperty('--hero-tilt-y',(-y*1.6).toFixed(2)+'deg');
+    });
+    heroVisual.addEventListener('pointerleave',()=>{heroVisual.style.setProperty('--hero-tilt-x','0deg');heroVisual.style.setProperty('--hero-tilt-y','0deg');});
+  }
+  const sectionObserver='IntersectionObserver'in window?new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id=entry.target.id;
+      document.querySelectorAll('.main-nav [data-nav-section]').forEach(item=>{
+        if(item.dataset.navSection===id)item.setAttribute('aria-current','location');
+        else item.removeAttribute('aria-current');
+      });
+    }
+  }),{rootMargin:'-28% 0px -62% 0px'}):null;
+  if(sectionObserver)document.querySelectorAll('main section[id]').forEach(section=>sectionObserver.observe(section));
+  window.addEventListener('storage',event=>{if(event.key===CONTENT_KEY||event.key==='toantam_admin_beta_v1'){applyContent();renderCart();}});
+})();
